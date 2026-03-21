@@ -1,293 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>North American English Standard</title>
- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
- <style>
- :root {
- --navy: #172c4b;
- --gold: #cdab63;
- --white: #FFFFFF;
- --light-bg: #F8F9FA;
- --dark-gray: #333333;
- }
- 
- body {
- font-family: 'Lato', sans-serif;
- color: var(--dark-gray);
- margin: 0;
- padding: 0;
- line-height: 1.6;
- }
-
- h1, h2, h3, h4, h5, h6 {
- font-family: 'Playfair Display', serif;
- color: var(--navy);
- margin-top: 0;
- }
-
- header {
- background-color: var(--navy);
- color: var(--white);
- padding: 2rem 0;
- text-align: center;
- border-bottom: 5px solid var(--gold);
- }
-
- header h1 {
- color: var(--gold);
- font-size: 2.5rem;
- letter-spacing: 2px;
- margin-bottom: 0.5rem;
- }
-
- header p {
- font-size: 1.1rem;
- letter-spacing: 1px;
- font-weight: 300;
- }
-
- .hero {
- background-color: var(--light-bg);
- padding: 5rem 2rem;
- text-align: center;
- }
-
- .hero h2 {
- font-size: 3rem;
- max-width: 800px;
- margin: 0 auto 1.5rem auto;
- line-height: 1.2;
- }
-
- .hero p {
- font-size: 1.2rem;
- max-width: 700px;
- margin: 0 auto 2rem auto;
- color: var(--dark-gray);
- }
-
- .btn-gold {
- background-color: var(--gold);
- color: var(--navy);
- padding: 1rem 2.5rem;
- text-decoration: none;
- font-size: 1.1rem;
- font-weight: bold;
- border-radius: 4px;
- text-transform: uppercase;
- letter-spacing: 1px;
- transition: background-color 0.3s ease;
- }
-
- .btn-gold:hover {
- background-color: #b59048;
- }
-
- .section {
- padding: 5rem 2rem;
- }
-
- .container {
- max-width: 1100px;
- margin: 0 auto;
- }
-
- .section-title {
- text-align: center;
- font-size: 2.5rem;
- margin-bottom: 3rem;
- position: relative;
- }
-
- .section-title::after {
- content: '';
- display: block;
- width: 80px;
- height: 3px;
- background-color: var(--gold);
- margin: 1rem auto 0 auto;
- }
-
- .grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
- gap: 2rem;
- }
-
- .card {
- background-color: var(--white);
- border: 1px solid #e1e1e1;
- padding: 2.5rem;
- border-top: 4px solid var(--navy);
- box-shadow: 0 4px 6px rgba(0,0,0,0.05);
- transition: transform 0.3s ease;
- }
-
- .card:hover {
- transform: translateY(-5px);
- }
-
- .card h3 {
- font-size: 1.5rem;
- margin-bottom: 1rem;
- }
-
- .cta-section {
- background-color: var(--navy);
- color: var(--white);
- text-align: center;
- padding: 5rem 2rem;
- }
-
- .cta-section h2 {
- color: var(--gold);
- }
-
- footer {
- background-color: #00152D;
- color: var(--white);
- text-align: center;
- padding: 2rem;
- font-size: 0.9rem;
- }
- 
- .btn-voice {
- background-color: transparent;
- color: var(--navy);
- border: 2px solid var(--navy);
- padding: 0.9rem 2rem;
- font-size: 1.1rem;
- font-family: 'Lato', sans-serif;
- font-weight: bold;
- border-radius: 4px;
- cursor: pointer;
- text-transform: uppercase;
- letter-spacing: 1px;
- display: flex;
- align-items: center;
- transition: all 0.3s ease;
- }
- .btn-voice span {
- color: var(--gold);
- margin-right: 0.5rem;
- font-size: 1.2rem;
- }
- .btn-voice:hover {
- background-color: var(--navy);
- color: var(--white);
- }
-
- .chevron-divider {
- text-align: center;
- margin: 4rem 0;
- color: var(--gold);
- font-size: 2rem;
- letter-spacing: 15px;
- font-weight: 300;
- opacity: 0.8;
- }
- .chevron-divider::after {
- content: '› ❖ ‹';
- }
- .header-container {
- display: flex;
- flex-direction: column;
- align-items: center;
- justify-content: center;
- text-align: center;
- width: 100%;
- }
-        h1 { text-align: center; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - NAES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #172c4b;
+            --gold: #cdab63;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark-gray: #333333;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark-gray);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-top: 0;
+            text-align: center;
+        }
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem 0;
+            border-bottom: 5px solid var(--gold);
+        }
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+        .header-nav {
+            margin-top: 1.5rem;
+        }
+        .header-nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+        .header-nav a.active {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        .hero {
+            background-color: var(--light-bg);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.4;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: var(--dark-gray);
+        }
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+        .btn-gold:hover {
+            background-color: #b59048;
+        }
+        .btn-voice {
+            background-color: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Lato', sans-serif;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        .btn-voice span {
+            color: var(--gold);
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .btn-voice:hover {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+        .section {
+            padding: 4rem 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .chevron-divider {
+            text-align: center;
+            margin: 3rem 0;
+            color: var(--gold);
+            font-size: 2rem;
+            letter-spacing: 15px;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+        .chevron-divider::after {
+            content: '› ❖ ‹';
+        }
+        .content-block {
+            background-color: var(--white);
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            border-top: 5px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-radius: 8px;
+        }
+        .content-block p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto 1rem auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background-color: var(--white);
+            border: 1px solid #e1e1e1;
+            padding: 2.5rem;
+            border-top: 4px solid var(--navy);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-radius: 8px;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .card p {
+            font-size: 1.1rem;
+        }
+        footer {
+            background-color: #0d192c;
+            color: var(--white);
+            padding: 3rem 2rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
-
- <header>
- <div class="container header-container">
- <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
- <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Canada and United States Certified Excellence</p>
- <nav style="margin-top: 1rem;">
-                <a href="index.html" style="color: var(--gold); font-weight: bold; text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Home</a>
-                <a href="about.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">About Us</a>
-                <a href="curriculum.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Curriculum</a>
-                <a href="playbook.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">The Playbook</a>
-                <a href="assessment.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Assessment</a>
+    <header>
+        <div class="container header-container">
+            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
+            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">The North American English Standard - Canada and United States Certified Excellence</p>
+            <nav class="header-nav">
+                <a href="index.html" class="active">Home</a>
+                    <a href="about.html" class="">About Us</a>
+                    <a href="curriculum.html" class="">Curriculum</a>
+                    <a href="playbook.html" class="">The Playbook</a>
+                    <a href="assessment.html" class="">Assessment</a>
+                    
             </nav>
- </div>
- </header>
-
- 
- 
+        </div>
+    </header>
+    
     <section class="hero">
         <div class="container header-container">
-            <h2>The NAES is a master-level synthesis of the most rigorous and proven academic practices from Canada and the United States.</h2>
-            <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto 2rem auto; color: var(--dark-gray); line-height: 1.8;">We have extracted the highest-performing methodologies from both nations to create a singular, unified gold standard for global elites.</p>
-            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                <a href="#contact" class="btn-gold">Begin the Journey</a>
-                <button class="btn-voice" onclick="alert('ElevenLabs Voice Note: Welcome to NAES...')">
-                    <span>▶</span> Hear from the Founder
+            <h2>Learning to read should be a joyful adventure!</h2>
+            <p>The NAES makes reading feel easy by combining the very best, most proven tools from Canada and the United States. We bring these wonderful secrets right to your family!</p>
+            <div style="margin-top: 2rem; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
+                <a href="#contact" class="btn-gold">Begin the Fun</a>
+                <button class="btn-voice" onclick="alert('ElevenLabs Voice Note: Welcome to our happy reading family!')">
+                    <span>▶</span> Hear from our Team
                 </button>
             </div>
         </div>
     </section>
- <div class="chevron-divider"></div>
- <section class="section container">
- <h2 class="section-title">The NAES Advantage</h2>
- <div class="grid">
- <div class="card">
- <h3>Fluency First Philosophy</h3>
- <p>Most ESL programs stop at basic decoding. We demand more. Using our Signature Phonics Sequence, we train students to process language with the speed, accuracy, and cadence of a native North American speaker.</p>
- </div>
- <div class="card">
- <h3>The Partnership Model</h3>
- <p>The North America method develops leaders. The NAES curriculum embeds peer-to-peer accountability, training students to actively listen, track metrics, and provide constructive peer correction for elite international classrooms.</p>
- </div>
- <div class="card">
- <h3>Data-Driven Progression</h3>
- <p>Elite academics require elite tracking. Our curriculum employs regular Strategic Checkpoints—strategic checkpoints where fluency is rigorously timed and measured, guaranteeing continuous, transparent improvement.</p>
- </div>
- </div>
- </section>
- <div class="chevron-divider"></div>
- <section class="section" style="background-color: var(--navy); color: var(--white);">
- <div class="container">
- <h2 class="section-title" style="color: var(--gold);">Why NAES? The North American Advantage</h2>
- <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.1rem;">While other programs rely on outdated "three-cueing" guesswork, NAES directly implements the most rigorous mandates of the elite North American Language Curriculum.</p>
- <div class="grid">
- <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
- <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">1. Systematic Orthographic Mapping</h3>
- <p>We mandate direct, explicit instruction in phonemic awareness. Students do not memorize shapes; they neurologically map speech sounds directly to graphemes, creating permanent cognitive anchors.</p>
- </div>
- <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
- <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">2. Advanced Morphology Analysis</h3>
- <p>Moving beyond basic syllables, our students dissect prefixes, suffixes, and Greek/Latin roots. This specific North American requirement exponentially accelerates academic vocabulary acquisition.</p>
- </div>
- <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
- <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">3. Fluency & Cognitive Automaticity</h3>
- <p>We measure prosody and processing speed. By automating the foundational mechanics of reading, we free up the brain's executive working memory entirely for high-level critical thinking and synthesis.</p>
- </div>
- </div>
- </div>
- </section>
- <div class="chevron-divider"></div>
- <section class="cta-section" id="contact">
- <div class="container">
- <h2>Secure Your Child's Academic Future</h2>
- <p style="max-width: 600px; margin: 0 auto 2rem auto;">Join the exclusive waitlist for our elite literacy programs worldwide.</p>
- <a href="mailto:founder@naes.org" class="btn-gold">Request an Invitation</a>
- </div>
- </section>
 
- <footer>
- <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.8rem; line-height: 1.5;">
- <p>&copy; North American English Standard. All rights reserved.</p>
- <p style="margin-top: 1rem;"><strong>Intellectual Property & Terms of Use:</strong> All NAES methodologies, materials, and instructional sequences are the exclusive proprietary property of The Founder and the North American English Standard.</p>
- <p style="margin-top: 0.5rem; font-style: italic;"><strong>Standard Disclaimer:</strong> The NAES is an independent educational standard. We are not affiliated with, endorsed by, or licensed by the North America Ministry of Education or the US Department of Education. Our curriculum is an original synthesis of North American evidence-based literacy research.</p>
- </div>
- </footer>
+    <div class="chevron-divider"></div>
 
+    <section class="section container">
+        <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Why Choose NAES?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Clear Sound Training</h3>
+                <p>We start by playing with sounds! This fun listening training builds a super-strong foundation and makes spelling and speaking an absolute breeze.</p>
+            </div>
+            <div class="card">
+                <h3>Brain-Friendly Spelling</h3>
+                <p>No more stressful memorizing! We use Memory Mapping to connect letters and sounds so that new words stick naturally and easily.</p>
+            </div>
+            <div class="card">
+                <h3>Word Solving Secrets</h3>
+                <p>We teach students how to solve big words step-by-step. Before long, they'll be Reading with Natural Rhythm and loving every story!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="max-width: 800px; margin: 0 auto; color: rgba(255,255,255,0.7); line-height: 1.6;">
+            <p>&copy; The North American English Standard. All rights reserved.</p>
+            <p style="margin-top: 1rem;"><strong>Our Promise:</strong> We bring the very best of Canada and the United States together to make learning joyful, encouraging, and highly effective!</p>
+        </div>
+    </footer>
 </body>
 </html>
