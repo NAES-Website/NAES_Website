@@ -153,7 +153,33 @@
             padding: 2rem;
             font-size: 0.9rem;
         }
-    </style>
+    
+        .btn-voice {
+            background-color: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Lato', sans-serif;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .btn-voice span {
+            color: var(--gold);
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .btn-voice:hover {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+</style>
 </head>
 <body>
 
@@ -173,7 +199,14 @@
         <div class="container">
             <h2>We don't just teach English. We install the academic literacy of the future.</h2>
             <p>Bringing Ontario’s elite, data-driven literacy framework to ambitious families. The definitive premium upgrade from mass-market ESL programs.</p>
-            <a href="#contact" class="btn-gold">Begin the Journey</a>
+            
+            <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <a href="#contact" class="btn-gold">Begin the Journey</a>
+                <button class="btn-voice" onclick="alert('ElevenLabs Voice Note: Welcome to NAES...')">
+                    <span>▶</span> Hear from the Founder
+                </button>
+            </div>
+
         </div>
     </section>
 
@@ -191,6 +224,28 @@
             <div class="card">
                 <h3>Data-Driven Progression</h3>
                 <p>Elite academics require elite tracking. Our curriculum employs regular "Consolidation Days"—strategic checkpoints where fluency is rigorously timed and measured, guaranteeing continuous, transparent improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section" style="background-color: var(--navy); color: var(--white);">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--gold);">Why NAES? The Ontario 2023 Advantage</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.1rem;">While other programs rely on outdated "three-cueing" guesswork, NAES directly implements the most rigorous mandates of the elite Ontario 2023 Language Curriculum.</p>
+            <div class="grid">
+                <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
+                    <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">1. Systematic Orthographic Mapping</h3>
+                    <p>We mandate direct, explicit instruction in phonemic awareness. Students do not memorize shapes; they neurologically map speech sounds directly to graphemes, creating permanent cognitive anchors.</p>
+                </div>
+                <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
+                    <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">2. Advanced Morphology Analysis</h3>
+                    <p>Moving beyond basic syllables, our students dissect prefixes, suffixes, and Greek/Latin roots. This specific Ontario 2023 requirement exponentially accelerates academic vocabulary acquisition.</p>
+                </div>
+                <div style="padding: 2rem; border-left: 3px solid var(--gold); background-color: rgba(255,255,255,0.05);">
+                    <h3 style="color: var(--gold); font-size: 1.4rem; margin-bottom: 1rem;">3. Fluency & Cognitive Automaticity</h3>
+                    <p>We measure prosody and processing speed. By automating the foundational mechanics of reading, we free up the brain's executive working memory entirely for high-level critical thinking and synthesis.</p>
+                </div>
             </div>
         </div>
     </section>

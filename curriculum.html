@@ -112,7 +112,52 @@
             padding: 3rem 2rem;
             font-size: 0.9rem;
         }
-    </style>
+    
+        .phase-cards {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .phase-card {
+            flex: 1;
+            min-width: 280px;
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border: 1px solid #e1e1e1;
+            border-top: 5px solid var(--navy);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .phase-card:hover {
+            transform: translateY(-10px);
+        }
+        .phase-card::before {
+            content: attr(data-phase);
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 6rem;
+            font-family: 'Playfair Display', serif;
+            color: rgba(205, 171, 99, 0.1);
+            font-weight: bold;
+            z-index: 0;
+        }
+        .phase-card h4 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .phase-card p, .phase-card ul {
+            position: relative;
+            z-index: 1;
+        }
+</style>
 </head>
 <body>
 
@@ -147,6 +192,16 @@
             </ul>
         </div>
 
+        
+        <div class="content-block" style="background-color: var(--navy); color: var(--white); border-left: none; border-top: 5px solid var(--gold);">
+            <h3 style="color: var(--gold);"><span style="color: var(--white);">›</span> Pedagogical Depth: The Science of Reading</h3>
+            <p>Our methodology is not based on traditional "guessing" games. It is strictly engineered around neurocognitive research.</p>
+            <ul style="color: var(--white);">
+                <li><strong>Grapheme-Phoneme Correspondence (GPC):</strong> We establish absolute neurological links between visual symbols and acoustic sounds. This eliminates the "three-cueing" system error common in lesser programs.</li>
+                <li><strong>Cognitive Load Theory:</strong> By driving foundational decoding to a state of complete automaticity, we intentionally reduce intrinsic cognitive load. This physiological shift is what allows our students to effortlessly process Ivy League-level text complexities.</li>
+            </ul>
+        </div>
+
         <div class="content-block">
             <h3>US Rigor: Text Complexity & Inquiry-Based Application</h3>
             <p>While establishing the strongest foundational mapping via the Ontario model, NAES immediately elevates the intellectual ceiling by introducing the sophisticated text complexity and inquiry-based analysis demanded by top US academic standards.</p>
@@ -157,15 +212,25 @@
             </ul>
         </div>
 
-        <div class="content-block">
-            <h3>The Best of Both Worlds: The Hybrid Sweet Spot</h3>
-            <p>By using clean-room synthesis, we identified the critical weakness of most programs: they either build good decoders who cannot comprehend complex texts, or strong thinkers who lack foundational decoding speed. NAES closes this gap.</p>
-            <ul>
-                <li><strong>Phase 1: Precision Installation.</strong> We use the explicit, systematic Ontario framework to install bulletproof decoding logic and standard North American cadence.</li>
-                <li><strong>Phase 2: Academic Ascension.</strong> We deploy US Common Core methodologies to stretch intellectual capacity through dense text and inquiry-based debate.</li>
-                <li><strong>Result:</strong> Global students who process, speak, and synthesize information at the highest echelon of North American academic capability.</li>
-            </ul>
+        
+        <div style="margin-top: 4rem;">
+            <h2 style="text-align: center; font-size: 2.2rem;">The 3 Phases of Learning</h2>
+            <div class="phase-cards">
+                <div class="phase-card" data-phase="1">
+                    <h4>Precision Installation</h4>
+                    <p>Utilizing the explicit, systematic Ontario framework, we install bulletproof decoding logic, absolute grapheme-phoneme mapping, and standard North American cadence.</p>
+                </div>
+                <div class="phase-card" data-phase="2">
+                    <h4>Fluency Automation</h4>
+                    <p>Through rigorous, data-tracked drills, decoding speed is scaled until word recognition bypasses conscious thought, fundamentally altering the student's cognitive processing capacity.</p>
+                </div>
+                <div class="phase-card" data-phase="3">
+                    <h4>Academic Ascension</h4>
+                    <p>We deploy US Common Core methodologies to stretch intellectual capacity through conceptually dense texts, inquiry-based debate, and cross-curricular synthesis.</p>
+                </div>
+            </div>
         </div>
+
 
     </section>
 
