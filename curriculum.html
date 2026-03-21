@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum - NAES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #172c4b;
+            --gold: #cdab63;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark-gray);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-top: 0;
+        }
+
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .header-nav {
+            margin-top: 1rem;
+        }
+
+        .header-nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .page-header {
+            background-color: var(--light-bg);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .content-block {
+            background-color: var(--white);
+            border-left: 5px solid var(--gold);
+            padding: 2rem 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .content-block h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .content-block h3::before {
+            content: '›';
+            color: var(--gold);
+            font-size: 2rem;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .content-block p {
+            font-size: 1.1rem;
+        }
+
+        .content-block ul {
+            font-size: 1.1rem;
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .content-block li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #0d192c;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
+            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Ontario Certified Excellence</p>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="curriculum.html" style="color: var(--gold); font-weight: bold;">Curriculum</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h2>The Curriculum Breakdown</h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Grounded in Ontario's data-driven literacy framework, the NAES method bridges the gap between basic ESL and elite North American academic performance.</p>
+        </div>
+    </section>
+
+    <section class="section container">
+        
+        <div class="content-block">
+            <h3>The Signature Phonics Sequence</h3>
+            <p>Our foundation is built upon a proven, evidence-based instructional framework developed by North America's leading literacy researchers. Unlike generic memorization programs, our Sequence explicitly maps phonemic awareness to morphological structures.</p>
+            <ul>
+                <li><strong>Subsyllabic and Sublexical Decoding:</strong> Students learn to automatically identify complex letter clusters and root words, drastically increasing word recognition speed.</li>
+                <li><strong>Accuracy Before Speed:</strong> The method emphasizes precise phonological articulation from Day One, eliminating standard ESL accents and installing standard North American cadence.</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>"Quicks" Fluency Automation</h3>
+            <p>Fluency is not just reading fast; it is the automation of cognitive processing. To improve reading fluency, NAES implements intensive daily fluency activities known as "Quicks".</p>
+            <ul>
+                <li><strong>Rapid Automated Naming:</strong> Repeated, varied practice at the single letter, cluster, and whole-word levels.</li>
+                <li><strong>Timed Consolidation:</strong> Monitored practice sessions where students use stopwatches to chart their processing speed, directly observing their own cognitive growth.</li>
+                <li><strong>Neurological Reprogramming:</strong> By automating decoding, the brain's working memory is entirely freed up for high-level comprehension and critical analysis.</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>The Peer Leadership Protocol</h3>
+            <p>In our model, learning is not passive. Students actively teach and monitor each other, developing executive functioning skills crucial for Ivy League and Top-Tier university environments.</p>
+            <ul>
+                <li><strong>Active Listening and Metric Tracking:</strong> One student reads while the partner listens, times the exercise, and systematically tracks hesitations or errors.</li>
+                <li><strong>The 3-Second Rule:</strong> Students learn academic empathy and intervention, learning exactly when to provide a word to a struggling peer to maintain flow.</li>
+                <li><strong>Constructive Correction:</strong> Upon completion, the listening partner corrects mistakes in a structured, professional manner, fostering academic leadership and communication.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 North American English Standard. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

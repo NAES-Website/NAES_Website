@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - NAES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #172c4b;
+            --gold: #cdab63;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark-gray);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-top: 0;
+        }
+
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .header-nav {
+            margin-top: 1rem;
+        }
+
+        .header-nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .page-header {
+            background-color: var(--light-bg);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .bio-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .bio-text {
+            flex: 1;
+            min-width: 350px;
+            font-size: 1.15rem;
+        }
+
+        .bio-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-image {
+            flex: 1;
+            min-width: 350px;
+            background-color: var(--light-bg);
+            border: 1px solid #e1e1e1;
+            border-bottom: 8px solid var(--gold);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .bio-image h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-image h4 {
+            color: var(--gold);
+            font-family: 'Lato', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .mission-callout {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 3rem;
+            margin-top: 4rem;
+            border-left: 8px solid var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .mission-callout h3 {
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: #0d192c;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
+            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Ontario Certified Excellence</p>
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html" style="color: var(--gold); font-weight: bold;">About Us</a>
+                <a href="curriculum.html">Curriculum</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h2>The NAES Origin</h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Establishing the global benchmark for elite academic literacy, from Ontario to the world.</p>
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="bio-section">
+            <div class="bio-text">
+                <p>The global education landscape is saturated with generic ESL tools that do little more than introduce basic English. Mass-market phonics programs prioritize rote memorization over cognitive fluency, leaving students unprepared for the rigors of Western academic institutions.</p>
+                <p><strong>The North American English Standard (NAES) was created to eliminate this gap.</strong></p>
+                <p>Our Founder serves as the Standard-Bearer for authentic North American literacy. Embedded deeply in the prestigious Ontario educational system—widely recognized as one of the most effective, data-driven frameworks in the world—our founder recognized the critical necessity to export this level of excellence to ambitious, high-net-worth families globally.</p>
+                <p>We do not view English simply as a secondary language; we view it as an operating system for elite intellects. By engineering curriculum that marries decoding with cognitive mapping, we are installing the exact academic architecture used in North America's top-tier elementary programs directly into the minds of future leaders in India, Brazil, and China.</p>
+            </div>
+            
+            <div class="bio-image">
+                <h3>The Founder</h3>
+                <h4>Architect of the Standard</h4>
+                <p style="margin-top: 2rem; font-style: italic; color: var(--dark-gray); font-size: 1rem;">"We are not selling a reading program. We are providing an Ivy League preparatory foundation, beginning at the phonemic level. That is the Ontario difference."</p>
+            </div>
+        </div>
+
+        <div class="mission-callout">
+            <h3>Our Mandate</h3>
+            <p>To provide uncompromising, data-driven academic literacy training to international students, ensuring they possess the processing speed, comprehension depth, and standard North American cadence required to dominate global academics.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 North American English Standard. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
