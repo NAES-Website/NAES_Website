@@ -1,217 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assessment & Diagnostics - NAES</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #172c4b;
-            --gold: #cdab63;
-            --white: #FFFFFF;
-            --light-bg: #F8F9FA;
-            --dark-gray: #333333;
-        }
-        
-        body {
-            font-family: 'Lato', sans-serif;
-            color: var(--dark-gray);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Assessment & Diagnostics - NAES</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+ <style>
+ :root {
+ --navy: #172c4b;
+ --gold: #cdab63;
+ --white: #FFFFFF;
+ --light-bg: #F8F9FA;
+ --dark-gray: #333333;
+ }
+ 
+ body {
+ font-family: 'Lato', sans-serif;
+ color: var(--dark-gray);
+ margin: 0;
+ padding: 0;
+ line-height: 1.6;
+ }
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            color: var(--navy);
-            margin-top: 0;
-        }
+ h1, h2, h3, h4, h5, h6 {
+ font-family: 'Playfair Display', serif;
+ color: var(--navy);
+ margin-top: 0;
+ }
 
-        header {
-            background-color: var(--navy);
-            color: var(--white);
-            padding: 2rem 0;
+ header {
+ background-color: var(--navy);
+ color: var(--white);
+ padding: 2rem 0;
+ text-align: center;
+ border-bottom: 5px solid var(--gold);
+ }
+
+ .header-nav {
+ margin-top: 1rem;
+ }
+
+ .header-nav a {
+ color: var(--white);
+ text-decoration: none;
+ margin: 0 1rem;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ font-size: 0.9rem;
+ }
+
+ .page-header {
+ background-color: var(--light-bg);
+ padding: 4rem 2rem;
+ text-align: center;
+ }
+
+ .page-header h2 {
+ font-size: 2.8rem;
+ margin-bottom: 1rem;
+ }
+
+ .section {
+ padding: 4rem 2rem;
+ }
+
+ .container {
+ max-width: 1000px;
+ margin: 0 auto;
+ }
+
+ .content-block {
+ background-color: var(--white);
+ border-left: 5px solid var(--gold);
+ padding: 2rem 3rem;
+ margin-bottom: 2rem;
+ box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+ }
+
+ .content-block h3 {
+ font-size: 1.8rem;
+ margin-bottom: 1rem;
+ display: flex;
+ align-items: center;
+ }
+
+ .content-block h3::before {
+ content: '›';
+ color: var(--gold);
+ font-size: 2rem;
+ margin-right: 0.5rem;
+ font-weight: bold;
+ }
+
+ .content-block p {
+ font-size: 1.1rem;
+ }
+
+ .content-block ul {
+ font-size: 1.1rem;
+ padding-left: 1.5rem;
+ margin-top: 1rem;
+ }
+
+ .content-block li {
+ margin-bottom: 0.5rem;
+ }
+
+ footer {
+ background-color: #0d192c;
+ color: var(--white);
+ padding: 3rem 2rem;
+ font-size: 0.9rem;
+ }
+ 
+ .phase-cards {
+ display: flex;
+ gap: 2rem;
+ margin-top: 3rem;
+ flex-wrap: wrap;
+ }
+ .phase-card {
+ flex: 1;
+ min-width: 280px;
+ background: linear-gradient(145deg, #ffffff, #f0f0f0);
+ border: 1px solid #e1e1e1;
+ border-top: 5px solid var(--navy);
+ border-radius: 8px;
+ padding: 2.5rem;
+ box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+ position: relative;
+ overflow: hidden;
+ transition: transform 0.3s ease;
+ }
+ .phase-card:hover {
+ transform: translateY(-10px);
+ }
+ .phase-card::before {
+ content: attr(data-phase);
+ position: absolute;
+ top: -15px;
+ right: -10px;
+ font-size: 6rem;
+ font-family: 'Playfair Display', serif;
+ color: rgba(205, 171, 99, 0.1);
+ font-weight: bold;
+ z-index: 0;
+ }
+ .phase-card h4 {
+ font-size: 1.5rem;
+ color: var(--navy);
+ margin-bottom: 1rem;
+ position: relative;
+ z-index: 1;
+ }
+ .phase-card p, .phase-card ul {
+ position: relative;
+ z-index: 1;
+ }
+
+        .chevron-divider {
             text-align: center;
-            border-bottom: 5px solid var(--gold);
-        }
-
-        .header-nav {
-            margin-top: 1rem;
-        }
-
-        .header-nav a {
-            color: var(--white);
-            text-decoration: none;
-            margin: 0 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-
-        .page-header {
-            background-color: var(--light-bg);
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .page-header h2 {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .section {
-            padding: 4rem 2rem;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .content-block {
-            background-color: var(--white);
-            border-left: 5px solid var(--gold);
-            padding: 2rem 3rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .content-block h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .content-block h3::before {
-            content: '›';
+            margin: 4rem 0;
             color: var(--gold);
             font-size: 2rem;
-            margin-right: 0.5rem;
-            font-weight: bold;
+            letter-spacing: 15px;
+            font-weight: 300;
+            opacity: 0.8;
         }
-
-        .content-block p {
-            font-size: 1.1rem;
+        .chevron-divider::after {
+            content: '› ❖ ‹';
         }
-
-        .content-block ul {
-            font-size: 1.1rem;
-            padding-left: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .content-block li {
-            margin-bottom: 0.5rem;
-        }
-
-        footer {
-            background-color: #0d192c;
-            color: var(--white);
-            padding: 3rem 2rem;
-            font-size: 0.9rem;
-        }
-    
-        .phase-cards {
+        .header-container {
             display: flex;
-            gap: 2rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-        .phase-card {
-            flex: 1;
-            min-width: 280px;
-            background: linear-gradient(145deg, #ffffff, #f0f0f0);
-            border: 1px solid #e1e1e1;
-            border-top: 5px solid var(--navy);
-            border-radius: 8px;
-            padding: 2.5rem;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-        .phase-card:hover {
-            transform: translateY(-10px);
-        }
-        .phase-card::before {
-            content: attr(data-phase);
-            position: absolute;
-            top: -15px;
-            right: -10px;
-            font-size: 6rem;
-            font-family: 'Playfair Display', serif;
-            color: rgba(205, 171, 99, 0.1);
-            font-weight: bold;
-            z-index: 0;
-        }
-        .phase-card h4 {
-            font-size: 1.5rem;
-            color: var(--navy);
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-        .phase-card p, .phase-card ul {
-            position: relative;
-            z-index: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
         }
 </style>
 </head>
 <body>
 
-    <header>
-        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
-            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Ontario Certified Excellence</p>
-            <nav style="margin-top: 1rem;">
-                <a href="index.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Home</a>
-                <a href="about.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">About Us</a>
-                <a href="curriculum.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Curriculum</a>
-                <a href="assessment.html" style="color: var(--gold); font-weight: bold; text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Assessment</a>
-            </nav>
-        </div>
-    </header>
+ <header>
+ <div class="container header-container">
+ <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
+ <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Bi-National Certified Excellence</p>
+ <nav style="margin-top: 1rem;">
+ <a href="index.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Home</a>
+ <a href="about.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">About Us</a>
+ <a href="curriculum.html" style="color: var(--white); text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Curriculum</a>
+ <a href="assessment.html" style="color: var(--gold); font-weight: bold; text-decoration: none; margin: 0 1rem; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Assessment</a>
+ </nav>
+ </div>
+ </header>
 
-    
-    
-    <section class="page-header">
-        <div class="container">
-            <h2>The Assessment Engine</h2>
-            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Beyond subjective grading. A data-driven diagnostic suite combining AI-driven auditory analysis with cognitive load measurement.</p>
-        </div>
-    </section>
-
+ 
+ 
+ <section class="page-header">
+ <div class="container">
+ <h2>The Assessment Engine</h2>
+ <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Beyond subjective grading. A data-driven diagnostic suite combining AI-driven auditory analysis with cognitive load measurement.</p>
+ </div>
+ </section>
+    <div class="chevron-divider"></div>
     <section class="section container">
-        <div class="content-block" style="border-top: 5px solid var(--gold); border-left: none; box-shadow: 0 10px 20px rgba(0,0,0,0.08);">
-            <h3>Data, Not Opinions</h3>
-            <p>The NAES Assessment Protocol tracks reading the way an engineer tracks a structural load test. We do not ask "did they understand it?" We measure the exact millisecond hesitation between the grapheme presentation and the acoustic output.</p>
-            <ul>
-                <li><strong>Acoustic Input (AI Cadence Modeling):</strong> Using advanced neural Text-to-Speech engines, we expose the student to the perfect, standardized North American cadence, training the ear for precise replication.</li>
-                <li><strong>Acoustic Output (Speech-to-Text Precision):</strong> Students undergo rigorous Read-Aloud assessments. Our proprietary algorithms analyze fluency, miscue ratios, and phonological accuracy against the native standard.</li>
-                <li><strong>Cognitive Capacity Tracking:</strong> We generate quantifiable metrics showing the reduction of decoding effort over time, proving the transition of brain power from "reading words" to "analyzing concepts."</li>
-            </ul>
-        </div>
+ <div class="content-block" style="border-top: 5px solid var(--gold); border-left: none; box-shadow: 0 10px 20px rgba(0,0,0,0.08);">
+ <h3>Data, Not Opinions</h3>
+ <p>The NAES Assessment Protocol tracks reading the way an engineer tracks a structural load test. We do not ask "did they understand it?" We measure the exact millisecond hesitation between the grapheme presentation and the acoustic output.</p>
+ <ul>
+ <li><strong>Acoustic Input (AI Cadence Modeling):</strong> Using advanced neural Text-to-Speech engines, we expose the student to the perfect, standardized North American cadence, training the ear for precise replication.</li>
+ <li><strong>Acoustic Output (Speech-to-Text Precision):</strong> Students undergo rigorous Read-Aloud assessments. Our proprietary algorithms analyze fluency, miscue ratios, and phonological accuracy against the native standard.</li>
+ <li><strong>Cognitive Capacity Tracking:</strong> We generate quantifiable metrics showing the reduction of decoding effort over time, proving the transition of brain power from "reading words" to "analyzing concepts."</li>
+ </ul>
+ </div>
 
-        <div class="content-block" style="background-color: var(--light-bg); border-left: 5px solid var(--navy);">
-            <h3>Continuous Executive Reporting</h3>
-            <p>Whether for a child preparing for an elite international academy or an executive tracking their linguistic ROI, NAES provides continuous, transparent, boardroom-ready progress dashboards.</p>
-            <div style="text-align: center; margin-top: 2rem;">
-                <a href="#demo" class="btn-gold" style="background-color: var(--navy); color: var(--gold);">Request an Assessment Demo</a>
-            </div>
-        </div>
-    </section>
+ <div class="content-block" style="background-color: var(--light-bg); border-left: 5px solid var(--navy);">
+ <h3>Continuous Executive Reporting</h3>
+ <p>Whether for a child preparing for an elite international academy or an executive tracking their linguistic ROI, NAES provides continuous, transparent, boardroom-ready progress dashboards.</p>
+ <div style="text-align: center; margin-top: 2rem;">
+ <a href="#demo" class="btn-gold" style="background-color: var(--navy); color: var(--gold);">Request an Assessment Demo</a>
+ </div>
+ </div>
+ </section>
 
 
 
-    <footer>
-        <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.8rem; line-height: 1.5;">
-            <p>&copy; 2026 North American English Standard. All rights reserved.</p>
-            <p style="margin-top: 1rem;"><strong>Intellectual Property & Terms of Use:</strong> All NAES methodologies, materials, and instructional sequences are the exclusive proprietary property of The Founder and the North American English Standard.</p>
-            <p style="margin-top: 0.5rem; font-style: italic;"><strong>Standard Disclaimer:</strong> The NAES is an independent educational standard. We are not affiliated with, endorsed by, or licensed by the Ontario Ministry of Education or the US Department of Education. Our curriculum is an original synthesis of North American evidence-based literacy research.</p>
-        </div>
-    </footer>
+ <footer>
+ <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.8rem; line-height: 1.5;">
+ <p>&copy; North American English Standard. All rights reserved.</p>
+ <p style="margin-top: 1rem;"><strong>Intellectual Property & Terms of Use:</strong> All NAES methodologies, materials, and instructional sequences are the exclusive proprietary property of The Founder and the North American English Standard.</p>
+ <p style="margin-top: 0.5rem; font-style: italic;"><strong>Standard Disclaimer:</strong> The NAES is an independent educational standard. We are not affiliated with, endorsed by, or licensed by the North America Ministry of Education or the US Department of Education. Our curriculum is an original synthesis of North American evidence-based literacy research.</p>
+ </div>
+ </footer>
 
 </body>
 </html>
