@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North American English Standard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #002147;
+            --gold: #C5A059;
+            --white: #FFFFFF;
+            --light-bg: #F8F9FA;
+            --dark-gray: #333333;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark-gray);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-top: 0;
+        }
+
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        header h1 {
+            color: var(--gold);
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .hero {
+            background-color: var(--light-bg);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: var(--dark-gray);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #b59048;
+        }
+
+        .section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 1rem auto 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid #e1e1e1;
+            padding: 2.5rem;
+            border-top: 4px solid var(--navy);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            color: var(--gold);
+        }
+
+        footer {
+            background-color: #00152D;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
+            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">North American English Standard - Ontario Certified Excellence</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>We don't just teach English. We install the academic literacy of the future.</h2>
+            <p>Bringing Ontario’s elite, data-driven literacy framework to ambitious families. The definitive premium upgrade from mass-market ESL programs.</p>
+            <a href="#contact" class="btn-gold">Begin the Journey</a>
+        </div>
+    </section>
+
+    <section class="section container">
+        <h2 class="section-title">The NAES Advantage</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Fluency First Philosophy</h3>
+                <p>Most ESL programs stop at basic decoding. We demand more. Using our Signature Phonics Sequence, we train students to process language with the speed, accuracy, and cadence of a native North American speaker.</p>
+            </div>
+            <div class="card">
+                <h3>The Partnership Model</h3>
+                <p>The Ontario method develops leaders. The NAES curriculum embeds peer-to-peer accountability, training students to actively listen, track metrics, and provide constructive peer correction for elite international classrooms.</p>
+            </div>
+            <div class="card">
+                <h3>Data-Driven Progression</h3>
+                <p>Elite academics require elite tracking. Our curriculum employs regular "Consolidation Days"—strategic checkpoints where fluency is rigorously timed and measured, guaranteeing continuous, transparent improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Secure Your Child's Academic Future</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem auto;">Join the exclusive waitlist for our elite literacy programs in India, Brazil, and China.</p>
+            <a href="mailto:founder@naes.org" class="btn-gold">Request an Invitation</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 North American English Standard. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
