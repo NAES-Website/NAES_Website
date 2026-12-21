@@ -558,6 +558,144 @@ img,svg{max-width:100%}
 
 .show-xs{display:none}
 
+/* StoryPaws v5: Language Switcher & RTL Support */
+.lang-select{
+  min-height:48px;padding:8px 12px;border-radius:999px;
+  border:1.5px solid var(--outline);background:var(--surface);color:var(--navy);
+  font-family:var(--font-tile);font-weight:600;font-size:0.84rem;cursor:pointer;
+}
+.lang-select:focus{border-color:var(--sky);outline:3px solid rgba(56,189,248,0.35)}
+.phonics-ltr{direction:ltr;unicode-bidi:isolate}
+
+/* StoryPaws v5: 5-Step Kid-Independent Quest */
+.quest-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;padding-bottom:14px;border-bottom:1.5px solid var(--outline);
+}
+.quest-stepper{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}
+.quest-dot{
+  flex:1;min-width:56px;min-height:48px;padding:8px 10px;border-radius:14px;
+  border:1.5px solid var(--outline);background:var(--bg);color:var(--muted);
+  font-family:var(--font-tile);font-weight:700;font-size:0.8rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+}
+.quest-dot.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.quest-dot.done{background:var(--emerald-soft);color:var(--on-emerald-soft);border-color:var(--emerald-dark)}
+.quest-pane{display:none;animation:fadeSlide .22s ease}
+.quest-pane.active{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.quest-prompt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--sky-soft);border:1.5px solid #bae6fd;border-radius:16px;
+  padding:14px 16px;margin-bottom:16px;
+}
+.quest-prompt-text{font-family:var(--font-tile);font-weight:700;font-size:0.96rem;color:var(--on-sky-soft);flex:1;min-width:200px}
+.parent-guide-panel{
+  display:none;background:var(--gold-soft);border:1.5px solid #f0c94a;
+  border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:0.9rem;color:var(--on-gold-soft);
+}
+.parent-guide-panel.open{display:block}
+.quest-nav-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:22px;padding-top:16px;border-top:1.5px solid var(--outline);
+}
+
+/* Listen & Catch Mini-Game */
+.catch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.catch-card{
+  min-height:68px;padding:14px 18px;border-radius:16px;
+  border:2px solid var(--outline);border-bottom:5px solid #d5c5b0;
+  background:var(--surface);color:var(--navy);
+  font-family:var(--font-display);font-size:1.55rem;font-weight:700;cursor:pointer;
+  transition:transform .12s ease,border-color .15s ease,background .15s ease;
+}
+.catch-card:hover{border-color:var(--sky);transform:translateY(-2px)}
+.catch-card.correct{background:var(--emerald-soft);border-color:var(--emerald-dark);color:var(--on-emerald-soft)}
+.catch-card.wrong{background:#FEF2F2;border-color:#DC2626;color:#991B1B}
+
+/* Mini-Storybook Read-Along Highlight */
+.story-card{
+  background:var(--gold-soft);border:2px solid #f0c94a;border-radius:18px;
+  padding:20px;margin:12px 0;display:flex;flex-direction:column;gap:10px;
+}
+.story-line{
+  font-family:var(--font-tile);font-size:1.22rem;font-weight:700;color:var(--navy);
+  line-height:1.65;
+}
+.story-word{padding:2px 4px;border-radius:6px;transition:background .12s ease}
+.story-word.speaking{background:#FF6B4A;color:#FFFFFF}
+
+/* Quiz Audio Choice Row */
+.quiz-row{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.quiz-row .quiz-opt{margin-bottom:0;flex:1}
+.quiz-listen-btn{
+  min-width:52px;min-height:52px;border-radius:14px;border:2px solid var(--outline);
+  background:var(--surface);color:var(--navy);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.quiz-listen-btn:hover{border-color:var(--sky);background:var(--sky-soft)}
+
+/* Step 5: Celebration Confetti & Earned Reward */
+.celebration-box{
+  position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(180deg,#FFF7DB 0%,#FFF9F0 100%);
+  border:2px solid var(--gold);border-radius:22px;padding:34px 22px;
+}
+.confetti-row{display:flex;justify-content:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.confetti-dot{
+  width:14px;height:14px;border-radius:4px;display:inline-block;
+  animation:confettiPop 1.4s ease-in-out infinite alternate;
+}
+@keyframes confettiPop{from{transform:translateY(0) rotate(0)}to{transform:translateY(-10px) rotate(35deg)}}
+.stars-display{font-size:2.75rem;color:#F5B700;letter-spacing:6px;margin:8px 0}
+
+/* Dashboard v5: Daily Warmup, Milestones, Printables Vault & Parent Insights */
+.warmup-card{
+  background:linear-gradient(135deg,#FFF0EC 0%,#FFF9F0 100%);
+  border:2px solid var(--coral);border-radius:22px;padding:22px;margin-top:24px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.warmup-chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.warmup-word-btn{
+  min-height:48px;padding:10px 16px;border-radius:999px;
+  border:1.5px solid var(--coral);background:#FFFFFF;color:var(--navy);
+  font-family:var(--font-tile);font-weight:700;font-size:0.94rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.warmup-word-btn.cleared{background:var(--emerald-soft);border-color:var(--emerald-dark);color:var(--on-emerald-soft)}
+.milestone-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.ms-dot{
+  min-height:48px;border-radius:12px;border:1.5px solid var(--outline);background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--font-tile);font-size:0.74rem;font-weight:700;color:var(--muted);
+}
+.ms-dot.earned{background:var(--gold-soft);border-color:var(--gold);color:var(--on-gold-soft)}
+.vault-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.vault-item{
+  min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--outline);
+  background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:0.86rem;font-weight:600;color:var(--navy);
+}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat-tile{background:var(--bg);border:1.5px solid var(--outline);border-radius:14px;padding:12px;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(--navy);line-height:1.1}
+.stat-lbl{font-size:0.74rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.auth-tabs{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:14px;border:1.5px solid var(--outline);margin-bottom:14px}
+.auth-tab{
+  flex:1;min-height:48px;border:none;border-radius:10px;background:transparent;
+  font-family:var(--font-tile);font-weight:700;font-size:0.82rem;color:var(--muted);cursor:pointer;
+}
+.auth-tab.active{background:var(--navy);color:#FFFFFF}
+.consent-row{
+  display:flex;align-items:flex-start;gap:10px;margin:12px 0 16px;
+  font-size:0.84rem;color:var(--navy);background:var(--bg);
+  border:1.5px solid var(--outline);border-radius:12px;padding:12px;
+}
+.consent-row input[type="checkbox"]{width:22px;height:22px;min-width:22px;margin-top:2px;accent-color:var(--coral)}
+@media (prefers-reduced-motion: reduce){
+  .confetti-dot,.quest-pane{animation:none !important}
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px){
   .hero-grid,.dash-hero,.map-layout{grid-template-columns:1fr}
@@ -587,6 +725,7 @@ img,svg{max-width:100%}
   .brand-swoosh{height:5px}
   .brand-sub{display:none}
   .brand-text{font-size:1.18rem}
+  .lang-select{max-width:112px;padding:8px;font-size:0.78rem}
   .phoneme-tile{width:62px;height:62px;font-size:1.65rem}
   .section{padding:44px 0}
 }

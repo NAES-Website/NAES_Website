@@ -9,6 +9,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .checkout-banner {
+      background: var(--emerald-soft); border: 2px solid var(--emerald-dark); color: var(--on-emerald-soft);
+      border-radius: 18px; padding: 14px 18px; margin-bottom: 18px; font-weight: 700;
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .checkout-banner.open { display: flex; }
+    .modal-scroll { max-height: 88vh; overflow-y: auto; }
+    .child-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .child-pill {
+      min-height: 48px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--outline);
+      background: var(--bg); font-family: var(--font-tile); font-weight: 700; font-size: 0.84rem;
+      color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .child-pill.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .sound-pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sound-pill {
+      padding: 6px 12px; border-radius: 999px; font-family: var(--font-tile); font-weight: 700; font-size: 0.8rem;
+      background: var(--emerald-soft); color: var(--on-emerald-soft); border: 1px solid #a7f3d0;
+    }
+    .tricky-pill {
+      padding: 6px 12px; border-radius: 999px; font-family: var(--font-tile); font-weight: 700; font-size: 0.8rem;
+      background: #FEF2F2; color: #991B1B; border: 1px solid #fecaca; cursor: pointer;
+    }
+    .world-bar-row { margin-bottom: 8px; font-size: 0.84rem; }
+    .world-bar-track { height: 8px; border-radius: 999px; background: var(--outline); overflow: hidden; margin-top: 4px; }
+    .world-bar-fill { height: 100%; background: linear-gradient(90deg, var(--coral), var(--gold)); border-radius: 999px; }
+    @media (max-width: 640px) {
+      .lang-select { max-width: 112px; padding: 8px 8px; font-size: 0.78rem; }
+      .milestone-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,24 +50,29 @@
       <a class="brand" id="headerBrand" href="index.html" aria-label="StoryPaws — Home">StoryPaws</a>
 
       <nav class="nav-desktop" aria-label="Dashboard navigation">
-        <a class="nav-link" href="#adventure-map">Adventure Map</a>
-        <a class="nav-link" href="#sticker-shelf">Sticker Shelf</a>
-        <a class="nav-link" href="index.html#pricing">Pricing</a>
+        <a class="nav-link" href="#adventure-map" data-i18n="navMap">Adventure Map</a>
+        <a class="nav-link" href="#sticker-shelf">Stickers &amp; Vault</a>
+        <button type="button" class="nav-link" id="navPricingBtn" style="background:none;border:none;cursor:pointer;font:inherit;padding:0;" data-i18n="navPricing">Pricing</button>
       </nav>
 
       <div class="header-actions">
+        <div id="langSwitcher"></div>
         <span class="pill pill-gold hide-mobile" id="headerStreak"></span>
-        <span id="userGreeting" class="hide-mobile" style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);"></span>
-        <button id="authBtn" type="button" class="btn btn-outline btn-sm">Sign In</button>
+        <button id="parentZoneBtn" type="button" class="btn btn-navy btn-sm">🔒 <span class="hide-xs" data-i18n="parentZone">Parent Zone</span></button>
+        <button id="authBtn" type="button" class="btn btn-outline btn-sm hide-mobile">Sign In</button>
       </div>
     </div>
   </header>
 
   <main id="main" class="container" style="padding-top:24px;padding-bottom:64px;">
-    <!-- Compact Mobile Anchor Tabs -->
+    <div class="checkout-banner" id="checkoutBanner" role="status" aria-live="polite">
+      <span>🎉 Welcome to StoryPaws All-Access Pro! All 100 structured literacy lessons are now unlocked.</span>
+      <button type="button" class="btn btn-outline btn-sm" id="dismissCheckoutBtn">Got it</button>
+    </div>
+
     <div class="mobile-dash-tabs" role="navigation" aria-label="Quick section jump">
       <a class="btn btn-outline btn-sm" style="flex:1;" href="#adventure-map">Adventure Map</a>
-      <a class="btn btn-outline btn-sm" style="flex:1;" href="#sticker-shelf">Sticker Shelf</a>
+      <a class="btn btn-outline btn-sm" style="flex:1;" href="#sticker-shelf">Stickers &amp; Vault</a>
     </div>
 
     <!-- Continue Lesson Hero Card -->
@@ -45,10 +82,11 @@
           <span class="pill pill-emerald" id="planPill">Free Plan (Lessons 1–10)</span>
           <span class="pill pill-navy" id="guestPill">Guest Explorer Mode</span>
           <span class="pill pill-gold" id="mobileStreak"></span>
+          <span class="pill pill-sky" id="starsPill">0 Stars</span>
         </div>
-        <h1>Your 6-World Reading Adventure</h1>
+        <h1 id="dashHeadline">Your 6-World Reading Adventure</h1>
         <p id="heroSub" style="color:var(--muted);font-size:1rem;max-width:600px;">
-          Try Lessons 1–10 free—sign in anytime to save your streaks and earnable animal stickers.
+          Try Lessons 1–10 free—save your streaks, cloud progress, and earnable trading cards.
         </p>
         <div class="progress-wrap" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall lesson progress">
           <div class="progress-fill" id="progressFill" style="width:0%;"></div>
@@ -69,7 +107,20 @@
       </div>
     </section>
 
-    <!-- Winding 6-World Adventure Map + Earnable Sticker Shelf -->
+    <!-- Daily 2-Minute Sound Warmup (Retention Loop) -->
+    <section class="warmup-card" id="warmupSection" aria-label="Daily 2-minute sound warmup">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="pill pill-coral" style="margin-bottom:6px;">DAILY HABIT • 2 MINS</span>
+          <h2 style="font-size:1.3rem;color:var(--navy);" data-i18n="dailyWarmup">Daily 2-Minute Sound Warmup</h2>
+        </div>
+        <span class="pill pill-sky" id="freezePill">❄️ 1 Streak Freeze Ready</span>
+      </div>
+      <p id="warmupSub" style="color:var(--muted);font-size:0.9rem;margin:0;">Tap any word to hear it aloud, say it clearly, then tap <strong>I Said It!</strong> to clear it.</p>
+      <div class="warmup-chips phonics-ltr" id="warmupChips"></div>
+    </section>
+
+    <!-- Winding 6-World Adventure Map + Stickers, Milestones & Earned Printables Vault -->
     <div class="map-layout">
       <section id="adventure-map" aria-label="6-World Storybook Path">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
@@ -82,18 +133,36 @@
         <div class="world-path" id="worldPath"></div>
       </section>
 
-      <aside id="sticker-shelf" aria-label="Animal Sticker Shelf">
+      <aside id="sticker-shelf" aria-label="Stickers, Milestones and Earned Printables">
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <h2 style="font-size:1.25rem;color:var(--navy);">World Trophies</h2>
+            <span class="pill pill-gold" id="stickerCount">0 / 6</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.86rem;">Complete each world milestone to unlock its full-color mascot trophy.</p>
+          <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <h2 style="font-size:1.25rem;color:var(--navy);">20 Milestone Stickers</h2>
+            <span class="pill pill-emerald" id="milestoneCount">0 / 20</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.86rem;">Earn a golden sticker every 5 lessons completed online.</p>
+          <div class="milestone-grid" id="milestoneGrid"></div>
+        </div>
+
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-            <h2 style="font-size:1.35rem;color:var(--navy);">Animal Sticker Shelf</h2>
-            <span class="pill pill-gold" id="stickerCount">0 / 6 Earned</span>
+            <h2 style="font-size:1.25rem;color:var(--navy);" data-i18n="printVault">Earned Printables</h2>
+            <span class="pill pill-sky">Unlock Online</span>
           </div>
-          <p style="color:var(--muted);font-size:0.9rem;">Complete each world’s milestone to unlock its full-color storybook mascot sticker.</p>
-          <div class="sticker-grid" id="stickerGrid"></div>
+          <p style="color:var(--muted);font-size:0.85rem;">Finish lessons online to unlock personalized reward sheets, cut-out trading cards &amp; certificates.</p>
+          <div class="vault-list" id="vaultList"></div>
 
-          <div style="margin-top:8px;padding-top:16px;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:10px;">
-            <p id="sidebarPriceNote" style="font-size:0.84rem;color:var(--muted);font-weight:600;text-align:center;"></p>
-            <a class="btn btn-sky btn-block" href="index.html#pricing">Unlock All 100 Lessons (Pro) →</a>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:10px;">
+            <p id="sidebarPriceNote" style="font-size:0.82rem;color:var(--muted);font-weight:600;text-align:center;"></p>
+            <button type="button" class="btn btn-sky btn-block" id="sidebarPricingBtn">Unlock All 100 Lessons (Pro) →</button>
           </div>
         </div>
       </aside>
@@ -115,140 +184,304 @@
       </div>
       <p id="worldModalDesc" style="color:var(--muted);margin-bottom:14px;"></p>
       <p id="worldModalPrice" style="font-weight:700;color:var(--navy);margin-bottom:16px;"></p>
-      <a class="btn btn-primary btn-block" href="index.html#pricing">View Regional Pricing &amp; Unlock →</a>
+      <button type="button" class="btn btn-primary btn-block" id="worldModalPricingBtn">Ask Grown-Up to Unlock →</button>
     </div>
   </div>
 
+  <!-- Parent Zone & Family Insights Modal (Protected by Parent Gate) -->
+  <div class="modal-backdrop" id="parentModal" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
+    <div class="modal modal-scroll">
+      <button class="modal-close" id="closeParentModal" type="button" aria-label="Close Parent Zone">×</button>
+      <span class="pill pill-navy" style="margin-bottom:6px;">🔒 Parent Zone • Verified Grown-Up</span>
+      <h2 id="parentModalTitle" style="font-size:1.45rem;margin-bottom:4px;">Family Insights &amp; Profiles</h2>
+      <p style="color:var(--muted);font-size:0.86rem;margin-bottom:10px;" id="cloudStatusNote"></p>
+
+      <div style="margin-bottom:14px;">
+        <strong style="font-size:0.85rem;color:var(--navy);">Child Profiles (up to 3)</strong>
+        <div class="child-switcher" id="childSwitcher"></div>
+        <form id="addChildForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="newChildName" type="text" placeholder="Add child first name" maxlength="20" style="flex:1;min-width:150px;min-height:48px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--outline);" />
+          <button type="submit" class="btn btn-outline btn-sm">+ Add Child</button>
+        </form>
+        <p id="addChildMsg" style="font-size:0.8rem;color:#991B1B;margin-top:4px;display:none;"></p>
+      </div>
+
+      <div class="stats-grid" id="parentStatsGrid"></div>
+
+      <div style="margin:12px 0;">
+        <strong style="font-size:0.85rem;color:var(--navy);">Mastered Sounds</strong>
+        <div class="sound-pill-list phonics-ltr" id="masteredSoundsList"></div>
+      </div>
+
+      <div style="margin:12px 0;">
+        <strong style="font-size:0.85rem;color:var(--navy);">Tricky Words to Practice (tap to hear)</strong>
+        <div class="sound-pill-list phonics-ltr" id="trickyWordsList"></div>
+      </div>
+
+      <div style="margin:14px 0;">
+        <strong style="font-size:0.85rem;color:var(--navy);">World Progress</strong>
+        <div id="worldBreakdownList" style="margin-top:6px;"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--outline);">
+        <button type="button" class="btn btn-sky btn-sm" id="syncNowBtn">Sync Now</button>
+        <a class="btn btn-primary btn-sm" href="index.html#pricing">View Pricing / Plan</a>
+        <a class="btn btn-outline btn-sm" href="login.html" id="parentLoginLink">Account / Cloud Sync</a>
+        <button type="button" class="btn btn-outline btn-sm" id="parentSignOutBtn" style="color:#991B1B;border-color:#fecaca;display:none;">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
+  <script src="audio-engine.js"></script>
   <script src="lessons-data.js"></script>
   <script>
     (function () {
       var A = window.STORYPAWS_ASSETS;
       var G = window.STORYPAWS_GATEKEEPER;
       var C = window.STORYPAWS_CONFIG;
-      var region = C.checkout.regional[G.getRegion()] || C.checkout.regional.IN;
-      var user = G.getUser();
-      var p = G.getProgress();
-      var isPro = G.isPro();
+      var I = window.STORYPAWS_I18N;
+      var AU = window.STORYPAWS_AUDIO;
 
+      var region = C.checkout.regional[G.getRegion()] || C.checkout.regional.IN;
       document.getElementById("headerBrand").innerHTML = A.renderBrandLogo("6-World Adventure Map");
       document.getElementById("siteFooter").innerHTML = A.renderSiteFooter();
 
-      // Signed-out clean Guest state (NO hardcoded "Hi, Maya"!)
-      var greeting = document.getElementById("userGreeting");
-      var guestPill = document.getElementById("guestPill");
-      var authBtn = document.getElementById("authBtn");
-      if (user && user.name) {
-        greeting.textContent = "Hi, " + user.name;
-        guestPill.textContent = "Signed In: " + user.name;
-        document.getElementById("heroSub").textContent = "Welcome back, " + user.name + "! Pick up where you left off and keep your reading streak glowing.";
-        authBtn.textContent = "Sign Out";
-        authBtn.onclick = function () { G.logout(); window.location.reload(); };
-      } else {
-        greeting.textContent = "";
-        guestPill.textContent = "Guest Explorer Mode";
-        authBtn.textContent = "Sign In to Save";
-        authBtn.onclick = function () { window.location.href = "login.html"; };
+      if (G.checkCheckoutSuccess()) {
+        document.getElementById("checkoutBanner").classList.add("open");
+      }
+      document.getElementById("dismissCheckoutBtn").onclick = function () {
+        document.getElementById("checkoutBanner").classList.remove("open");
+      };
+
+      function applyTranslations() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = I.t(el.getAttribute("data-i18n"), el.textContent);
+        });
       }
 
-      var streakHtml = A.icons.flame + " <span>" + p.streakDays + "-Day Streak</span>";
-      document.getElementById("headerStreak").innerHTML = streakHtml;
-      document.getElementById("mobileStreak").innerHTML = streakHtml;
-      document.getElementById("planPill").textContent = isPro ? "All-Access Pro (1–100)" : "Free Plan (Lessons 1–10)";
-
-      document.getElementById("progressFill").style.width = p.percent + "%";
-      document.getElementById("progressBar").setAttribute("aria-valuenow", String(p.percent));
-      document.getElementById("progressLabel").textContent = p.completed + " / 100 lessons completed (" + p.percent + "%)";
-
-      var nextId = (!isPro && p.nextLessonId > 10) ? 10 : p.nextLessonId;
-      var nextLesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === nextId; })[0] || window.STORYPAWS_LESSONS[0];
-      document.getElementById("resumeBtn").href = "lesson.html?id=" + nextLesson.id;
-      document.getElementById("resumeBtn").textContent = "Continue Lesson " + nextLesson.id + ": " + nextLesson.strategyName + " →";
-      document.getElementById("nextUpMascot").innerHTML = A.mascots[nextLesson.mascotKey];
-      document.getElementById("nextUpTitle").textContent = "Lesson " + nextLesson.id + ": " + nextLesson.title;
-      document.getElementById("nextUpMeta").textContent = "Est. 8–10 mins • " + nextLesson.strategyName;
-
-      document.getElementById("sidebarPriceNote").textContent = "From " + region.price + " (" + region.name + ") • 14-day money-back guarantee";
-
-      // Render Winding 6-World Adventure Map
-      var badgeCls = { coral: "pill-coral", sky: "pill-sky", emerald: "pill-emerald", gold: "pill-gold" };
-      var pathEl = document.getElementById("worldPath");
-      pathEl.innerHTML = window.STORYPAWS_WORLDS.map(function (w, idx) {
-        var worldLessons = window.STORYPAWS_LESSONS.filter(function (l) { return l.stage === w.id; });
-        var first = worldLessons[0].id;
-        var mid = worldLessons[Math.floor(worldLessons.length / 2)].id;
-        var last = worldLessons[worldLessons.length - 1].id;
-        var stones = [first, mid, last];
-        if (w.id === 1) stones = [1, 5, 10, 15, 20];
-
-        var stonesHtml = stones.map(function (lid) {
-          var done = G.isCompleted(lid);
-          var unlocked = G.canAccessLesson(lid);
-          if (done) return '<a class="stone-btn done" href="lesson.html?id=' + lid + '">' + A.icons.check + ' L' + lid + '</a>';
-          if (lid === nextId && unlocked) return '<a class="stone-btn current" href="lesson.html?id=' + lid + '">L' + lid + ' Start</a>';
-          if (unlocked) return '<a class="stone-btn free" href="lesson.html?id=' + lid + '">L' + lid + ' Free</a>';
-          return '<button type="button" class="stone-btn locked" data-preview-world="' + w.id + '">' + A.icons.lock + ' L' + lid + ' Pro</button>';
-        }).join("");
-
-        var fullListHtml = worldLessons.map(function (l) {
-          var done = G.isCompleted(l.id);
-          var unlocked = G.canAccessLesson(l.id);
-          if (unlocked) {
-            return '<a class="mini-lesson ' + (done ? "done" : "") + '" href="lesson.html?id=' + l.id + '"><strong>L' + l.id + (done ? " ✓" : " • Free") + '</strong><span>' + l.title + '</span></a>';
-          }
-          return '<button type="button" class="mini-lesson locked" data-preview-world="' + w.id + '" style="text-align:left;cursor:pointer;"><strong>L' + l.id + ' • Pro</strong><span>' + l.title + '</span></button>';
-        }).join("");
-
-        var connector = idx < window.STORYPAWS_WORLDS.length - 1
-          ? '<div class="path-connector" aria-hidden="true">' + A.icons.arrowDown + '</div>'
-          : "";
-
-        return '<article class="map-world ' + (w.id === nextLesson.stage ? "active-world" : "") + '" id="world-' + w.id + '">' +
-          '<div class="map-world-top">' +
-            '<div class="world-head">' +
-              '<div class="mascot-box">' + A.mascots[w.mascotKey] + '</div>' +
-              '<div>' +
-                '<span class="pill ' + badgeCls[w.badgeBg] + '" style="margin-bottom:4px;">WORLD ' + w.id + ' • ' + w.range.toUpperCase() + '</span>' +
-                '<h3 style="font-size:1.3rem;">' + w.title + '</h3>' +
-              '</div>' +
-            '</div>' +
-            '<span class="pill ' + (w.id === 1 ? "pill-emerald" : "pill-gold") + '">' + (w.id === 1 ? "Lessons 1–10 Free" : "Pro Unlock") + '</span>' +
-          '</div>' +
-          '<p style="color:var(--muted);font-size:0.92rem;">' + w.desc + '</p>' +
-          '<div class="stepping-stones">' + stonesHtml + '</div>' +
-          '<div><button type="button" class="btn btn-outline btn-sm" data-toggle-list="' + w.id + '" aria-expanded="false">View all ' + worldLessons.length + ' lessons in ' + w.title + '</button></div>' +
-          '<div class="world-lesson-list" id="list-world-' + w.id + '">' + fullListHtml + '</div>' +
-        '</article>' + connector;
-      }).join("");
-
-      // Toggle all lessons inside a world
-      pathEl.querySelectorAll("[data-toggle-list]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var wid = btn.getAttribute("data-toggle-list");
-          var list = document.getElementById("list-world-" + wid);
-          var open = list.classList.toggle("open");
-          btn.setAttribute("aria-expanded", String(open));
-          btn.textContent = open ? "Hide lesson list" : "View all lessons in this world";
-        });
+      I.renderSwitcher(document.getElementById("langSwitcher"), function () {
+        applyTranslations();
+        renderDashboard();
       });
 
-      // Render Collectible Animal Sticker Shelf (no opacity-75!)
-      var earned = G.getEarnedBadges();
-      document.getElementById("stickerCount").textContent = earned.length + " / 6 Earned";
-      document.getElementById("stickerGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
-        var got = earned.indexOf(w.id) >= 0;
-        var label = got ? A.icons.star + " Earned!" : (w.id === 1 ? "Finish L5 (Free)" : A.icons.lock + " L" + w.milestone);
-        return '<div class="sticker-card ' + (got ? "earned" : "locked") + '">' +
-          '<div class="sticker-avatar">' + A.mascots[w.mascotKey] + '</div>' +
-          '<span class="sticker-name">' + w.title.split(" ")[0] + '</span>' +
-          '<span class="sticker-state">' + label + '</span>' +
-        '</div>';
-      }).join("");
+      function goProtectedPricing() {
+        G.openParentGate(function () { window.location.href = "index.html#pricing"; });
+      }
+      document.getElementById("navPricingBtn").onclick = goProtectedPricing;
+      document.getElementById("sidebarPricingBtn").onclick = goProtectedPricing;
 
-      // Interactive preview modal for locked Pro worlds (no dead-end clicks!)
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderDashboard() {
+        var user = G.getUser();
+        var child = G.getActiveChild();
+        var state = G.getState();
+        var p = G.getProgress();
+        var isPro = G.isPro();
+        var synced = G.isCloudSynced();
+
+        var guestPill = document.getElementById("guestPill");
+        var authBtn = document.getElementById("authBtn");
+        if (user && user.name) {
+          guestPill.textContent = synced ? ("☁️ Cloud Synced: " + child.name) : ("Profile: " + child.name);
+          document.getElementById("dashHeadline").textContent = child.name + "’s Reading Adventure";
+          document.getElementById("heroSub").textContent = "Welcome back, " + child.name + "! Keep tapping sounds, earning stars, and unlocking trading cards.";
+          authBtn.textContent = "Sign Out";
+          authBtn.onclick = function () {
+            G.openParentGate(function () { G.logout(); window.location.reload(); });
+          };
+        } else {
+          guestPill.textContent = "Guest Explorer Mode";
+          document.getElementById("dashHeadline").textContent = "Your 6-World Reading Adventure";
+          document.getElementById("heroSub").textContent = "Try Lessons 1–10 free—sign in anytime with a parent to sync across devices.";
+          authBtn.textContent = "Sign In";
+          authBtn.onclick = function () { window.location.href = "login.html"; };
+        }
+
+        var streakHtml = A.icons.flame + " <span>" + p.streakDays + "-Day Streak</span>";
+        document.getElementById("headerStreak").innerHTML = streakHtml;
+        document.getElementById("mobileStreak").innerHTML = streakHtml;
+        document.getElementById("starsPill").textContent = "★ " + p.totalStars + " Stars";
+        document.getElementById("planPill").textContent = isPro ? "All-Access Pro (1–100)" : "Free Plan (Lessons 1–10)";
+        document.getElementById("freezePill").textContent = "❄️ " + (state.streakFreezes || 0) + " Streak Freeze Ready";
+
+        document.getElementById("progressFill").style.width = p.percent + "%";
+        document.getElementById("progressBar").setAttribute("aria-valuenow", String(p.percent));
+        document.getElementById("progressLabel").textContent = p.completed + " / 100 lessons completed (" + p.percent + "%)";
+
+        var nextId = (!isPro && p.nextLessonId > 10) ? 10 : p.nextLessonId;
+        var nextLesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === nextId; })[0] || window.STORYPAWS_LESSONS[0];
+        document.getElementById("resumeBtn").href = "lesson.html?id=" + nextLesson.id;
+        document.getElementById("resumeBtn").textContent = "Continue Lesson " + nextLesson.id + ": " + nextLesson.strategyName + " →";
+        document.getElementById("nextUpMascot").innerHTML = A.mascots[nextLesson.mascotKey];
+        document.getElementById("nextUpTitle").textContent = "Lesson " + nextLesson.id + ": " + nextLesson.title;
+        document.getElementById("nextUpMeta").textContent = "Est. 8–10 mins • " + nextLesson.strategyName;
+
+        document.getElementById("sidebarPriceNote").textContent = "From " + region.price + " (" + region.name + ") • 14-day money-back guarantee";
+
+        // Daily 2-Minute Sound Warmup
+        var warmupWords = p.trickyWords.slice(0, 4);
+        var warmupSub = document.getElementById("warmupSub");
+        if (warmupWords.length > 0) {
+          warmupSub.innerHTML = "Quick review of tricky words from recent quests. Tap to hear, say aloud, then tap <strong>I Said It!</strong>";
+        } else {
+          var latestDoneId = child.completedLessons.length ? child.completedLessons[child.completedLessons.length - 1] : 1;
+          var reviewLesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === latestDoneId; })[0] || window.STORYPAWS_LESSONS[0];
+          warmupWords = reviewLesson.words.slice(0, 4);
+          warmupSub.innerHTML = "Warm up with 4 crisp words from Lesson " + reviewLesson.id + "! Tap to hear and say each one out loud.";
+        }
+        var warmupEl = document.getElementById("warmupChips");
+        warmupEl.innerHTML = warmupWords.map(function (w) {
+          var isTricky = p.trickyWords.indexOf(w) >= 0;
+          return '<div style="display:inline-flex;gap:6px;align-items:center;">' +
+            '<button type="button" class="warmup-word-btn" data-say-word="' + esc(w) + '">' + A.icons.sound + ' ' + esc(w) + '</button>' +
+            (isTricky ? '<button type="button" class="btn btn-emerald btn-sm" data-clear-word="' + esc(w) + '">I Said It!</button>' : '') +
+          '</div>';
+        }).join("");
+        warmupEl.querySelectorAll("[data-say-word]").forEach(function (b) {
+          b.onclick = function () { AU.speakWord(b.getAttribute("data-say-word"), 0.8); };
+        });
+        warmupEl.querySelectorAll("[data-clear-word]").forEach(function (b) {
+          b.onclick = function () {
+            G.clearTrickyWord(b.getAttribute("data-clear-word"));
+            AU.speakPrompt(I.t("greatJob"));
+            renderDashboard();
+          };
+        });
+
+        // Winding 6-World Adventure Map
+        var badgeCls = { coral: "pill-coral", sky: "pill-sky", emerald: "pill-emerald", gold: "pill-gold" };
+        var pathEl = document.getElementById("worldPath");
+        pathEl.innerHTML = window.STORYPAWS_WORLDS.map(function (w, idx) {
+          var worldLessons = window.STORYPAWS_LESSONS.filter(function (l) { return l.stage === w.id; });
+          var stones = [worldLessons[0].id, worldLessons[Math.floor(worldLessons.length / 2)].id, worldLessons[worldLessons.length - 1].id];
+          if (w.id === 1) stones = [1, 5, 10, 15, 20];
+
+          var stonesHtml = stones.map(function (lid) {
+            var done = G.isCompleted(lid);
+            var unlocked = G.canAccessLesson(lid);
+            var st = done ? (G.getLessonStars(lid) || 3) : 0;
+            if (done) return '<a class="stone-btn done" href="lesson.html?id=' + lid + '">' + A.icons.check + ' L' + lid + ' ' + ("★").repeat(st) + '</a>';
+            if (lid === nextId && unlocked) return '<a class="stone-btn current" href="lesson.html?id=' + lid + '">L' + lid + ' Start</a>';
+            if (unlocked) return '<a class="stone-btn free" href="lesson.html?id=' + lid + '">L' + lid + ' Free</a>';
+            return '<button type="button" class="stone-btn locked" data-preview-world="' + w.id + '">' + A.icons.lock + ' L' + lid + ' Pro</button>';
+          }).join("");
+
+          var fullListHtml = worldLessons.map(function (l) {
+            var done = G.isCompleted(l.id);
+            var unlocked = G.canAccessLesson(l.id);
+            var st = done ? (G.getLessonStars(l.id) || 3) : 0;
+            if (unlocked) {
+              return '<a class="mini-lesson ' + (done ? "done" : "") + '" href="lesson.html?id=' + l.id + '"><strong>L' + l.id + (done ? " " + ("★").repeat(st) : " • Free") + '</strong><span>' + esc(l.title) + '</span></a>';
+            }
+            return '<button type="button" class="mini-lesson locked" data-preview-world="' + w.id + '" style="text-align:left;cursor:pointer;"><strong>L' + l.id + ' • Pro</strong><span>' + esc(l.title) + '</span></button>';
+          }).join("");
+
+          var connector = idx < window.STORYPAWS_WORLDS.length - 1
+            ? '<div class="path-connector" aria-hidden="true">' + A.icons.arrowDown + '</div>'
+            : "";
+
+          return '<article class="map-world ' + (w.id === nextLesson.stage ? "active-world" : "") + '" id="world-' + w.id + '">' +
+            '<div class="map-world-top">' +
+              '<div class="world-head">' +
+                '<div class="mascot-box">' + A.mascots[w.mascotKey] + '</div>' +
+                '<div>' +
+                  '<span class="pill ' + badgeCls[w.badgeBg] + '" style="margin-bottom:4px;">WORLD ' + w.id + ' • ' + w.range.toUpperCase() + '</span>' +
+                  '<h3 style="font-size:1.3rem;">' + esc(w.title) + '</h3>' +
+                '</div>' +
+              '</div>' +
+              '<span class="pill ' + (w.id === 1 ? "pill-emerald" : "pill-gold") + '">' + (w.id === 1 ? "Lessons 1–10 Free" : "Pro Unlock") + '</span>' +
+            '</div>' +
+            '<p style="color:var(--muted);font-size:0.92rem;">' + esc(w.desc) + '</p>' +
+            '<div class="stepping-stones">' + stonesHtml + '</div>' +
+            '<div><button type="button" class="btn btn-outline btn-sm" data-toggle-list="' + w.id + '" aria-expanded="false">View all ' + worldLessons.length + ' lessons</button></div>' +
+            '<div class="world-lesson-list" id="list-world-' + w.id + '">' + fullListHtml + '</div>' +
+          '</article>' + connector;
+        }).join("");
+
+        pathEl.querySelectorAll("[data-toggle-list]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var wid = btn.getAttribute("data-toggle-list");
+            var list = document.getElementById("list-world-" + wid);
+            var open = list.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(open));
+            btn.textContent = open ? "Hide lesson list" : "View all lessons in this world";
+          });
+        });
+
+        // 6 World Trophies
+        var earned = G.getEarnedBadges();
+        document.getElementById("stickerCount").textContent = earned.length + " / 6";
+        document.getElementById("stickerGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
+          var got = earned.indexOf(w.id) >= 0;
+          var label = got ? A.icons.star + " Earned!" : (w.id === 1 ? "Finish L5" : A.icons.lock + " L" + w.milestone);
+          return '<div class="sticker-card ' + (got ? "earned" : "locked") + '">' +
+            '<div class="sticker-avatar">' + A.mascots[w.mascotKey] + '</div>' +
+            '<span class="sticker-name">' + esc(w.title.split(" ")[0]) + '</span>' +
+            '<span class="sticker-state">' + label + '</span>' +
+          '</div>';
+        }).join("");
+
+        // 20 Milestone Stickers
+        var earnedMs = G.getEarnedMilestones();
+        document.getElementById("milestoneCount").textContent = earnedMs.length + " / 20";
+        document.getElementById("milestoneGrid").innerHTML = G.MILESTONES.map(function (m) {
+          var got = earnedMs.indexOf(m) >= 0;
+          return '<div class="ms-dot' + (got ? ' earned' : '') + '" title="Lesson ' + m + ' Milestone">' +
+            '<span>' + (got ? '★' : 'L' + m) + '</span>' +
+            (got ? '<span style="font-size:0.62rem;">L' + m + '</span>' : '') +
+          '</div>';
+        }).join("");
+
+        // Earned Printables Vault (Anti-Churn)
+        var vaultEl = document.getElementById("vaultList");
+        var recentDone = child.completedLessons.slice(-3).reverse();
+        var vaultHtml = '<div class="vault-item">' +
+          '<span>🗓️ 100-Lesson Fridge Poster</span>' +
+          '<a class="btn btn-emerald btn-sm" href="print.html?type=tracker">Print Free</a>' +
+        '</div>';
+
+        if (recentDone.length > 0) {
+          recentDone.forEach(function (lid) {
+            vaultHtml += '<div class="vault-item">' +
+              '<span>🃏 Lesson ' + lid + ' Sheet + 2 Cards</span>' +
+              '<a class="btn btn-navy btn-sm" href="print.html?type=lesson&id=' + lid + '">Open</a>' +
+            '</div>';
+          });
+        } else {
+          vaultHtml += '<div class="vault-item">' +
+            '<span>🔒 Lesson 1 Sheet + 2 Cards</span>' +
+            '<a class="btn btn-outline btn-sm" href="lesson.html?id=1">Finish L1</a>' +
+          '</div>';
+        }
+
+        // Next World Certificate status
+        var certWorld = window.STORYPAWS_WORLDS[0];
+        var certUnlocked = G.canPrintCertificate(certWorld.id);
+        vaultHtml += '<div class="vault-item">' +
+          '<span>' + (certUnlocked ? '🏆 ' : '🔒 ') + esc(certWorld.title) + ' Certificate</span>' +
+          '<a class="btn ' + (certUnlocked ? 'btn-emerald' : 'btn-outline') + ' btn-sm" href="print.html?type=certificate&world=' + certWorld.id + '">' +
+            (certUnlocked ? 'Print' : 'Finish L20') +
+          '</a>' +
+        '</div>';
+        vaultEl.innerHTML = vaultHtml;
+
+        applyTranslations();
+      }
+
+      // Locked World Preview Modal
       var worldModal = document.getElementById("worldModal");
       function openWorldPreview(wid) {
         var w = window.STORYPAWS_WORLDS.filter(function (x) { return x.id === Number(wid); })[0];
@@ -259,17 +492,117 @@
         document.getElementById("worldModalDesc").textContent = w.desc;
         document.getElementById("worldModalPrice").textContent = "Unlock with All-Access Pro: " + region.price + " (or " + region.annual + ")";
         worldModal.classList.add("open");
-        document.getElementById("closeWorldModal").focus();
       }
-      pathEl.addEventListener("click", function (e) {
+      document.getElementById("worldPath").addEventListener("click", function (e) {
         var btn = e.target.closest("[data-preview-world]");
         if (btn) openWorldPreview(btn.getAttribute("data-preview-world"));
       });
       document.getElementById("closeWorldModal").onclick = function () { worldModal.classList.remove("open"); };
       worldModal.onclick = function (e) { if (e.target === worldModal) worldModal.classList.remove("open"); };
+      document.getElementById("worldModalPricingBtn").onclick = function () {
+        worldModal.classList.remove("open");
+        goProtectedPricing();
+      };
+
+      // Parent Zone Modal (Protected by Math Parent Gate)
+      var parentModal = document.getElementById("parentModal");
+      function renderParentModal() {
+        var report = G.getFamilyReport();
+        var children = G.getChildren();
+        var active = G.getActiveChild();
+
+        document.getElementById("cloudStatusNote").textContent = report.cloudSynced
+          ? "☁️ Progress is securely backed up to your Supabase family account (Row-Level Security)."
+          : "📱 Currently saved on this device. Sign in or create a free family account to sync across devices.";
+
+        var switcher = document.getElementById("childSwitcher");
+        switcher.innerHTML = children.map(function (c) {
+          return '<button type="button" class="child-pill' + (c.id === active.id ? ' active' : '') + '" data-switch-child="' + esc(c.id) + '">' +
+            esc(c.name) + ' (' + c.completedLessons.length + '/100)</button>';
+        }).join("");
+        switcher.querySelectorAll("[data-switch-child]").forEach(function (btn) {
+          btn.onclick = function () {
+            G.switchChild(btn.getAttribute("data-switch-child"));
+            renderDashboard();
+            renderParentModal();
+          };
+        });
+
+        document.getElementById("parentStatsGrid").innerHTML =
+          '<div class="stat-tile"><div class="stat-num">' + report.completedCount + ' / 100</div><div class="stat-lbl">Lessons Done</div></div>' +
+          '<div class="stat-tile"><div class="stat-num">★ ' + report.totalStars + '</div><div class="stat-lbl">Total Stars</div></div>' +
+          '<div class="stat-tile"><div class="stat-num">' + report.totalMinutes + 'm</div><div class="stat-lbl">Reading Time</div></div>' +
+          '<div class="stat-tile"><div class="stat-num">' + report.streakDays + 'd · ' + report.streakFreezes + '❄️</div><div class="stat-lbl">Streak &amp; Freeze</div></div>';
+
+        var msList = document.getElementById("masteredSoundsList");
+        msList.innerHTML = report.masteredSounds.length
+          ? report.masteredSounds.slice(0, 20).map(function (s) { return '<span class="sound-pill">' + esc(s) + '</span>'; }).join("")
+          : '<span style="font-size:0.84rem;color:var(--muted);">Complete a lesson to log mastered sounds.</span>';
+
+        var twList = document.getElementById("trickyWordsList");
+        twList.innerHTML = report.trickyWords.length
+          ? report.trickyWords.map(function (w) { return '<button type="button" class="tricky-pill" data-say-tricky="' + esc(w) + '">🔊 ' + esc(w) + '</button>'; }).join("")
+          : '<span style="font-size:0.84rem;color:var(--on-emerald-soft);">No tricky words logged right now—great work!</span>';
+        twList.querySelectorAll("[data-say-tricky]").forEach(function (b) {
+          b.onclick = function () { AU.speakWord(b.getAttribute("data-say-tricky"), 0.8); };
+        });
+
+        document.getElementById("worldBreakdownList").innerHTML = report.worldBreakdown.map(function (w) {
+          return '<div class="world-bar-row"><div style="display:flex;justify-content:space-between;"><span>' + esc(w.title) + '</span><strong>' + w.done + ' / ' + w.total + '</strong></div>' +
+            '<div class="world-bar-track"><div class="world-bar-fill" style="width:' + w.pct + '%;"></div></div></div>';
+        }).join("");
+
+        document.getElementById("parentSignOutBtn").style.display = G.isLoggedIn() ? "inline-flex" : "none";
+      }
+
+      document.getElementById("parentZoneBtn").onclick = function () {
+        G.openParentGate(function () {
+          renderParentModal();
+          parentModal.classList.add("open");
+        });
+      };
+      document.getElementById("closeParentModal").onclick = function () { parentModal.classList.remove("open"); };
+      parentModal.onclick = function (e) { if (e.target === parentModal) parentModal.classList.remove("open"); };
+
+      document.getElementById("addChildForm").onsubmit = function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("newChildName");
+        var msg = document.getElementById("addChildMsg");
+        var res = G.addChild(inp.value);
+        if (!res.ok) {
+          msg.textContent = res.message;
+          msg.style.display = "block";
+        } else {
+          msg.style.display = "none";
+          inp.value = "";
+          renderDashboard();
+          renderParentModal();
+        }
+      };
+
+      document.getElementById("syncNowBtn").onclick = function () {
+        var btn = document.getElementById("syncNowBtn");
+        btn.textContent = "Syncing…";
+        G.syncToCloud().then(function (ok) {
+          btn.textContent = ok ? "Synced ✓" : "Local Mode";
+          setTimeout(function () { btn.textContent = "Sync Now"; }, 1800);
+          renderParentModal();
+        });
+      };
+
+      document.getElementById("parentSignOutBtn").onclick = function () {
+        G.logout();
+        window.location.reload();
+      };
+
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && worldModal.classList.contains("open")) worldModal.classList.remove("open");
+        if (e.key === "Escape") {
+          worldModal.classList.remove("open");
+          parentModal.classList.remove("open");
+        }
       });
+
+      renderDashboard();
     })();
   </script>
 </body>

@@ -17,19 +17,26 @@
     <div class="container header-inner">
       <a class="brand" id="headerBrand" href="index.html" aria-label="StoryPaws — Home">StoryPaws</a>
       <div class="header-actions">
-        <a class="btn btn-outline btn-sm" href="index.html">← Back Home</a>
+        <span id="langSwitcher"></span>
+        <a class="btn btn-outline btn-sm" href="index.html">← Home</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="container">
     <div class="card form-card">
-      <span class="pill pill-emerald" style="align-self:flex-start;">Lessons 1–10 Free • No Card Required</span>
-      <h1 style="font-size:1.75rem;color:var(--navy);">Start Your Child's Reading Adventure</h1>
-      <p style="color:var(--muted);font-size:0.95rem;">Enter a student first name and parent email to open the 6-World Adventure Map and save stickers and reading streaks.</p>
+      <span class="pill pill-emerald" style="align-self:flex-start;">☁ Cloud Sync Ready • Zero Ads for Kids</span>
+      <h1 style="font-size:1.7rem;color:var(--navy);">Parent Account &amp; Child Profile</h1>
+      <p style="color:var(--muted);font-size:0.92rem;">Save streaks, tricky words, stars, and earned printables safely across phones, tablets, and laptops.</p>
 
-      <form id="loginForm" autocomplete="on" novalidate="false">
-        <div class="form-group">
+      <div class="auth-tabs" role="tablist" aria-label="Account mode">
+        <button type="button" role="tab" class="auth-tab active" data-mode="signup" aria-selected="true" data-i18n="createAccount">Create Free Account</button>
+        <button type="button" role="tab" class="auth-tab" data-mode="signin" aria-selected="false" data-i18n="signInTab">Sign In</button>
+        <button type="button" role="tab" class="auth-tab" data-mode="magic" aria-selected="false" data-i18n="magicLinkTab">Magic Link</button>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+        <div class="form-group" id="nameGroup">
           <label for="studentName">Student First Name</label>
           <input id="studentName" name="studentName" type="text" placeholder="Enter student's first name" required />
         </div>
@@ -37,53 +44,143 @@
           <label for="parentEmail">Parent or Guardian Email</label>
           <input id="parentEmail" name="parentEmail" type="email" placeholder="you@example.com" required />
         </div>
-        <div class="form-group">
+        <div class="form-group" id="passwordGroup">
+          <label for="parentPassword">Password (min 6 characters for cloud sync)</label>
+          <input id="parentPassword" name="parentPassword" type="password" minlength="6" placeholder="Create or enter password" />
+        </div>
+        <div class="form-group" id="regionGroup">
           <label for="regionSelect">Country &amp; Curriculum Region</label>
           <select id="regionSelect" name="region">
-            <option value="IN">India (INR — CBSE/ICSE/IB • UPI, GPay, PhonePe, Paytm, RuPay)</option>
-            <option value="AU">Australia (AUD — InitiaLit • PayID, Apple Pay, Afterpay, Zip)</option>
-            <option value="NZ">New Zealand (NZD — BSLA • PayID, Apple Pay, Afterpay, Zip)</option>
-            <option value="GLOBAL">Global (USD — Visa, Mastercard, Apple Pay, Google Pay, PayPal)</option>
+            <option value="IN">India (INR — CBSE/ICSE/IB)</option>
+            <option value="AU">Australia (AUD — InitiaLit)</option>
+            <option value="NZ">New Zealand (NZD — BSLA)</option>
+            <option value="GLOBAL">Global (USD)</option>
           </select>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">Open 6-World Adventure Map →</button>
+
+        <label class="consent-row" id="consentRow" for="parentConsent">
+          <input id="parentConsent" type="checkbox" required />
+          <span data-i18n="consentLabel">I am a parent or legal guardian consenting to create this child-safe reading profile (zero ads, no audio stored).</span>
+        </label>
+
+        <p id="authMsg" style="display:none;font-weight:700;font-size:0.88rem;margin-bottom:12px;" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Create Free Family Account →</button>
       </form>
 
-      <p style="text-align:center;font-size:0.84rem;color:var(--muted);">
-        Zero ads for kids • Protected by our <a href="privacy.html" style="color:var(--sky);font-weight:700;text-decoration:underline;">Privacy Policy</a>
+      <button type="button" class="btn btn-outline btn-block" id="guestBtn" style="margin-top:6px;" data-i18n="guestBtn">Try Lessons 1–10 as Guest</button>
+
+      <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:6px;">
+        Protected by our <a href="privacy.html" style="color:var(--sky);font-weight:700;text-decoration:underline;">Privacy Policy</a> • Audio stays private in your browser
       </p>
     </div>
   </main>
 
   <footer class="site-footer" id="siteFooter"></footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
   <script>
     (function () {
       var G = window.STORYPAWS_GATEKEEPER;
+      var I = window.STORYPAWS_I18N;
+      var mode = "signup";
+
+      function applyT() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = I.t(el.getAttribute("data-i18n"), el.textContent);
+        });
+      }
+
       document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Science of Reading • Ages 4–9");
       document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+      I.renderSwitcher(document.getElementById("langSwitcher"), applyT);
+      applyT();
 
-      // Only pre-fill if a real active session already exists — never hardcode demo names!
-      var existing = G.getUser();
-      if (existing) {
-        document.getElementById("studentName").value = existing.name || "";
-        document.getElementById("parentEmail").value = existing.email || "";
-      }
       document.getElementById("regionSelect").value = G.getRegion();
+
+      var tabs = document.querySelectorAll(".auth-tab");
+      var nameGroup = document.getElementById("nameGroup");
+      var passwordGroup = document.getElementById("passwordGroup");
+      var regionGroup = document.getElementById("regionGroup");
+      var consentRow = document.getElementById("consentRow");
+      var studentInput = document.getElementById("studentName");
+      var passInput = document.getElementById("parentPassword");
+      var consentInput = document.getElementById("parentConsent");
+      var submitBtn = document.getElementById("submitBtn");
+      var authMsg = document.getElementById("authMsg");
+
+      function setMode(next) {
+        mode = next;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-mode") === mode;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", String(on));
+        });
+        nameGroup.style.display = mode === "signup" ? "block" : "none";
+        studentInput.required = mode === "signup";
+        passwordGroup.style.display = mode === "magic" ? "none" : "block";
+        passInput.required = mode === "signin";
+        regionGroup.style.display = mode === "signup" ? "block" : "none";
+        consentRow.style.display = mode === "signup" ? "flex" : "none";
+        consentInput.required = mode === "signup";
+        submitBtn.textContent = mode === "signup"
+          ? "Create Free Family Account →"
+          : (mode === "signin" ? "Sign In & Sync Progress →" : "Send Magic Link →");
+        authMsg.style.display = "none";
+      }
+
+      tabs.forEach(function (t) {
+        t.onclick = function () { setMode(t.getAttribute("data-mode")); };
+      });
+      setMode("signup");
+
+      function showMsg(txt, isErr) {
+        authMsg.textContent = txt;
+        authMsg.style.color = isErr ? "#991B1B" : "var(--on-emerald-soft)";
+        authMsg.style.display = "block";
+      }
 
       document.getElementById("loginForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var name = document.getElementById("studentName").value.trim();
+        var name = studentInput.value.trim();
         var email = document.getElementById("parentEmail").value.trim();
-        if (!name || !email) return;
-        G.setRegion(document.getElementById("regionSelect").value);
-        G.login(name, email);
-        window.location.href = "dashboard.html";
+        var pw = passInput.value;
+        var region = document.getElementById("regionSelect").value;
+        if (!email) return;
+
+        if (mode === "signup") {
+          if (!consentInput.checked) {
+            showMsg("Please check the parent/guardian consent box to continue.", true);
+            return;
+          }
+          showMsg("Creating family profile…", false);
+          G.signUpParent(email, pw, name, region, true).then(function (res) {
+            if (!res.ok) { showMsg(res.message, true); return; }
+            showMsg(res.message, false);
+            setTimeout(function () { window.location.href = "dashboard.html"; }, 600);
+          });
+        } else if (mode === "signin") {
+          showMsg("Signing in and syncing…", false);
+          G.signInParent(email, pw).then(function (res) {
+            if (!res.ok) { showMsg(res.message, true); return; }
+            showMsg(res.message, false);
+            setTimeout(function () { window.location.href = "dashboard.html"; }, 500);
+          });
+        } else {
+          showMsg("Sending secure sign-in link…", false);
+          G.sendMagicLink(email).then(function (res) {
+            showMsg(res.message, !res.ok);
+          });
+        }
       });
+
+      document.getElementById("guestBtn").onclick = function () {
+        window.location.href = "dashboard.html";
+      };
     })();
   </script>
 </body>

@@ -19,43 +19,43 @@
       <a class="brand" id="headerBrand" href="index.html" aria-label="StoryPaws — Science of Reading, Ages 4 to 9">StoryPaws</a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a class="nav-link" href="#worlds">6 Animal Worlds</a>
-        <a class="nav-link" href="#pricing">Pricing</a>
-        <a class="nav-link" href="dashboard.html">Adventure Map</a>
+        <a class="nav-link" href="#worlds" data-i18n="navWorlds">6 Animal Worlds</a>
+        <a class="nav-link" href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a class="nav-link" href="dashboard.html" data-i18n="navMap">Adventure Map</a>
       </nav>
 
       <div class="header-actions">
-        <a class="nav-link hide-mobile" href="login.html" style="font-family:var(--font-tile);font-weight:600;padding:0 8px;min-height:48px;display:inline-flex;align-items:center;">Parent Login</a>
-        <a class="btn btn-primary btn-sm hide-mobile" href="login.html">Start Free →</a>
+        <span id="langSwitcher"></span>
+        <a class="nav-link hide-mobile" href="login.html" data-i18n="navLogin" style="font-family:var(--font-tile);font-weight:600;padding:0 8px;min-height:48px;display:inline-flex;align-items:center;">Parent Login</a>
+        <a class="btn btn-primary btn-sm hide-mobile" href="login.html" data-i18n="navStart">Start Free →</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"></button>
       </div>
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-      <a href="#worlds">6 Animal Worlds</a>
-      <a href="#pricing">Regional Pricing</a>
-      <a href="dashboard.html">6-World Adventure Map</a>
-      <a href="login.html">Parent Login</a>
-      <a class="btn btn-primary btn-block" href="login.html">Start Lessons 1–10 Free →</a>
+      <a href="#worlds" data-i18n="navWorlds">6 Animal Worlds</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="dashboard.html" data-i18n="navMap">Adventure Map</a>
+      <a href="login.html" data-i18n="navLogin">Parent Login</a>
+      <a class="btn btn-primary btn-block" href="login.html" data-i18n="heroCtaFree">Start Lessons 1–10 Free →</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero: Direction A — Warm Storybook Adventure -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="pill pill-gold">Science of Reading • Structured Literacy • Ages 4–9</span>
-          <h1>Joyful reading adventures built for little ears.</h1>
+          <h1 data-i18n="heroHeadline">Joyful reading adventures built for little ears.</h1>
           <p class="lead">100 step-by-step phonics lessons across six animal worlds—built for <strong>beginning readers and ESL learners</strong> to read, speak, and master English using the most proven, research-backed Structured Literacy practices in just 10 minutes a day.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="login.html">Start Lessons 1–10 Free →</a>
-            <a class="btn btn-outline" href="#worlds">Explore 6 Worlds</a>
+            <a class="btn btn-primary" href="login.html" data-i18n="heroCtaFree">Start Lessons 1–10 Free →</a>
+            <a class="btn btn-outline" href="#worlds" data-i18n="heroCtaWorlds">Explore 6 Worlds</a>
           </div>
           <p class="hero-trust">
-            <span>No card required for Lessons 1–10</span>
+            <span data-i18n="heroNoCard">No card required for Lessons 1–10</span>
           </p>
 
-          <!-- Upgraded Interactive Tiger Tones Live Widget -->
+          <!-- Upgraded Interactive Tiger Tones Live Widget (uses phoneme audio engine!) -->
           <div class="phonics-widget" id="tiger-tones-widget">
             <div class="widget-head">
               <div class="widget-title">
@@ -66,14 +66,14 @@
             </div>
 
             <div class="widget-row">
-              <div class="tile-group" role="group" aria-label="Interactive phonics sound tiles">
-                <button type="button" class="phoneme-tile" data-sound="s" data-spoken="s" aria-pressed="false" aria-label="Hear sound s">
+              <div class="tile-group phonics-ltr" role="group" aria-label="Interactive phonics sound tiles">
+                <button type="button" class="phoneme-tile" data-sound="s" aria-pressed="false" aria-label="Hear sound s">
                   s<span class="tile-speaker" aria-hidden="true"></span>
                 </button>
-                <button type="button" class="phoneme-tile" data-sound="a" data-spoken="a" aria-pressed="false" aria-label="Hear sound a">
+                <button type="button" class="phoneme-tile" data-sound="a" aria-pressed="false" aria-label="Hear sound a">
                   a<span class="tile-speaker" aria-hidden="true"></span>
                 </button>
-                <button type="button" class="phoneme-tile" data-sound="t" data-spoken="t" aria-pressed="false" aria-label="Hear sound t">
+                <button type="button" class="phoneme-tile" data-sound="t" aria-pressed="false" aria-label="Hear sound t">
                   t<span class="tile-speaker" aria-hidden="true"></span>
                 </button>
               </div>
@@ -101,7 +101,7 @@
           </div>
           <div class="hero-mascot-grid" id="heroMascotGrid"></div>
           <div class="hero-art-caption">
-            <span style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);">100 step-by-step phonics lessons • Zero ads</span>
+            <span style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);">100 interactive quests • Earned printables</span>
             <a class="btn btn-outline btn-sm" href="dashboard.html">Preview Map →</a>
           </div>
         </div>
@@ -114,7 +114,7 @@
         <div class="section-head">
           <div>
             <h2>Six Animal Decoding Worlds</h2>
-            <p>Every child progresses from single sound tapping to joyful, independent chapter-book fluency—zero native emojis, custom 2D storybook mascots.</p>
+            <p>Each lesson is a kid-independent 5-step quest: Sound Lab, Listen &amp; Catch Game, GuitarTuna Voice Tuner, Mini-Storybook, and Earned Reward Sheet + 2 Trading Cards.</p>
           </div>
           <a class="btn btn-outline btn-sm" href="dashboard.html">Open Adventure Map →</a>
         </div>
@@ -127,8 +127,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Tailored for Families in India &amp; Oceania</h2>
-            <p>Warm parent coaching notes written for real classrooms and everyday accents—not generic overseas templates.</p>
+            <h2>Built for Families &amp; ESL Learners Worldwide</h2>
+            <p>Warm parent coaching notes translated into 7 languages, paired with pure English audio and safe cross-device cloud sync.</p>
           </div>
           <span class="pill pill-navy" id="naesSeal"></span>
         </div>
@@ -180,10 +180,10 @@
               </div>
               <p class="price-annual" id="freeFramework" style="color:var(--muted);">CBSE, ICSE &amp; IB Early Years</p>
               <ul class="feature-list">
-                <li><span class="check-ico"></span><span>Full access to Lessons 1–10 (Tiger Tones)</span></li>
-                <li><span class="check-ico"></span><span>Interactive sound tapping &amp; word chains</span></li>
-                <li><span class="check-ico"></span><span>Earn your first Tiger Cub collectible sticker</span></li>
-                <li><span class="check-ico"></span><span>Zero ads for children</span></li>
+                <li><span class="check-ico"></span><span>Full access to Lessons 1–10 (5-step quests)</span></li>
+                <li><span class="check-ico"></span><span>GuitarTuna Voice Tuner &amp; mini-storybooks</span></li>
+                <li><span class="check-ico"></span><span>Earned printables &amp; cut-out trading cards</span></li>
+                <li><span class="check-ico"></span><span>Zero ads • Safe Parent Gate</span></li>
               </ul>
             </div>
             <a class="btn btn-outline btn-block" id="freeTrialBtn" href="login.html">Start ₹0 Free Trial →</a>
@@ -202,10 +202,10 @@
               <p class="price-annual" id="proAnnualLine">Or ₹2,999/yr • Cancel anytime</p>
               <p id="proCoaching" style="color:var(--muted);font-size:0.9rem;margin-top:8px;"></p>
               <ul class="feature-list">
-                <li><span class="check-ico"></span><span>All 100 lessons across all 6 Animal Worlds</span></li>
-                <li><span class="check-ico"></span><span>6 earnable animal stickers &amp; adventure map</span></li>
-                <li><span class="check-ico"></span><span>Audio blending + slow echo-reading mode</span></li>
-                <li><span class="check-ico"></span><span>Parent coaching tips &amp; mastery checks</span></li>
+                <li><span class="check-ico"></span><span>All 100 quests across 6 Animal Worlds</span></li>
+                <li><span class="check-ico"></span><span>20 Milestone stickers &amp; 6 Graduation Certificates</span></li>
+                <li><span class="check-ico"></span><span>Up to 3 child profiles + cloud sync</span></li>
+                <li><span class="check-ico"></span><span>Parent Insights report &amp; Daily Warmups</span></li>
               </ul>
               <div class="payment-badges" id="proPaymentBadges"></div>
             </div>
@@ -222,7 +222,7 @@
 
   <footer class="site-footer" id="siteFooter"></footer>
 
-  <!-- Upgrade / Early-Access Modal (prevents dead-end loop before checkout links are pasted) -->
+  <!-- Upgrade / Waitlist Modal (saves directly to Supabase waitlist_leads!) -->
   <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">×</button>
@@ -241,18 +241,28 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
+  <script src="audio-engine.js"></script>
   <script src="lessons-data.js"></script>
   <script>
     (function () {
       var A = window.STORYPAWS_ASSETS;
       var G = window.STORYPAWS_GATEKEEPER;
       var C = window.STORYPAWS_CONFIG;
+      var I = window.STORYPAWS_I18N;
+      var AU = window.STORYPAWS_AUDIO;
 
-      // Hydrate signature brand logo, footer, icons & trust seal
+      function applyTranslations() {
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = I.t(el.getAttribute("data-i18n"), el.textContent);
+        });
+      }
+
       document.getElementById("headerBrand").innerHTML = A.renderBrandLogo("Science of Reading • Ages 4–9");
       document.getElementById("siteFooter").innerHTML = A.renderSiteFooter();
       document.getElementById("widgetSoundIcon").innerHTML = A.icons.sound;
@@ -262,11 +272,12 @@
       document.querySelectorAll(".tile-speaker").forEach(function (el) { el.innerHTML = A.icons.sound; });
       document.getElementById("guaranteeBar").insertAdjacentHTML("afterbegin", A.icons.shield);
 
-      // Regional trust payment badges
+      I.renderSwitcher(document.getElementById("langSwitcher"), function () { applyTranslations(); });
+      applyTranslations();
+
       document.getElementById("indiaTrustBadges").innerHTML = A.renderPaymentBadges(["upi", "gpay", "phonepe", "paytm", "rupay"]);
       document.getElementById("oceaniaTrustBadges").innerHTML = A.renderPaymentBadges(["payid", "applePay", "googlePay", "afterpay", "zip"]);
 
-      // Mobile menu with auto-close on resize >= 821px (bug fix!)
       var menuBtn = document.getElementById("menuBtn");
       var mobileMenu = document.getElementById("mobileMenu");
       function setMenuOpen(isOpen) {
@@ -275,9 +286,7 @@
         menuBtn.innerHTML = isOpen ? A.icons.close : A.icons.menu;
         menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
       }
-      menuBtn.addEventListener("click", function () {
-        setMenuOpen(!mobileMenu.classList.contains("open"));
-      });
+      menuBtn.addEventListener("click", function () { setMenuOpen(!mobileMenu.classList.contains("open")); });
       mobileMenu.querySelectorAll("a").forEach(function (a) {
         a.addEventListener("click", function () { setMenuOpen(false); });
       });
@@ -285,27 +294,7 @@
         if (window.innerWidth > 820 && mobileMenu.classList.contains("open")) setMenuOpen(false);
       });
 
-      // Speech synthesis helper with Sentry audio monitoring
-      function speak(text, rate) {
-        if (!window.speechSynthesis) {
-          if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", "SpeechSynthesis not supported");
-          return;
-        }
-        try {
-          window.speechSynthesis.cancel();
-          var u = new SpeechSynthesisUtterance(text);
-          u.lang = "en-US";
-          u.rate = rate || 0.86;
-          u.onerror = function (err) {
-            if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", err.error || "utterance-error");
-          };
-          window.speechSynthesis.speak(u);
-        } catch (err) {
-          if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", err);
-        }
-      }
-
-      // Interactive Tiger Tones Live Widget
+      // Interactive Tiger Tones Live Widget (uses phoneme audio engine!)
       var tiles = Array.prototype.slice.call(document.querySelectorAll(".phoneme-tile"));
       var wave = document.getElementById("wave-visualizer");
       var statusPill = document.getElementById("live-status-pill");
@@ -329,7 +318,7 @@
         btn.addEventListener("click", function () {
           var s = btn.getAttribute("data-sound");
           activateTile(btn, s);
-          speak(btn.getAttribute("data-spoken"), 0.72);
+          AU.speakPhoneme(s);
         });
       });
 
@@ -338,13 +327,14 @@
         function step() {
           if (idx < tiles.length) {
             var t = tiles[idx++];
-            activateTile(t, t.getAttribute("data-sound"));
-            speak(t.getAttribute("data-spoken"), 0.75);
-            setTimeout(step, 420);
+            var sym = t.getAttribute("data-sound");
+            activateTile(t, sym);
+            AU.speakPhoneme(sym);
+            setTimeout(step, 460);
           } else {
             wave.classList.add("is-playing");
             statusPill.textContent = 'Blended: "sat"!';
-            speak("sat", 0.85);
+            AU.speakWord("sat", 0.84);
             clearTimeout(waveTimer);
             waveTimer = setTimeout(function () { wave.classList.remove("is-playing"); }, 950);
           }
@@ -352,7 +342,6 @@
         step();
       });
 
-      // Render 6 Animal Decoding Worlds
       var badgeClasses = { coral: "pill-coral", sky: "pill-sky", emerald: "pill-emerald", gold: "pill-gold" };
       document.getElementById("worldsGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
         return '<article class="card world-card">' +
@@ -370,7 +359,6 @@
         '</article>';
       }).join("");
 
-      // Hero 6 Animal Reading Guides showcase
       document.getElementById("heroMascotGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
         return '<a class="hero-mascot-tile" href="dashboard.html#world-' + w.id + '">' +
           '<span class="hero-mascot-img">' + A.mascots[w.mascotKey] + '</span>' +
@@ -379,7 +367,6 @@
         '</a>';
       }).join("");
 
-      // Regional Pricing Switcher (fixes INR "$0" bug + adds AUD & NZD!)
       var currentCfg = C.checkout.regional.IN;
       var regionTabs = document.querySelectorAll(".region-tab");
       function applyRegion(code) {
@@ -406,7 +393,6 @@
       });
       applyRegion(G.getRegion());
 
-      // Upgrade modal (focus moves to email input on open, closes on Esc/backdrop)
       var modal = document.getElementById("upgradeModal");
       var closeModalBtn = document.getElementById("closeModalBtn");
       var lastFocused = null;
@@ -434,10 +420,14 @@
       });
       document.getElementById("waitlistForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        G.saveWaitlist(document.getElementById("waitlistEmail").value, currentCfg.code);
         var msg = document.getElementById("waitlistMsg");
-        msg.textContent = "Saved! Start Lessons 1–10 free right now while we send your checkout link.";
+        msg.textContent = "Saving your request…";
         msg.style.display = "block";
+        G.saveWaitlist(document.getElementById("waitlistEmail").value, currentCfg.code).then(function (res) {
+          msg.textContent = res && res.mode === "cloud"
+            ? "Saved securely! Start Lessons 1–10 free right now while we send your checkout link."
+            : "Saved! Start Lessons 1–10 free right now while we send your checkout link.";
+        });
       });
     })();
   </script>
