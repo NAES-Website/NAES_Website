@@ -4,7 +4,7 @@
 // =========================================================================
 window.STORYPAWS_CONFIG = {
   brandName: "StoryPaws",
-  tagline: "Joyful Science-of-Reading Adventures for Ages 4–9",
+  tagline: "Science of Reading • English Reading Fundamentals",
   standardBadge: "Backed by the NAES Structured Literacy Standard",
   supportEmail: "support@storypawsreading.com",
   release: "storypaws@5.0.0",

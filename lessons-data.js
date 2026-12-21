@@ -1,20 +1,53 @@
+// =========================================================================
+// StoryPaws v4 Complete 100-Lesson Structured Literacy Curriculum
+// Tailored parent coaching for India (CBSE/ICSE/IB sound transfers) &
+// Oceania (InitiaLit & BSLA accent guidance). Zero native OS emojis!
+// =========================================================================
 window.STORYPAWS_WORLDS = [
-  { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", ages: "Ages 4–6", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Sound tapping, short vowels, digraphs & blends (The Acoustic Anchor)." },
-  { id: 2, mascotKey: "elephant", title: "Elephant Echoes", range: "Lessons 21–35", ages: "Ages 5–6", cls: "w2", badgeBg: "sky", milestone: 35, desc: "Rhyming word families & rapid onset-rime echo reading." },
-  { id: 3, mascotKey: "monkey", title: "Monkey Morphs", range: "Lessons 36–55", ages: "Ages 5–8", cls: "w3", badgeBg: "emerald", milestone: 55, desc: "Peeling off prefixes & suffixes (-ing, -ed, un-, re-, dis-)." },
-  { id: 4, mascotKey: "peacock", title: "Peacock Pitches", range: "Lessons 56–75", ages: "Ages 6–8", cls: "w4", badgeBg: "gold", milestone: 75, desc: "Silent-e, vowel teams, Pushy R, Lagging L & soft c/g rules." },
-  { id: 5, mascotKey: "panda", title: "Panda Puzzles", range: "Lessons 76–90", ages: "Ages 6–9", cls: "w5", badgeBg: "emerald", milestone: 90, desc: "I SPY compound words, embedded chunks & multi-syllable splits." },
-  { id: 6, mascotKey: "dragon", title: "Dragon Decisions", range: "Lessons 91–100", ages: "Ages 7–9", cls: "w6", badgeBg: "coral", milestone: 100, desc: "Select & defend decoding strategies for independent fluency." }
+  { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Sound tapping, short vowels, digraphs & blends (The Acoustic Anchor)." },
+  { id: 2, mascotKey: "elephant", title: "Elephant Echoes", range: "Lessons 21–35", cls: "w2", badgeBg: "sky", milestone: 35, desc: "Rhyming word families & rapid onset-rime echo reading." },
+  { id: 3, mascotKey: "monkey", title: "Monkey Morphs", range: "Lessons 36–55", cls: "w3", badgeBg: "emerald", milestone: 55, desc: "Peeling off prefixes & suffixes (-ing, -ed, un-, re-, dis-)." },
+  { id: 4, mascotKey: "peacock", title: "Peacock Pitches", range: "Lessons 56–75", cls: "w4", badgeBg: "gold", milestone: 75, desc: "Silent-e, vowel teams, Pushy R, Lagging L & soft c/g rules." },
+  { id: 5, mascotKey: "panda", title: "Panda Puzzles", range: "Lessons 76–90", cls: "w5", badgeBg: "emerald", milestone: 90, desc: "I SPY compound words, embedded chunks & multi-syllable splits." },
+  { id: 6, mascotKey: "dragon", title: "Dragon Decisions", range: "Lessons 91–100", cls: "w6", badgeBg: "coral", milestone: 100, desc: "Select & defend decoding strategies for independent fluency." }
 ];
+
+// Backwards-compatible alias
 window.NAES_STAGES = window.STORYPAWS_WORLDS;
+
 var STRATEGY_TIPS = {
-  1: { base: "Tiger Tones: Tap one finger for each crisp sound, then slide smoothly to blend. Avoid adding 'uh' after consonants (say /t/, not 'tuh').", IN: "India tip: Watch for crisp short vowels (/æ/ in sat vs /e/ in set) and keep /v/ (top teeth on lip) distinct from /w/ (rounded lips).", OCEANIA: "AU/NZ tip: The audio model uses North American English. Chat briefly about gentle short-vowel shifts (e.g., pin/pen in NZ English) while keeping the phoneme sequence the same." },
-  2: { base: "Elephant Echoes: Chant the rhyming ending together like an echo, then swap just the starting sound for faster word decoding.", IN: "India tip: Clap the rhythm of each rhyming word family so children build smooth English cadence instead of memorizing spellings by rote.", OCEANIA: "AU/NZ tip: Pairs seamlessly with InitiaLit and BSLA onset-rime warmups—have your child echo two extra rhyming words from home!" },
-  3: { base: "Monkey Morphs: Ask your child to peel off the prefix or suffix first, read the root word, and snap the pieces back together.", IN: "India tip: Great boost for CBSE/ICSE/IB spelling confidence—knowing prefixes like un-/re- helps kids decode unfamiliar textbook words.", OCEANIA: "AU/NZ tip: Connect affixes to everyday speech (e.g., unpacked, joyful) to strengthen both reading accuracy and writing vocabulary." },
-  4: { base: "Peacock Pitches: Spot the vowel team or silent-e BEFORE reading. Ask: 'Is this vowel short, long, or changed by a Pushy R?'", IN: "India tip: Notice how /th/ gently touches the tongue tip between the teeth (as in this/thin), rather than a hard dental /t/ or /d/.", OCEANIA: "AU/NZ tip: North American audio pronounces the 'r' in ar/or/er/ir/ur (rhotic r). Remind AU/NZ kids both accents are valid—the letters stay the same!" },
-  5: { base: "Panda Puzzles: Play 'I SPY'—cover half of a long word to spy a smaller familiar word hiding inside, then blend both chunks.", IN: "India tip: Splitting longer words into chunks removes overwhelm during Grade 2–3 school reading checks.", OCEANIA: "AU/NZ tip: Matches Structured Literacy syllable division routines taught across Australian and Kiwi early-years classrooms." },
-  6: { base: "Dragon Decisions: Let your child pick WHICH animal strategy unlocks a tricky word, then ask them to explain why it worked!", IN: "India tip: Celebrate fluent, expressive reading—read each passage twice: once for accuracy, once like a storyteller.", OCEANIA: "AU/NZ tip: Praise self-correction and strategy choice—the hallmark of an independent reader." }
+  1: {
+    base: "Tiger Tones: Tap one finger for each crisp sound, then slide smoothly to blend. Avoid adding 'uh' after consonants (say /t/, not 'tuh').",
+    IN: "India tip: Watch for crisp short vowels (/æ/ in sat vs /e/ in set) and keep /v/ (top teeth on lip) distinct from /w/ (rounded lips).",
+    OCEANIA: "AU/NZ tip: The audio model uses North American English. Chat briefly about gentle short-vowel shifts (e.g., pin/pen in NZ English) while keeping the phoneme sequence the same."
+  },
+  2: {
+    base: "Elephant Echoes: Chant the rhyming ending together like an echo, then swap just the starting sound for faster word decoding.",
+    IN: "India tip: Clap the rhythm of each rhyming word family so children build smooth English cadence instead of memorizing spellings by rote.",
+    OCEANIA: "AU/NZ tip: Pairs seamlessly with InitiaLit and BSLA onset-rime warmups—have your child echo two extra rhyming words from home!"
+  },
+  3: {
+    base: "Monkey Morphs: Ask your child to peel off the prefix or suffix first, read the root word, and snap the pieces back together.",
+    IN: "India tip: Great boost for CBSE/ICSE/IB spelling confidence—knowing prefixes like un-/re- helps kids decode unfamiliar textbook words.",
+    OCEANIA: "AU/NZ tip: Connect affixes to everyday speech (e.g., unpacked, joyful) to strengthen both reading accuracy and writing vocabulary."
+  },
+  4: {
+    base: "Peacock Pitches: Spot the vowel team or silent-e BEFORE reading. Ask: 'Is this vowel short, long, or changed by a Pushy R?'",
+    IN: "India tip: Notice how /th/ gently touches the tongue tip between the teeth (as in this/thin), rather than a hard dental /t/ or /d/.",
+    OCEANIA: "AU/NZ tip: North American audio pronounces the 'r' in ar/or/er/ir/ur (rhotic r). Remind AU/NZ kids both accents are valid—the letters stay the same!"
+  },
+  5: {
+    base: "Panda Puzzles: Play 'I SPY'—cover half of a long word to spy a smaller familiar word hiding inside, then blend both chunks.",
+    IN: "India tip: Splitting longer words into chunks removes overwhelm during Grade 2–3 school reading checks.",
+    OCEANIA: "AU/NZ tip: Matches Structured Literacy syllable division routines taught across Australian and Kiwi early-years classrooms."
+  },
+  6: {
+    base: "Dragon Decisions: Let your child pick WHICH animal strategy unlocks a tricky word, then ask them to explain why it worked!",
+    IN: "India tip: Celebrate fluent, expressive reading—read each passage twice: once for accuracy, once like a storyteller.",
+    OCEANIA: "AU/NZ tip: Praise self-correction and strategy choice—the hallmark of an independent reader."
+  }
 };
+
 var RAW_LESSONS = [
   [1,1,"Short /a/ Sound Tapping",["s","a","t","p"],["sat","pat","tap","sap","at","as"],"Pat sat at a tap."],
   [2,1,"Building with /m/ & /n/",["m","n","a","t"],["mat","man","pan","nap","tan","am"],"Sam taps a pan on a mat."],
@@ -117,6 +150,7 @@ var RAW_LESSONS = [
   [99,6,"Comprehensive Strategy Review",["all 6"],["Tiger","Elephant","Monkey","Peacock","Panda","Dragon"],"You now command all six StoryPaws strategies to decode any word!"],
   [100,6,"Graduation: Master Reader!",["100%","mastery"],["confident","fluent","curious","reader","scholar","leader"],"Congratulations! You completed all 100 StoryPaws lessons and are a confident reader!"]
 ];
+
 function getDistractors(idx, answerWord, targetSounds) {
   var candidates = [];
   for (var step = 1; step <= 24; step++) {
@@ -125,16 +159,45 @@ function getDistractors(idx, answerWord, targetSounds) {
     var low = w.toLowerCase();
     var cleaned = (targetSounds[0] || "").replace(/[^a-z]/gi, "").toLowerCase();
     var sharesPrimary = cleaned.length >= 1 && cleaned.length <= 3 && low.indexOf(cleaned) >= 0;
-    if (low !== answerWord.toLowerCase() && !sharesPrimary && candidates.indexOf(w) < 0) candidates.push(w);
+    if (low !== answerWord.toLowerCase() && !sharesPrimary && candidates.indexOf(w) < 0) {
+      candidates.push(w);
+    }
     if (candidates.length === 3) break;
   }
   return candidates;
 }
+
 window.STORYPAWS_LESSONS = RAW_LESSONS.map(function (row, idx) {
-  var id = row[0], stage = row[1], title = row[2], sounds = row[3], words = row[4], sentence = row[5], answer = words[0];
-  var options = [answer].concat(getDistractors(idx, answer, sounds));
-  for (var i = options.length - 1; i > 0; i--) { var j = (id * 13 + i * 7) % (i + 1), tmp = options[i]; options[i] = options[j]; options[j] = tmp; }
-  var world = window.STORYPAWS_WORLDS.filter(function (s) { return s.id === stage; })[0], tips = STRATEGY_TIPS[stage];
-  return { id: id, stage: stage, strategyName: world.title, mascotKey: world.mascotKey, title: title, sounds: sounds, words: words, sentence: sentence, wordChain: words.slice(0, 3), parentTip: tips.base, tipIndia: tips.IN, tipOceania: tips.OCEANIA, challenge: 'Read "' + words.slice(0, 3).join(", ") + '" together, then ask your child to spot which word in the sentence uses today\'s ' + world.title + ' pattern ("' + sounds[0] + '").', quiz: { question: "Which word uses today's " + world.title + " pattern (" + sounds[0] + ")?", options: options, answer: answer } };
+  var id = row[0], stage = row[1], title = row[2], sounds = row[3], words = row[4], sentence = row[5];
+  var answer = words[0];
+  var distractors = getDistractors(idx, answer, sounds);
+  var options = [answer].concat(distractors);
+  for (var i = options.length - 1; i > 0; i--) {
+    var j = (id * 13 + i * 7) % (i + 1);
+    var tmp = options[i]; options[i] = options[j]; options[j] = tmp;
+  }
+  var world = window.STORYPAWS_WORLDS.filter(function (s) { return s.id === stage; })[0];
+  var tips = STRATEGY_TIPS[stage];
+  return {
+    id: id,
+    stage: stage,
+    strategyName: world.title,
+    mascotKey: world.mascotKey,
+    title: title,
+    sounds: sounds,
+    words: words,
+    sentence: sentence,
+    wordChain: words.slice(0, 3),
+    parentTip: tips.base,
+    tipIndia: tips.IN,
+    tipOceania: tips.OCEANIA,
+    challenge: 'Read "' + words.slice(0, 3).join(", ") + '" together, then ask your child to spot which word in the sentence uses today\'s ' + world.title + ' pattern ("' + sounds[0] + '").',
+    quiz: {
+      question: "Which word uses today's " + world.title + " pattern (" + sounds[0] + ")?",
+      options: options,
+      answer: answer
+    }
+  };
 });
+
 window.NAES_LESSONS = window.STORYPAWS_LESSONS;
