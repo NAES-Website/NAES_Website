@@ -1,0 +1,11 @@
+name: naes-reading-platform
+region: tor
+static_sites:
+  - name: naes-web
+    github:
+      repo: NAES-Website/NAES_Website
+      branch: main
+      deploy_on_push: true
+    source_dir: /
+    index_document: index.html
+    error_document: index.html
