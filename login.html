@@ -62,6 +62,7 @@
           </div>
 
           <span class="pill pill-emerald" style="margin-bottom:8px;">☁ Cloud Sync Ready • Zero Ads</span>
+          <span class="pill pill-gold" id="referralPill" style="display:none;margin-bottom:8px;">🎁 Referral Applied (+14 Bonus Pro Days)</span>
           <h2 style="font-size:1.42rem;color:var(--navy);margin-bottom:4px;">Family Sign In</h2>
           <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Create a free profile or sign in to continue your reading adventure.</p>
 
@@ -93,6 +94,8 @@
                 <option value="IN">India (INR)</option>
                 <option value="AU">Australia (AUD)</option>
                 <option value="NZ">New Zealand (NZD)</option>
+                <option value="ID">Indonesia (IDR)</option>
+                <option value="TR">Turkey (TRY)</option>
                 <option value="GLOBAL">Global (USD)</option>
               </select>
             </div>
@@ -153,6 +156,11 @@
       applyT();
 
       document.getElementById("regionSelect").value = G.getRegion();
+      if (G.getState().referredBy) {
+        var rp = document.getElementById("referralPill");
+        rp.textContent = "🎁 Referral " + G.getState().referredBy + " Applied (+14 Bonus Pro Days)";
+        rp.style.display = "inline-flex";
+      }
 
       // Inline returning-learner welcome-back banner
       var activeChild = G.getActiveChild();

@@ -63,6 +63,7 @@
             <p id="nextQuestSubtitle">Next up: Lesson 1 in Bengal Jungle</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="continueQuestBtn">Continue Quest →</button>
+          <a class="btn btn-outline btn-sm" id="zooShareBtn" href="#" target="_blank" rel="noopener">🎁 Share</a>
         </div>
 
         <div class="zoo-meters">
@@ -208,6 +209,16 @@
         <div id="worldBreakdownList" style="margin-top:6px;"></div>
       </div>
 
+      <div style="margin:12px 0;padding-top:12px;border-top:1px solid var(--outline);">
+        <strong style="font-size:0.84rem;color:var(--navy);">Message Support (rleasa@gmail.com)</strong>
+        <form id="parentSupportForm" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+          <input id="psEmail" type="email" placeholder="Your email" required style="min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--outline);" />
+          <input id="psMessage" type="text" placeholder="Question or feedback…" required style="min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--outline);" />
+          <button type="submit" class="btn btn-outline btn-sm">Send to Support →</button>
+        </form>
+        <p id="psMsg" style="font-size:0.78rem;font-weight:700;margin-top:4px;display:none;"></p>
+      </div>
+
       <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--outline);">
         <button type="button" class="btn btn-sky btn-sm" id="syncNowBtn">Sync Now</button>
         <a class="btn btn-primary btn-sm" href="index.html#pricing">View Pricing</a>
@@ -313,6 +324,11 @@
 
         document.getElementById("continueQuestBtn").onclick = function () {
           openWorld(nextWorld.id);
+        };
+        document.getElementById("zooShareBtn").onclick = function (e) {
+          e.preventDefault();
+          var url = G.buildWhatsAppShareUrl(displayName + " is learning to read across 6 animal habitats on StoryPaws!");
+          window.open(url, "_blank", "noopener");
         };
 
         // 6 Interactive Animal Habitat Enclosure Cards (live SVG panorama + mascot + vertical loading bar)
@@ -627,6 +643,19 @@
         });
       };
 
+      document.getElementById("parentSupportForm").onsubmit = function (e) {
+        e.preventDefault();
+        var msgEl = document.getElementById("psMsg");
+        msgEl.style.display = "block";
+        msgEl.style.color = "var(--navy)";
+        msgEl.textContent = "Sending…";
+        G.submitSupportMessage(G.getActiveChild().name, document.getElementById("psEmail").value, "Parent Zone Support", document.getElementById("psMessage").value).then(function (res) {
+          msgEl.style.color = res.ok ? "var(--on-emerald-soft)" : "#991B1B";
+          msgEl.textContent = res.ok ? "Sent to rleasa@gmail.com queue! ✓" : (res.message || "Error sending.");
+          if (res.ok) document.getElementById("parentSupportForm").reset();
+        });
+      };
+
       document.getElementById("parentSignOutBtn").onclick = function () { G.logout(); window.location.reload(); };
 
       [warmupModal, vaultModal, lockedModal, parentModal].forEach(function (m) {
@@ -636,10 +665,14 @@
         if (e.key === "Escape") [warmupModal, vaultModal, lockedModal, parentModal].forEach(function (m) { m.classList.remove("open"); });
       });
 
-      // Open directly into an Animal Habitat if URL hash is #world-X
-      var hashMatch = /^#world-(\d+)$/.exec(window.location.hash || "");
-      if (hashMatch) openWorld(Number(hashMatch[1]));
-      else renderZoo();
+      // Open directly into an Animal Habitat if URL hash is #world-X (initial load + hashchange)
+      function syncFromHash() {
+        var hashMatch = /^#world-(\d+)$/.exec(window.location.hash || "");
+        if (hashMatch) openWorld(Number(hashMatch[1]));
+        else renderZoo();
+      }
+      window.addEventListener("hashchange", syncFromHash);
+      syncFromHash();
     })();
   </script>
 </body>

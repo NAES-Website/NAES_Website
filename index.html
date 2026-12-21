@@ -21,7 +21,8 @@
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a class="nav-link" href="#worlds" data-i18n="navWorlds">6 Animal Worlds</a>
         <a class="nav-link" href="#pricing" data-i18n="navPricing">Pricing</a>
-        <a class="nav-link" href="dashboard.html" data-i18n="navMap">Adventure Map</a>
+        <a class="nav-link" href="partners.html">Partners</a>
+        <a class="nav-link" href="dashboard.html" data-i18n="navMap">Storybook Zoo</a>
       </nav>
 
       <div class="header-actions">
@@ -34,7 +35,8 @@
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
       <a href="#worlds" data-i18n="navWorlds">6 Animal Worlds</a>
       <a href="#pricing" data-i18n="navPricing">Pricing</a>
-      <a href="dashboard.html" data-i18n="navMap">Adventure Map</a>
+      <a href="partners.html">Partners &amp; Schools</a>
+      <a href="dashboard.html" data-i18n="navMap">Storybook Zoo</a>
       <a href="login.html" data-i18n="navLogin">Parent Login</a>
       <a class="btn btn-primary btn-block" href="login.html" data-i18n="heroCtaFree">Start Lessons 1–10 Free →</a>
     </nav>
@@ -134,6 +136,8 @@
             <button type="button" role="tab" class="region-tab" data-region="IN" aria-selected="true">India (₹)</button>
             <button type="button" role="tab" class="region-tab" data-region="AU" aria-selected="false">Australia (A$)</button>
             <button type="button" role="tab" class="region-tab" data-region="NZ" aria-selected="false">New Zealand (NZ$)</button>
+            <button type="button" role="tab" class="region-tab" data-region="ID" aria-selected="false">Indonesia (Rp)</button>
+            <button type="button" role="tab" class="region-tab" data-region="TR" aria-selected="false">Turkey (₺)</button>
             <button type="button" role="tab" class="region-tab" data-region="GLOBAL" aria-selected="false">Global ($)</button>
           </div>
         </div>
@@ -184,8 +188,18 @@
         </div>
 
         <p class="guarantee-bar" id="guaranteeBar">
-          <span>14-day money-back guarantee • Cancel anytime in one click • Encrypted local checkout</span>
+          <span>14-day money-back guarantee • Cancel anytime in one click • <button type="button" id="openSupportBtn" style="background:none;border:none;color:var(--sky);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;">Message Support</button></span>
         </p>
+        <div id="pricingFeedbackBar" style="display:none;max-width:720px;margin:18px auto 0;background:var(--apricot);border:1.5px solid var(--coral);border-radius:16px;padding:14px 18px;text-align:center;" aria-live="polite">
+          <p style="font-weight:700;font-size:0.9rem;color:var(--navy);margin-bottom:8px;">Quick 10-sec check: what held you back?</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;" id="pricingFeedbackChips">
+            <button type="button" class="btn btn-outline btn-sm" data-fb="Price">Price</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fb="Local Payment">Local Payment</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fb="Want More Free">Want More Free</button>
+            <button type="button" class="btn btn-outline btn-sm" data-fb="Just Browsing">Just Browsing</button>
+          </div>
+          <p id="pricingFeedbackDone" style="display:none;color:var(--on-emerald-soft);font-weight:700;font-size:0.86rem;margin-top:6px;"></p>
+        </div>
       </div>
     </section>
   </main>
@@ -207,6 +221,41 @@
         <button class="btn btn-primary btn-block" type="submit">Send My Upgrade Link →</button>
       </form>
       <p id="waitlistMsg" style="display:none;color:var(--on-emerald-soft);font-weight:700;margin-top:12px;font-size:0.92rem;" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Support Modal (linked to Supabase support_messages + rleasa@gmail.com) -->
+  <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeSupportBtn" type="button" aria-label="Close support">×</button>
+      <span class="pill pill-sky" style="margin-bottom:8px;">Direct Support • rleasa@gmail.com</span>
+      <h2 id="supportModalTitle" style="font-size:1.4rem;margin-bottom:6px;">Message StoryPaws Support</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">Questions about lessons, billing, or school partnerships? We reply directly from <strong>rleasa@gmail.com</strong>.</p>
+      <form id="supportForm">
+        <div class="form-group">
+          <label for="supName">Your Name</label>
+          <input id="supName" type="text" placeholder="Parent or teacher name" required />
+        </div>
+        <div class="form-group">
+          <label for="supEmail">Email</label>
+          <input id="supEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="supTopic">Topic</label>
+          <select id="supTopic">
+            <option value="General Question">General Question</option>
+            <option value="Billing & Refund">Billing &amp; 14-Day Refund</option>
+            <option value="School / Partner Inquiry">School / Partner Inquiry</option>
+            <option value="Technical / Audio Issue">Technical / Audio Issue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="supMessage">Message</label>
+          <textarea id="supMessage" rows="3" placeholder="How can we help?" required style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid #cbd5e1;font-family:var(--font-body);font-size:0.95rem;"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send Message →</button>
+      </form>
+      <p id="supportMsg" style="display:none;font-weight:700;margin-top:10px;font-size:0.88rem;" aria-live="polite"></p>
     </div>
   </div>
 
@@ -349,8 +398,8 @@
         document.getElementById("proTitle").textContent = "All-Access Pass — " + cfg.name;
         document.getElementById("proSavings").textContent = cfg.savings;
         document.getElementById("proPriceNum").textContent = cfg.monthlyAmount;
-        document.getElementById("proAnnualLine").textContent = "Or " + cfg.annual + " • Cancel anytime";
-        document.getElementById("proCoaching").textContent = cfg.coachingNote;
+        document.getElementById("proAnnualLine").textContent = "Or " + cfg.annual + " • " + (cfg.tutorAnchor || "Cancel anytime");
+        document.getElementById("proCoaching").textContent = cfg.coachingNote + (cfg.paymentText ? " Payment: " + cfg.paymentText + "." : "");
       }
       regionTabs.forEach(function (t) {
         t.addEventListener("click", function () { applyRegion(t.getAttribute("data-region")); });
@@ -359,19 +408,24 @@
 
       var modal = document.getElementById("upgradeModal");
       var closeModalBtn = document.getElementById("closeModalBtn");
+      var waitlistSubmitted = false;
       var lastFocused = null;
+      var fbBar = document.getElementById("pricingFeedbackBar");
       function closeModal() {
         modal.classList.remove("open");
         if (lastFocused) lastFocused.focus();
+        if (!waitlistSubmitted && fbBar) fbBar.style.display = "block";
       }
       document.getElementById("proCheckoutBtn").addEventListener("click", function () {
+        waitlistSubmitted = false;
+        G.trackEvent("pricing_modal_open", { region: currentCfg.code });
         if (currentCfg.url && currentCfg.url.indexOf("YOUR-") === -1) {
           window.open(currentCfg.url, "_blank", "noopener");
           return;
         }
         lastFocused = document.activeElement;
         document.getElementById("modalTitle").textContent = "Unlock All 100 Lessons (" + currentCfg.price + ")";
-        document.getElementById("modalDesc").textContent = "Enter your email to reserve your " + currentCfg.name + " rate and receive your direct checkout link.";
+        document.getElementById("modalDesc").textContent = "Enter your email to reserve your " + currentCfg.name + " rate (" + (currentCfg.tutorAnchor || "") + ") and receive your direct checkout link.";
         document.getElementById("waitlistMsg").style.display = "none";
         modal.classList.add("open");
         document.getElementById("waitlistEmail").focus();
@@ -383,13 +437,60 @@
       });
       document.getElementById("waitlistForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        waitlistSubmitted = true;
         var msg = document.getElementById("waitlistMsg");
         msg.textContent = "Saving your request…";
         msg.style.display = "block";
+        G.trackEvent("waitlist_submitted", { region: currentCfg.code });
         G.saveWaitlist(document.getElementById("waitlistEmail").value, currentCfg.code).then(function (res) {
           msg.textContent = res && res.mode === "cloud"
             ? "Saved securely! Start Lessons 1–10 free right now while we send your checkout link."
             : "Saved! Start Lessons 1–10 free right now while we send your checkout link.";
+        });
+      });
+
+      document.querySelectorAll("#pricingFeedbackChips button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var reason = btn.getAttribute("data-fb");
+          var doneEl = document.getElementById("pricingFeedbackDone");
+          G.submitFeedback("pricing_modal_exit", 3, reason, null).then(function () {
+            doneEl.textContent = "Thanks! We logged \"" + reason + "\" to improve StoryPaws.";
+            doneEl.style.display = "block";
+          });
+        });
+      });
+
+      var supportModal = document.getElementById("supportModal");
+      document.getElementById("openSupportBtn").addEventListener("click", function () {
+        document.getElementById("supportMsg").style.display = "none";
+        supportModal.classList.add("open");
+      });
+      document.getElementById("closeSupportBtn").addEventListener("click", function () {
+        supportModal.classList.remove("open");
+      });
+      supportModal.addEventListener("click", function (e) {
+        if (e.target === supportModal) supportModal.classList.remove("open");
+      });
+      document.getElementById("supportForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var sMsg = document.getElementById("supportMsg");
+        sMsg.style.color = "var(--navy)";
+        sMsg.textContent = "Sending to rleasa@gmail.com queue…";
+        sMsg.style.display = "block";
+        G.submitSupportMessage(
+          document.getElementById("supName").value,
+          document.getElementById("supEmail").value,
+          document.getElementById("supTopic").value,
+          document.getElementById("supMessage").value
+        ).then(function (res) {
+          if (res.ok) {
+            sMsg.style.color = "var(--on-emerald-soft)";
+            sMsg.textContent = "Received! Our team at rleasa@gmail.com will reply shortly.";
+            document.getElementById("supportForm").reset();
+          } else {
+            sMsg.style.color = "#991B1B";
+            sMsg.textContent = res.message || "Please email rleasa@gmail.com directly.";
+          }
         });
       });
     })();
