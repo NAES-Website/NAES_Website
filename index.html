@@ -420,7 +420,14 @@
         waitlistSubmitted = false;
         G.trackEvent("pricing_modal_open", { region: currentCfg.code });
         if (currentCfg.url && currentCfg.url.indexOf("YOUR-") === -1) {
-          window.open(currentCfg.url, "_blank", "noopener");
+          var st = G.getState();
+          var qs = [];
+          if (st.user && st.user.email) qs.push("prefilled_email=" + encodeURIComponent(st.user.email));
+          if (st.referredBy) qs.push("client_reference_id=" + encodeURIComponent(st.referredBy));
+          var checkoutUrl = currentCfg.url + (qs.length ? (currentCfg.url.indexOf("?") >= 0 ? "&" : "?") + qs.join("&") : "");
+          G.trackEvent("checkout_redirect", { region: currentCfg.code });
+          if (fbBar) fbBar.style.display = "block";
+          window.open(checkoutUrl, "_blank", "noopener");
           return;
         }
         lastFocused = document.activeElement;
