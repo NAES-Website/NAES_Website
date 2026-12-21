@@ -710,10 +710,12 @@ img,svg{max-width:100%}
 @media (max-width: 640px){
   .hide-xs{display:none}
   .show-xs{display:inline}
-  .header-inner{gap:8px}
-  .header-actions{gap:6px}
+  .header-inner{gap:8px;flex-wrap:wrap}
+  .header-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .brand-mark{width:36px;height:36px}
-  .btn-sm{padding:10px 12px;font-size:0.84rem}
+  .btn-sm{padding:10px 12px;font-size:0.82rem}
+  .header-actions .btn-outline.btn-sm{display:none}
+  .header-actions .btn-sm{padding:8px 12px;font-size:0.78rem;min-height:42px}
   .container{padding:0 16px}
   .grid-2,.grid-3,.pricing-grid{grid-template-columns:1fr}
   .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
