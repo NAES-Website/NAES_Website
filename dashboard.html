@@ -7,25 +7,23 @@
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a>
+      <a class="brand" href="index.html"><span class="seal">N</span><span>NAES Reading<small>North American English Standard</small></span></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="index.html#pricing">Pricing</a>
-        <span id="userGreeting" style="font-weight:700;color:var(--ink);"></span>
-        <button id="authBtn" class="btn btn-outline btn-sm">Sign Out</button>
+        <span id="userGreeting" style="font-weight:700;color:#f8e287;"></span>
+        <button id="authBtn" class="btn btn-outline-light btn-sm">Sign Out</button>
       </nav>
     </div>
   </header>
   <main class="container" style="padding:32px 20px 64px;">
-    <div class="card">
+    <div class="card" style="border-top:4px solid var(--gold);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
         <div>
-          <h1 style="font-size:1.6rem;">My 100-Lesson Reading Journey</h1>
+          <h1 style="font-size:1.65rem;color:var(--navy);">My 100-Lesson Reading Journey</h1>
           <p id="planStatusText" style="color:var(--muted);font-size:.94rem;"></p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a id="resumeBtn" class="btn btn-primary" href="lesson.html?id=1">Continue Next Lesson →</a>
-        </div>
+        <a id="resumeBtn" class="btn btn-gold" href="lesson.html?id=1">Continue Lesson 1 →</a>
       </div>
       <div style="margin-top:18px;">
         <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;">
@@ -35,8 +33,8 @@
         <div class="progress-bar-wrap"><div id="progressFill" class="progress-bar-fill" style="width:0%;"></div></div>
       </div>
       <div id="upgradeBanner" class="notice" style="display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span><strong>Lessons 11–100 are part of All-Access Pro.</strong> Unlock all 5 stages (<span id="bannerRegion"></span>).</span>
-        <a class="btn btn-primary btn-sm" href="index.html#pricing">Upgrade Now →</a>
+        <span><strong>Lessons 11–100 unlock all 6 animal strategies.</strong> Upgrade anytime (<span id="bannerRegion"></span>).</span>
+        <a class="btn btn-navy btn-sm" href="index.html#pricing">Unlock All 100 →</a>
       </div>
     </div>
     <div class="stage-tabs" id="stageTabs"></div>
@@ -78,8 +76,8 @@
     }
     function renderTabs() {
       const tabs = document.getElementById("stageTabs");
-      const labels = [{ id: 0, title: "All (100)" }, ...window.NAES_STAGES.map(s => ({ id: s.id, title: s.title.replace("Stage ", "S") }))];
-      tabs.innerHTML = labels.map(t => `<button class="stage-tab ${activeStage === t.id ? "active" : ""}" data-stage="${t.id}">${t.title}</button>`).join("");
+      const labels = [{ id: 0, icon: "⭐", title: "All 100" }, ...window.NAES_STAGES];
+      tabs.innerHTML = labels.map(t => `<button class="stage-tab ${activeStage === t.id ? "active" : ""}" data-stage="${t.id}">${t.icon} ${t.title}</button>`).join("");
       tabs.querySelectorAll(".stage-tab").forEach(btn => btn.addEventListener("click", () => { activeStage = Number(btn.dataset.stage); renderTabs(); renderLessons(); }));
     }
     function renderLessons() {
@@ -87,7 +85,7 @@
       document.getElementById("lessonGrid").innerHTML = list.map(l => {
         const done = G.isCompleted(l.id), unlocked = G.canAccessLesson(l.id);
         const badge = done ? `<span class="badge-free">✓ Done</span>` : unlocked ? `<span class="badge-free">${l.id <= 10 ? "Free" : "Unlocked"}</span>` : `<span class="badge-lock">🔒 Pro</span>`;
-        return `<a class="lesson-tile ${done ? "completed" : ""} ${!unlocked ? "locked" : ""}" href="${unlocked ? `lesson.html?id=${l.id}` : "index.html#pricing"}"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="lesson-num">Lesson ${l.id}</span>${badge}</div><div class="lesson-title">${l.title}</div><div class="lesson-meta">Focus: ${l.sounds.slice(0, 4).join(", ")}</div></a>`;
+        return `<a class="lesson-tile ${done ? "completed" : ""} ${!unlocked ? "locked" : ""}" href="${unlocked ? `lesson.html?id=${l.id}` : "index.html#pricing"}"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="lesson-num">${l.strategyIcon} Lesson ${l.id}</span>${badge}</div><div class="lesson-title">${l.title}</div><div class="lesson-meta">${l.strategyName} · ${l.sounds.slice(0, 3).join(", ")}</div></a>`;
       }).join("");
     }
     function renderAll() { renderHeader(); renderTabs(); renderLessons(); }
