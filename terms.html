@@ -25,8 +25,11 @@
       <p>All lessons, illustrations, mascots, and curriculum sequences are licensed for personal household or single-classroom use and may not be redistributed or resold.</p>
     </article>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span><div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a></div></div></footer>
+  <footer class="site-footer" id="siteFooter"></footer>
   <script src="assets-svg.js"></script>
-  <script>document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Science of Reading • Ages 4–9");</script>
+  <script>
+    document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Science of Reading • Ages 4–9");
+    document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+  </script>
 </body>
 </html>

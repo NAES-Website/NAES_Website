@@ -161,25 +161,18 @@
           '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
         '</linearGradient>' +
       '</defs>' +
-      // Signature rounded squircle emblem with subtle rim
       '<rect x="1" y="1" width="62" height="62" rx="18" fill="url(#' + bgId + ')"/>' +
       '<rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#FFF9F0" stroke-opacity="0.28" stroke-width="1.5"/>' +
       '<path d="M18 2.5h28a15.5 15.5 0 0 1 15.5 15.5v9c-14 7-35 7-59 0v-9A15.5 15.5 0 0 1 18 2.5z" fill="url(#' + shineId + ')"/>' +
-      // 4 sculpted paw-toe pads arcing above the open storybook
       '<ellipse cx="17.5" cy="26.5" rx="4.6" ry="5.9" transform="rotate(-24 17.5 26.5)" fill="#FFF9F0"/>' +
       '<ellipse cx="26.8" cy="18.2" rx="4.8" ry="6.4" transform="rotate(-9 26.8 18.2)" fill="#FFF9F0"/>' +
       '<ellipse cx="37.2" cy="18.2" rx="4.8" ry="6.4" transform="rotate(9 37.2 18.2)" fill="#FFF9F0"/>' +
       '<ellipse cx="46.5" cy="26.5" rx="4.6" ry="5.9" transform="rotate(24 46.5 26.5)" fill="#FFF9F0"/>' +
-      // Golden 4-point sparkle star above the center spine
       '<path d="M32 7.5l1.35 3.15 3.15 1.35-3.15 1.35L32 16.5l-1.35-3.15-3.15-1.35 3.15-1.35z" fill="#FFD166"/>' +
-      // Golden book cover base
       '<path d="M10.5 38.5c6.5-3 14.5-2.8 21.5 1.5 7-4.3 15-4.5 21.5-1.5 1.3.6 2 1.8 2 3.1v10.2c0 1.7-1.7 2.8-3.3 2.1-6.5-2.8-13.7-2.4-20.2 1.4-6.5-3.8-13.7-4.2-20.2-1.4-1.6.7-3.3-.4-3.3-2.1V41.6c0-1.3.7-2.5 2-3.1z" fill="#F5B700"/>' +
-      // Open cream storybook pages forming the central paw pad
       '<path d="M12.5 36.2c6.2-2.6 13.4-2.2 19.5 1.9 6.1-4.1 13.3-4.5 19.5-1.9 1.1.5 1.8 1.5 1.8 2.7v9.4c0 1.2-1.2 2-2.3 1.5-6.1-2.5-13-2.2-19 1.6-6-3.8-12.9-4.1-19-1.6-1.1.5-2.3-.3-2.3-1.5v-9.4c0-1.2.7-2.2 1.8-2.7z" fill="#FFF9F0"/>' +
-      // Subtle navy spine crease + golden bookmark ribbon
       '<path d="M32 38.1v13.2" stroke="#13294B" stroke-opacity="0.22" stroke-width="1.9" stroke-linecap="round"/>' +
       '<path d="M37.5 35.6h5v8.2l-2.5-2-2.5 2z" fill="#F5B700"/>' +
-      // Gentle page-text accents
       '<path d="M16.5 41.2c3.8-1 7.6-.8 11 .8M16.5 45.2c3.2-.8 6.4-.6 9.2.6" stroke="#13294B" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>' +
       '<path d="M47.5 45.2c-3.2-.8-6.4-.6-9.2.6" stroke="#13294B" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>' +
     '</svg>';
@@ -203,11 +196,52 @@
       '</span>';
   }
 
+  function renderSiteFooter() {
+    return '<div class="container">' +
+      '<div class="footer-evidence-grid" aria-label="Curriculum origins and reading research">' +
+        '<section class="footer-card">' +
+          '<span class="pill pill-coral" style="align-self:flex-start;">Curriculum Origins</span>' +
+          '<h3>Where Our Lessons Come From</h3>' +
+          '<p>Built from Canadian elementary Structured Literacy classroom practice and the Ontario Language Curriculum (2023), adapted into 100 playful, 10-minute home lessons backed by the NAES Structured Literacy Standard.</p>' +
+        '</section>' +
+        '<section class="footer-card">' +
+          '<span class="pill pill-sky" style="align-self:flex-start;">Science of Reading</span>' +
+          '<h3>The Curriculum We Use</h3>' +
+          '<p>Explicit systematic synthetic phonics, sound-to-letter mapping, morphology (prefixes &amp; suffixes), and syllable decoding across 6 animal worlds—teaching children to read every word accurately without guessing.</p>' +
+        '</section>' +
+        '<section class="footer-card">' +
+          '<span class="pill pill-emerald" style="align-self:flex-start;">Published Research</span>' +
+          '<h3>Data Showing It Works</h3>' +
+          '<ul class="evidence-list">' +
+            '<li><span class="evidence-stat">+5 Months</span><span>Average extra reading progress per year from systematic phonics <em>(Education Endowment Foundation Toolkit)</em>.</span></li>' +
+            '<li><span class="evidence-stat">~95%</span><span>Of children can reach grade-level reading with explicit Structured Literacy <em>(OHRC Right to Read Inquiry, 2022)</em>.</span></li>' +
+            '<li><span class="evidence-stat">0.41–0.74</span><span>Verified early-grade reading effect size for systematic phonics <em>(U.S. National Reading Panel meta-analysis)</em>.</span></li>' +
+          '</ul>' +
+        '</section>' +
+      '</div>' +
+      '<div class="footer-bottom">' +
+        '<div class="footer-brand">' +
+          '<span class="brand" style="pointer-events:none;">' + renderBrandLogo("") + '</span>' +
+          '<span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span>' +
+        '</div>' +
+        '<nav class="footer-links" aria-label="Footer navigation">' +
+          '<a href="index.html">Home</a>' +
+          '<a href="dashboard.html">Adventure Map</a>' +
+          '<a href="login.html">Parent Login</a>' +
+          '<a href="privacy.html">Privacy Policy</a>' +
+          '<a href="terms.html">Terms of Service</a>' +
+          '<a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a>' +
+        '</nav>' +
+      '</div>' +
+    '</div>';
+  }
+
   window.STORYPAWS_ASSETS = {
     mascots: mascots,
     payments: payments,
     icons: icons,
     renderBrandLogo: renderBrandLogo,
+    renderSiteFooter: renderSiteFooter,
     renderPaymentBadges: function (keys) {
       return (keys || []).map(function (k) {
         return '<span class="pay-badge">' + (payments[k] || "") + '</span>';

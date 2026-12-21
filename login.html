@@ -55,19 +55,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-text" style="font-size:1.1rem;">StoryPaws</span>
-        <span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span>
-      </div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer" id="siteFooter"></footer>
 
   <script src="config.js"></script>
   <script src="gatekeeper.js"></script>
@@ -77,6 +65,7 @@
     (function () {
       var G = window.STORYPAWS_GATEKEEPER;
       document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Science of Reading • Ages 4–9");
+      document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
 
       // Only pre-fill if a real active session already exists — never hardcode demo names!
       var existing = G.getUser();

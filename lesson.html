@@ -27,6 +27,8 @@
     <div class="card" id="lessonContainer" style="border-top:5px solid var(--coral);"></div>
   </main>
 
+  <footer class="site-footer" id="siteFooter"></footer>
+
   <script src="config.js"></script>
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
@@ -45,6 +47,7 @@
       var muted = false;
 
       document.getElementById("headerBrand").innerHTML = A.renderBrandLogo("Interactive Lesson");
+      document.getElementById("siteFooter").innerHTML = A.renderSiteFooter();
       var muteBtn = document.getElementById("muteBtn");
       function updateMuteUI() {
         muteBtn.innerHTML = (muted ? A.icons.mute : A.icons.sound) + ' <span class="hide-xs">' + (muted ? "Muted" : "Audio On") + '</span><span class="show-xs">' + (muted ? "Off" : "On") + '</span>';
