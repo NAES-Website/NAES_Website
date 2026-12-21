@@ -4,12 +4,12 @@
 // Oceania (InitiaLit & BSLA accent guidance). Zero native OS emojis!
 // =========================================================================
 window.STORYPAWS_WORLDS = [
-  { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Sound tapping, short vowels, digraphs & blends (The Acoustic Anchor)." },
-  { id: 2, mascotKey: "elephant", title: "Elephant Echoes", range: "Lessons 21–35", cls: "w2", badgeBg: "sky", milestone: 35, desc: "Rhyming word families & rapid onset-rime echo reading." },
-  { id: 3, mascotKey: "monkey", title: "Monkey Morphs", range: "Lessons 36–55", cls: "w3", badgeBg: "emerald", milestone: 55, desc: "Peeling off prefixes & suffixes (-ing, -ed, un-, re-, dis-)." },
-  { id: 4, mascotKey: "peacock", title: "Peacock Pitches", range: "Lessons 56–75", cls: "w4", badgeBg: "gold", milestone: 75, desc: "Silent-e, vowel teams, Pushy R, Lagging L & soft c/g rules." },
-  { id: 5, mascotKey: "panda", title: "Panda Puzzles", range: "Lessons 76–90", cls: "w5", badgeBg: "emerald", milestone: 90, desc: "I SPY compound words, embedded chunks & multi-syllable splits." },
-  { id: 6, mascotKey: "dragon", title: "Dragon Decisions", range: "Lessons 91–100", cls: "w6", badgeBg: "coral", milestone: 100, desc: "Select & defend decoding strategies for independent fluency." }
+  { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Short vowels, digraphs & blends." },
+  { id: 2, mascotKey: "elephant", title: "Elephant Echoes", range: "Lessons 21–35", cls: "w2", badgeBg: "sky", milestone: 35, desc: "Rhyming families & echo reading." },
+  { id: 3, mascotKey: "monkey", title: "Monkey Morphs", range: "Lessons 36–55", cls: "w3", badgeBg: "emerald", milestone: 55, desc: "Prefixes, suffixes & root words." },
+  { id: 4, mascotKey: "peacock", title: "Peacock Pitches", range: "Lessons 56–75", cls: "w4", badgeBg: "gold", milestone: 75, desc: "Silent-e, vowel teams & r-vowels." },
+  { id: 5, mascotKey: "panda", title: "Panda Puzzles", range: "Lessons 76–90", cls: "w5", badgeBg: "emerald", milestone: 90, desc: "Compound words & syllable splits." },
+  { id: 6, mascotKey: "dragon", title: "Dragon Decisions", range: "Lessons 91–100", cls: "w6", badgeBg: "coral", milestone: 100, desc: "Independent reading fluency." }
 ];
 
 // Backwards-compatible alias

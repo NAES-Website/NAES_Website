@@ -208,43 +208,29 @@
     return '<div class="container">' +
       '<div class="footer-evidence-grid" aria-label="Curriculum origins and reading research">' +
         '<section class="footer-card">' +
-          '<span class="pill pill-coral" style="align-self:flex-start;">Curriculum Origins</span>' +
-          '<h3>Where Our Lessons Come From</h3>' +
-          '<p>Built from Canadian elementary Structured Literacy classroom practice and the Ontario Language Curriculum, adapted into 100 playful, 10-minute home lessons backed by the NAES Structured Literacy Standard.</p>' +
+          '<h3>Curriculum</h3>' +
+          '<p>Canadian &amp; Ontario Structured Literacy—100 home lessons.</p>' +
         '</section>' +
         '<section class="footer-card">' +
-          '<span class="pill pill-sky" style="align-self:flex-start;">Science of Reading</span>' +
-          '<h3>The Curriculum We Use</h3>' +
-          '<p>Explicit systematic synthetic phonics, sound-to-letter mapping, morphology (prefixes &amp; suffixes), and syllable decoding across 6 animal worlds—teaching children to read every word accurately without guessing.</p>' +
+          '<h3>Method</h3>' +
+          '<p>Systematic phonics, voice feedback, and decodable stories.</p>' +
         '</section>' +
         '<section class="footer-card">' +
-          '<span class="pill pill-emerald" style="align-self:flex-start;">Published Research</span>' +
-          '<h3>Data Showing It Works</h3>' +
-          '<ul class="evidence-list">' +
-            '<li><span class="evidence-stat">+5 Months</span><span>Average extra reading progress per year from systematic phonics <em>(Education Endowment Foundation Toolkit)</em>.</span></li>' +
-            '<li><span class="evidence-stat">~95%</span><span>Of children can reach grade-level reading with explicit Structured Literacy <em>(OHRC Right to Read Inquiry, 2022)</em>.</span></li>' +
-            '<li><span class="evidence-stat">0.41–0.74</span><span>Verified early-grade reading effect size for systematic phonics <em>(U.S. National Reading Panel meta-analysis)</em>.</span></li>' +
-          '</ul>' +
+          '<h3>Evidence</h3>' +
+          '<p>+5 mo progress (EEF) · 95% proficiency (OHRC) · 0.41–0.74 effect (NRP).</p>' +
         '</section>' +
       '</div>' +
       '<div class="footer-bottom">' +
         '<div class="footer-brand">' +
           '<span class="brand" style="pointer-events:none;">' + renderBrandLogo("") + '</span>' +
-          '<span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span>' +
         '</div>' +
         '<nav class="footer-links" aria-label="Footer navigation">' +
           '<a href="index.html">Home</a>' +
-          '<a href="dashboard.html">Storybook Zoo</a>' +
-          '<a href="partners.html">Partners &amp; Schools</a>' +
-          '<a href="phonics-india.html">India</a>' +
-          '<a href="phonics-china.html">China</a>' +
-          '<a href="belajar-membaca-indonesia.html">Indonesia</a>' +
-          '<a href="ingles-brasil.html">Brazil</a>' +
-          '<a href="ingles-mexico.html">Mexico</a>' +
-          '<a href="english-reading-south-asia-africa.html">PK / NG / BD / ET</a>' +
-          '<a href="login.html">Parent Login</a>' +
-          '<a href="privacy.html">Privacy Policy</a>' +
-          '<a href="terms.html">Terms of Service</a>' +
+          '<a href="dashboard.html">Zoo</a>' +
+          '<a href="partners.html">Partners</a>' +
+          '<a href="login.html">Log In</a>' +
+          '<a href="privacy.html">Privacy</a>' +
+          '<a href="terms.html">Terms</a>' +
           '<a href="mailto:rleasa@gmail.com">rleasa@gmail.com</a>' +
         '</nav>' +
       '</div>' +
