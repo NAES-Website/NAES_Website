@@ -1,7 +1,7 @@
 // =========================================================================
-// StoryPaws v8 Gatekeeper — Cloud Sync (Supabase), Auto-Region, Multi-Child,
-// Funnel Events, Micro-Feedback, Support Messages, WhatsApp Referral Loop,
-// Self-Serve Partner Signups & Child-Safe Parent Gate Modal.
+// StoryPaws v5 Gatekeeper — Cloud Sync (Supabase), Multi-Child Profiles,
+// Retention Rewards (20 Milestones, Stars, Streak Freeze), Family Insights,
+// Anti-Churn Printable Gates & Child-Safe Parent Gate Modal.
 // =========================================================================
 (function () {
   var STORAGE_KEY = "storypaws_state_v5";
@@ -13,19 +13,25 @@
   var MILESTONES = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
   var WORLD_MILESTONES = { 1: 20, 2: 35, 3: 55, 4: 75, 5: 90, 6: 100 };
   var AVATARS = ["tiger", "elephant", "monkey", "peacock", "panda", "dragon"];
-  var VALID_REGIONS = ["IN", "AU", "NZ", "ID", "TR", "GLOBAL"];
+
+  var VALID_REGIONS = ["IN", "CN", "US", "ID", "PK", "NG", "BR", "BD", "ET", "MX"];
 
   function detectRegion() {
     try {
       var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
       var langs = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
       if (/kolkata|calcutta/.test(tz) || /\b(en-in|hi)\b/.test(langs)) return "IN";
-      if (tz.indexOf("australia/") === 0 || /\ben-au\b/.test(langs)) return "AU";
-      if (/auckland|chatham/.test(tz) || /\ben-nz\b/.test(langs)) return "NZ";
+      if (/shanghai|chongqing|urumqi|harbin/.test(tz) || /\bzh(-cn|-hans)?\b/.test(langs)) return "CN";
       if (/jakarta|makassar|jayapura|pontianak/.test(tz) || /\bid(-id)?\b/.test(langs)) return "ID";
-      if (/istanbul/.test(tz) || /\btr(-tr)?\b/.test(langs)) return "TR";
+      if (/karachi/.test(tz) || /\bur(-pk)?\b/.test(langs)) return "PK";
+      if (/lagos/.test(tz) || /\ben-ng\b/.test(langs)) return "NG";
+      if (/sao_paulo|fortaleza|recife|manaus|belem|bahia/.test(tz) || /\bpt(-br)?\b/.test(langs)) return "BR";
+      if (/dhaka/.test(tz) || /\bbn(-bd)?\b/.test(langs)) return "BD";
+      if (/addis_ababa/.test(tz) || /\bam(-et)?\b/.test(langs)) return "ET";
+      if (/mexico_city|monterrey|guadalajara|tijuana|cancun|merida/.test(tz) || /\bes-mx\b/.test(langs)) return "MX";
+      if (/america\/(new_york|chicago|denver|los_angeles|phoenix|anchorage|honolulu)/.test(tz) || /\ben-us\b/.test(langs)) return "US";
     } catch (e) {}
-    return (window.STORYPAWS_CONFIG && window.STORYPAWS_CONFIG.checkout && window.STORYPAWS_CONFIG.checkout.defaultRegion) || "GLOBAL";
+    return "US";
   }
 
   function defaultRegion() {
@@ -108,6 +114,7 @@
         }
         return base;
       }
+      // Smoothly migrate v4 progress if a family already started Lesson 1
       var oldRaw = localStorage.getItem(OLD_STORAGE_KEY);
       if (oldRaw) {
         var old = JSON.parse(oldRaw);
@@ -411,10 +418,6 @@
         return Promise.resolve({ ok: false, message: "Parent or guardian consent is required to continue." });
       }
       this.setRegion(region);
-      if (!sb || !password) {
-        this.login(childName, email, true);
-        return Promise.resolve({ ok: true, mode: "local", message: "Profile saved on this device!" });
-      }
       return sb.auth.signUp({ email: email.trim().toLowerCase(), password: password })
         .then(function (res) {
           if (res.error) return { ok: false, message: res.error.message };
@@ -433,7 +436,7 @@
           }
           return { ok: true, mode: "confirm", message: "Account created! Check your email to confirm cloud sync—meanwhile you can jump right into Lesson 1!" };
         })
-        .catch(function () {
+        .catch(function (err) {
           self.login(childName, email, true);
           return { ok: true, mode: "local", message: "Saved locally (offline fallback)." };
         });
@@ -472,7 +475,7 @@
       saveState(fresh);
     },
     setRegion: function (regionCode) {
-      var code = VALID_REGIONS.indexOf(regionCode) >= 0 ? regionCode : defaultRegion();
+      var code = VALID_REGIONS.indexOf(regionCode) >= 0 ? regionCode : "US";
       var state = loadState();
       state.region = code;
       state.regionManual = true;
@@ -484,8 +487,10 @@
     },
     getRegion: function () {
       var s = loadState();
-      if (s.regionManual && VALID_REGIONS.indexOf(s.region) >= 0) return s.region;
-      if (VALID_REGIONS.indexOf(s.region) >= 0 && s.region !== "GLOBAL") return s.region;
+      if (VALID_REGIONS.indexOf(s.region) >= 0) {
+        if (s.regionManual || s.region !== "US") return s.region;
+      }
+      if (s.region === "AU" || s.region === "NZ" || s.region === "TR" || s.region === "GLOBAL") return "US";
       return detectRegion();
     },
     detectRegion: detectRegion,
@@ -555,6 +560,7 @@
       child.weeklyMinutes = (child.weeklyMinutes || 0) + mins;
       child.weeklyLessons = (child.weeklyLessons || 0) + 1;
 
+      // Auto-record mastered sounds from curriculum data
       if (window.STORYPAWS_LESSONS) {
         var les = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === id; })[0];
         if (les && Array.isArray(les.sounds)) {
@@ -564,6 +570,7 @@
         }
       }
 
+      // Check 20 Milestone Stickers (every 5 lessons) & 6 World Trophies
       var newMilestone = null;
       MILESTONES.forEach(function (m) {
         if (child.completedLessons.indexOf(m) >= 0 && child.earnedMilestones.indexOf(m) < 0) {
@@ -578,8 +585,10 @@
           child.earnedBadges.push(numW);
         }
       });
+      // Award early Tiger Explorer badge at L5 too for joyful free trial moment
       if (id === 5 && child.earnedBadges.indexOf(1) < 0) child.earnedBadges.push(1);
 
+      // Streak calculation with weekly Streak Freeze (1/week auto-save!)
       var today = new Date().toISOString().slice(0, 10);
       var wk = weekKey(today);
       if (state.lastFreezeWeek !== wk) {
@@ -672,6 +681,7 @@
         worldBreakdown: worlds
       };
     },
+    // Anti-churn creative printable gates: earn your printouts by finishing lessons online!
     canPrintLesson: function (lessonId) {
       return this.isCompleted(Number(lessonId));
     },
@@ -846,6 +856,7 @@
 
   GATEKEEPER.captureIncomingRef();
 
+  // Auto-hydrate Supabase session on page load if signed in
   var sbBoot = getSupabase();
   if (sbBoot) {
     sbBoot.auth.getSession().then(function (res) {

@@ -237,9 +237,11 @@
           '<a href="dashboard.html">Storybook Zoo</a>' +
           '<a href="partners.html">Partners &amp; Schools</a>' +
           '<a href="phonics-india.html">India</a>' +
-          '<a href="structured-literacy-australia-nz.html">AU / NZ</a>' +
+          '<a href="phonics-china.html">China</a>' +
           '<a href="belajar-membaca-indonesia.html">Indonesia</a>' +
-          '<a href="ingilizce-okuma-turkiye.html">Türkiye</a>' +
+          '<a href="ingles-brasil.html">Brazil</a>' +
+          '<a href="ingles-mexico.html">Mexico</a>' +
+          '<a href="english-reading-south-asia-africa.html">PK / NG / BD / ET</a>' +
           '<a href="login.html">Parent Login</a>' +
           '<a href="privacy.html">Privacy Policy</a>' +
           '<a href="terms.html">Terms of Service</a>' +

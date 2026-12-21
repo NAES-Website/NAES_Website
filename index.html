@@ -134,11 +134,15 @@
           </div>
           <div class="region-tablist" role="tablist" aria-label="Choose pricing region" id="regionTabs">
             <button type="button" role="tab" class="region-tab" data-region="IN" aria-selected="true">India (₹)</button>
-            <button type="button" role="tab" class="region-tab" data-region="AU" aria-selected="false">Australia (A$)</button>
-            <button type="button" role="tab" class="region-tab" data-region="NZ" aria-selected="false">New Zealand (NZ$)</button>
+            <button type="button" role="tab" class="region-tab" data-region="CN" aria-selected="false">China (¥)</button>
+            <button type="button" role="tab" class="region-tab" data-region="US" aria-selected="false">USA ($)</button>
             <button type="button" role="tab" class="region-tab" data-region="ID" aria-selected="false">Indonesia (Rp)</button>
-            <button type="button" role="tab" class="region-tab" data-region="TR" aria-selected="false">Turkey (₺)</button>
-            <button type="button" role="tab" class="region-tab" data-region="GLOBAL" aria-selected="false">Global ($)</button>
+            <button type="button" role="tab" class="region-tab" data-region="PK" aria-selected="false">Pakistan (Rs)</button>
+            <button type="button" role="tab" class="region-tab" data-region="NG" aria-selected="false">Nigeria (₦)</button>
+            <button type="button" role="tab" class="region-tab" data-region="BR" aria-selected="false">Brazil (R$)</button>
+            <button type="button" role="tab" class="region-tab" data-region="BD" aria-selected="false">Bangladesh (৳)</button>
+            <button type="button" role="tab" class="region-tab" data-region="ET" aria-selected="false">Ethiopia (Br)</button>
+            <button type="button" role="tab" class="region-tab" data-region="MX" aria-selected="false">Mexico (MX$)</button>
           </div>
         </div>
 
@@ -384,7 +388,7 @@
       var currentCfg = C.checkout.regional.IN;
       var regionTabs = document.querySelectorAll(".region-tab");
       function applyRegion(code) {
-        var cfg = C.checkout.regional[code] || C.checkout.regional.IN;
+        var cfg = C.checkout.regional[code] || C.checkout.regional.US || C.checkout.regional.IN;
         currentCfg = cfg;
         G.setRegion(cfg.code);
         regionTabs.forEach(function (t) {
