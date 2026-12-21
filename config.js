@@ -7,7 +7,7 @@ window.STORYPAWS_CONFIG = {
   tagline: "Science of Reading • English Reading Fundamentals",
   standardBadge: "Backed by the NAES Structured Literacy Standard",
   supportEmail: "support@storypawsreading.com",
-  release: "storypaws@6.0.0",
+  release: "storypaws@7.0.0",
   freeLessonsCount: 10,
 
   // Regional pricing & checkout links (India, Australia, New Zealand, Global)
@@ -81,7 +81,7 @@ window.STORYPAWS_CONFIG = {
   sentry: {
     dsn: "",
     environment: "production",
-    release: "storypaws@6.0.0",
+    release: "storypaws@7.0.0",
     tracesSampleRate: 0.25
   },
 

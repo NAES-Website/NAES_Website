@@ -1,17 +1,18 @@
 // =========================================================================
-// StoryPaws v6 — Natural Animal Habitat Panoramas & Segmented Progress Rings
-// Unique StoryPaws Palette: Deep Navy #13294B, Coral #FF6B4A, Gold #F5B700,
-// Emerald #10B981, Sky #2596BE, Warm Cream #FFF9F0.
+// StoryPaws v7 — Original Storybook Zoo Panoramas & Vertical Loading Bars
+// Unique StoryPaws Palette: Warm Cream #FFF9F0, Apricot #FFF3E2,
+// Coral #FF6B4A, Gold #F5B700, Emerald #10B981, Sky #2596BE, Navy #13294B.
+// Zero circular wheels, zero globe — 100% original Zoo Habitat Explorer.
 // Instant-loading pure vector SVGs (0 KB external image lag!).
 // =========================================================================
 (function () {
   var meta = {
-    1: { key: "tiger", habitat: "Bengal Jungle", subtitle: "Sunlit bamboo & golden grass", accent: "#FF6B4A", globeX: 70, globeY: 56 },
-    2: { key: "elephant", habitat: "Savannah Waterhole", subtitle: "Acacia plains & shimmering pool", accent: "#2596BE", globeX: 54, globeY: 60 },
-    3: { key: "monkey", habitat: "Rainforest Canopy", subtitle: "Emerald vines & misty treetops", accent: "#10B981", globeX: 30, globeY: 64 },
-    4: { key: "peacock", habitat: "Monsoon Courtyard", subtitle: "Lotus pond & golden arches", accent: "#F5B700", globeX: 66, globeY: 45 },
-    5: { key: "panda", habitat: "Misty Bamboo Valley", subtitle: "Jade hills & stone lanterns", accent: "#059669", globeX: 77, globeY: 41 },
-    6: { key: "dragon", habitat: "Starry Cloud Peaks", subtitle: "Lantern glow above the clouds", accent: "#E85535", globeX: 46, globeY: 36 }
+    1: { key: "tiger", habitat: "Bengal Jungle", zone: "Jungle Trail", subtitle: "Sunlit bamboo & golden grass", accent: "#FF6B4A" },
+    2: { key: "elephant", habitat: "Savannah Waterhole", zone: "Savannah Plains", subtitle: "Acacia plains & shimmering pool", accent: "#2596BE" },
+    3: { key: "monkey", habitat: "Rainforest Canopy", zone: "Canopy Walk", subtitle: "Emerald vines & misty treetops", accent: "#10B981" },
+    4: { key: "peacock", habitat: "Monsoon Courtyard", zone: "Courtyard Gardens", subtitle: "Lotus pond & golden arches", accent: "#F5B700" },
+    5: { key: "panda", habitat: "Misty Bamboo Valley", zone: "Bamboo Valley", subtitle: "Jade hills & stone lanterns", accent: "#059669" },
+    6: { key: "dragon", habitat: "Starry Cloud Peaks", zone: "Cloud Sanctuary", subtitle: "Lantern glow above the clouds", accent: "#E85535" }
   };
 
   function sparkles(points) {
@@ -24,6 +25,7 @@
   }
 
   var scenes = {
+    // Habitat 1: Bengal Jungle (Sunlit emerald foliage, golden sunbeams, stream & stepping stones)
     tiger: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="tgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#87D9F7"/><stop offset="55%" stop-color="#DCF5E8"/><stop offset="100%" stop-color="#FFF2CC"/></linearGradient>' +
@@ -47,6 +49,7 @@
       sparkles([[260, 210, 0.9], [935, 195, 1.05], [440, 490, 0.75], [810, 520, 0.85]]) +
     '</svg>',
 
+    // Habitat 2: Savannah Waterhole (Warm golden dusk, acacia silhouettes, cliffs & reflective pool)
     elephant: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="elSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4AAEE0"/><stop offset="52%" stop-color="#B8E7FA"/><stop offset="100%" stop-color="#FFF0C2"/></linearGradient>' +
@@ -67,6 +70,7 @@
       sparkles([[310, 200, 0.8], [975, 215, 0.9], [610, 595, 0.9], [770, 625, 0.75]]) +
     '</svg>',
 
+    // Habitat 3: Rainforest Canopy (Deep teal & emerald layers, waterfalls, glowing vines)
     monkey: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="mkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3FB89F"/><stop offset="55%" stop-color="#AEE8CA"/><stop offset="100%" stop-color="#E6FAEE"/></linearGradient>' +
@@ -87,6 +91,7 @@
       sparkles([[350, 230, 0.85], [840, 240, 0.9], [600, 495, 1.05], [470, 560, 0.7]]) +
     '</svg>',
 
+    // Habitat 4: Monsoon Courtyard (Warm apricot sky, sandstone arches, emerald garden & lotus pond)
     peacock: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="pkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E8EC4"/><stop offset="52%" stop-color="#B9E1F5"/><stop offset="100%" stop-color="#FFE3B3"/></linearGradient>' +
@@ -106,6 +111,7 @@
       sparkles([[235, 330, 0.9], [965, 330, 0.9], [460, 620, 0.85], [720, 615, 0.8]]) +
     '</svg>',
 
+    // Habitat 5: Misty Bamboo Valley (Jade mountains, drifting cream clouds, tall bamboo groves & bridge)
     panda: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="pdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#89D4CE"/><stop offset="58%" stop-color="#E2F7F0"/><stop offset="100%" stop-color="#FFF9EB"/></linearGradient>' +
@@ -125,6 +131,7 @@
       sparkles([[310, 260, 0.85], [880, 240, 0.9], [600, 520, 0.95]]) +
     '</svg>',
 
+    // Habitat 6: Starry Cloud Peaks (Deep twilight indigo sky, floating clouds, glowing coral-gold lanterns)
     dragon: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
         '<linearGradient id="drSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#13294B"/><stop offset="56%" stop-color="#1F4D7A"/><stop offset="100%" stop-color="#FF9B6A"/></linearGradient>' +
@@ -139,75 +146,99 @@
       sparkles([[140, 120, 1.0], [320, 95, 0.7], [510, 140, 1.1], [670, 90, 0.75], [820, 145, 0.65], [1055, 115, 0.95], [160, 390, 0.7], [1040, 410, 0.85]]) +
     '</svg>',
 
-    welcome: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    // StoryPaws Zoo Park Panorama (dashboard.html View 1 — sunlit botanical lawns, wooden pavilions & winding footpath)
+    zooPark: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
-        '<linearGradient id="wlSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#13294B"/><stop offset="48%" stop-color="#1E527F"/><stop offset="100%" stop-color="#2596BE"/></linearGradient>' +
-        '<radialGradient id="wlGlow" cx="26%" cy="72%" r="48%"><stop offset="0%" stop-color="#FFD166" stop-opacity="0.35"/><stop offset="100%" stop-color="#FFD166" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="zpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBEFFF"/><stop offset="48%" stop-color="#EEFBF6"/><stop offset="100%" stop-color="#FFF9F0"/></linearGradient>' +
+        '<linearGradient id="zpPath" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7DFB2"/><stop offset="100%" stop-color="#E7C284"/></linearGradient>' +
       '</defs>' +
-      '<rect width="1200" height="750" fill="url(#wlSky)"/>' +
-      '<rect width="1200" height="750" fill="url(#wlGlow)"/>' +
-      '<path d="M-20 560 Q280 420 590 520 T1220 470 V750 H-20 Z" fill="#0F4C5C" opacity="0.72"/>' +
-      '<path d="M-20 620 Q320 520 640 605 T1220 560 V750 H-20 Z" fill="#136F5A"/>' +
-      '<g fill="#10B981" opacity="0.88"><ellipse cx="85" cy="700" rx="140" ry="95"/><ellipse cx="290" cy="735" rx="160" ry="85"/><ellipse cx="520" cy="740" rx="120" ry="70"/></g>' +
-      '<g fill="#0A5C46"><ellipse cx="145" cy="730" rx="95" ry="60"/><ellipse cx="1115" cy="715" rx="145" ry="95"/></g>' +
-      '<g fill="#FF6B4A"><circle cx="118" cy="605" r="10"/><circle cx="385" cy="645" r="8"/></g>' +
-      '<g fill="#FFD166"><circle cx="178" cy="575" r="8"/><circle cx="445" cy="618" r="9"/></g>' +
-      sparkles([[115, 110, 0.9], [280, 175, 0.65], [470, 95, 1.05], [640, 155, 0.7], [845, 105, 0.85], [1075, 185, 0.95], [195, 435, 1.1], [380, 490, 0.8]]) +
+      '<rect width="1200" height="750" fill="url(#zpSky)"/>' +
+      '<g fill="#FFFFFF" opacity="0.82">' +
+        '<ellipse cx="185" cy="110" rx="88" ry="26"/><ellipse cx="225" cy="94" rx="52" ry="24"/>' +
+        '<ellipse cx="965" cy="95" rx="100" ry="28"/><ellipse cx="920" cy="78" rx="56" ry="24"/>' +
+        '<ellipse cx="590" cy="76" rx="76" ry="20"/>' +
+      '</g>' +
+      '<circle cx="1075" cy="118" r="46" fill="#FFE694" opacity="0.85"/>' +
+      // Rolling sunlit park hills
+      '<path d="M-20 350 Q260 250 560 325 T1220 275 V750 H-20 Z" fill="#C9EBD3"/>' +
+      '<path d="M-20 435 Q360 355 720 430 T1220 385 V750 H-20 Z" fill="#9EDBB4"/>' +
+      // Distant wooden storybook zoo pavilions
+      '<g fill="#C98A54" opacity="0.72">' +
+        '<rect x="148" y="292" width="66" height="36" rx="4"/><polygon points="136,294 181,264 226,294" fill="#E87A5D"/>' +
+        '<rect x="975" y="274" width="76" height="40" rx="4"/><polygon points="962,276 1013,242 1064,276" fill="#2596BE"/>' +
+      '</g>' +
+      // Sunlit sandy footpath winding through the zoo
+      '<path d="M-30 580 Q240 500 500 570 T1060 510 Q1140 495 1230 520 V615 Q1110 585 980 615 T440 660 Q210 605 -30 670 Z" fill="url(#zpPath)" opacity="0.9"/>' +
+      '<g fill="#FFFFFF" opacity="0.45"><ellipse cx="260" cy="595" rx="18" ry="6"/><ellipse cx="470" cy="610" rx="22" ry="7"/><ellipse cx="760" cy="592" rx="20" ry="6"/><ellipse cx="995" cy="555" rx="18" ry="6"/></g>' +
+      // Park meadow foreground & rounded botanical trees
+      '<path d="M-20 675 Q300 620 640 675 T1220 650 V760 H-20 Z" fill="#77C995"/>' +
+      '<g><rect x="52" y="555" width="14" height="58" rx="6" fill="#7C5333"/><circle cx="59" cy="534" r="36" fill="#2E9D67"/><circle cx="80" cy="548" r="22" fill="#46B87E"/></g>' +
+      '<g><rect x="1126" y="520" width="16" height="66" rx="6" fill="#7C5333"/><circle cx="1134" cy="496" r="40" fill="#288E5E"/><circle cx="1108" cy="512" r="24" fill="#41B47A"/></g>' +
+      '<circle cx="165" cy="692" r="7" fill="#FF6B4A"/><circle cx="192" cy="704" r="5" fill="#F5B700"/><circle cx="1025" cy="686" r="7" fill="#FF6B4A"/><circle cx="1055" cy="700" r="6" fill="#F5B700"/>' +
+      sparkles([[285, 165, 0.75], [855, 175, 0.8], [600, 145, 0.65]]) +
     '</svg>',
 
-    globe: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    // Sunlit Storybook Zoo Gate (login.html — warm morning archway, bunting flags & welcoming gardens)
+    zooGate: '<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs>' +
-        '<linearGradient id="glSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#13294B"/><stop offset="58%" stop-color="#1D6291"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>' +
-        '<linearGradient id="glOcean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#48CAE4"/><stop offset="100%" stop-color="#0D7DA8"/></linearGradient>' +
-        '<radialGradient id="glAtmo" cx="50%" cy="42%" r="60%"><stop offset="68%" stop-color="#90E0EF" stop-opacity="0"/><stop offset="86%" stop-color="#90E0EF" stop-opacity="0.38"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
-        '<clipPath id="earthClip"><ellipse cx="600" cy="1095" rx="940" ry="775"/></clipPath>' +
+        '<linearGradient id="zgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#87D9F7"/><stop offset="52%" stop-color="#E3F7FD"/><stop offset="100%" stop-color="#FFF3D6"/></linearGradient>' +
+        '<radialGradient id="zgGlow" cx="26%" cy="32%" r="45%"><stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFD166" stop-opacity="0"/></radialGradient>' +
       '</defs>' +
-      '<rect width="1200" height="750" fill="url(#glSky)"/>' +
-      '<g fill="#FFFFFF" opacity="0.16"><ellipse cx="180" cy="215" rx="135" ry="38"/><ellipse cx="1015" cy="195" rx="150" ry="42"/><ellipse cx="445" cy="135" rx="115" ry="30"/><ellipse cx="785" cy="160" rx="125" ry="34"/></g>' +
-      sparkles([[95, 95, 0.9], [235, 130, 0.65], [375, 70, 0.8], [520, 110, 0.55], [705, 80, 0.9], [895, 125, 0.7], [1075, 85, 0.95], [1140, 215, 0.6], [70, 250, 0.75]]) +
-      '<ellipse cx="600" cy="1095" rx="962" ry="796" fill="url(#glAtmo)"/>' +
-      '<ellipse cx="600" cy="1095" rx="940" ry="775" fill="url(#glOcean)"/>' +
-      '<g clip-path="url(#earthClip)">' +
-        '<path d="M120 390 Q240 340 370 395 Q420 445 360 495 Q290 520 260 565 Q230 610 290 660 Q320 715 245 735 Q165 715 155 620 Q110 560 80 485 Z" fill="#2CB67D"/>' +
-        '<path d="M470 380 Q590 335 725 365 Q850 340 985 385 Q1070 435 1030 505 Q940 535 885 505 Q830 540 770 515 Q720 560 660 535 Q615 570 580 655 Q525 690 485 620 Q455 545 480 485 Q425 445 470 380 Z" fill="#2CB67D"/>' +
-        '<path d="M880 570 Q960 555 1015 595 Q1030 655 960 675 Q895 660 875 615 Z" fill="#34D399"/>' +
-        '<path d="M290 440 Q325 430 345 455 Q315 475 290 460 Z" fill="#52D1A0"/>' +
-        '<path d="M0 710 Q600 665 1200 710 V760 H0 Z" fill="#E0F7FF" opacity="0.55"/>' +
+      '<rect width="1200" height="750" fill="url(#zgSky)"/>' +
+      '<rect width="1200" height="750" fill="url(#zgGlow)"/>' +
+      '<g fill="#FFFFFF" opacity="0.86"><ellipse cx="220" cy="118" rx="95" ry="28"/><ellipse cx="940" cy="135" rx="110" ry="30"/><ellipse cx="640" cy="90" rx="75" ry="22"/></g>' +
+      // Rolling zoo gardens
+      '<path d="M-20 430 Q260 330 580 415 T1220 365 V750 H-20 Z" fill="#A9E0BE"/>' +
+      '<path d="M-20 515 Q330 435 680 510 T1220 465 V750 H-20 Z" fill="#6EC68E"/>' +
+      // Storybook wooden Zoo Entrance Archway on left-center
+      '<g opacity="0.88">' +
+        '<rect x="112" y="290" width="34" height="310" rx="10" fill="#A3663A"/>' +
+        '<rect x="448" y="290" width="34" height="310" rx="10" fill="#A3663A"/>' +
+        '<path d="M90 315 Q297 165 504 315" fill="none" stroke="#8C522B" stroke-width="32" stroke-linecap="round"/>' +
+        '<path d="M104 310 Q297 180 490 310" fill="none" stroke="#FFF9F0" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>' +
+        // Colorful StoryPaws pennant bunting
+        '<path d="M144 312 Q297 368 450 312" fill="none" stroke="#13294B" stroke-width="3"/>' +
+        '<polygon points="175,322 203,328 186,356" fill="#FF6B4A"/>' +
+        '<polygon points="222,334 250,338 235,368" fill="#F5B700"/>' +
+        '<polygon points="274,340 302,340 288,370" fill="#10B981"/>' +
+        '<polygon points="328,337 356,333 344,365" fill="#2596BE"/>' +
+        '<polygon points="382,328 410,321 399,353" fill="#FF6B4A"/>' +
+        // Top sign plaque
+        '<rect x="214" y="218" width="166" height="44" rx="22" fill="#FFF9F0" stroke="#8C522B" stroke-width="5"/>' +
+        '<text x="297" y="246" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="18" font-weight="800" fill="#13294B">STORYPAWS ZOO</text>' +
       '</g>' +
-      '<ellipse cx="600" cy="1095" rx="940" ry="775" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="5"/>' +
+      // Entry cobblestone path
+      '<path d="M180 750 Q255 620 285 520 L330 520 Q360 620 435 750 Z" fill="#F5DCAB"/>' +
+      '<g fill="#2E9D67"><ellipse cx="72" cy="595" rx="95" ry="62"/><ellipse cx="520" cy="615" rx="90" ry="52"/><ellipse cx="1110" cy="605" rx="145" ry="75"/></g>' +
+      '<g fill="#1D7A4D"><ellipse cx="115" cy="655" rx="85" ry="52"/><ellipse cx="1055" cy="675" rx="125" ry="62"/></g>' +
+      '<circle cx="156" cy="585" r="8" fill="#FF6B4A"/><circle cx="188" cy="612" r="7" fill="#F5B700"/><circle cx="485" cy="590" r="8" fill="#FF6B4A"/><circle cx="540" cy="610" r="6" fill="#FFD166"/>' +
+      sparkles([[175, 195, 0.85], [440, 175, 0.9], [810, 210, 0.75], [1045, 250, 0.8]]) +
     '</svg>'
   };
 
-  function renderRing(pct, segments, color, size, centerHtml, trackColor) {
-    var s = size || 84;
-    var r = 41;
-    var cx = 50;
-    var cy = 50;
-    var circ = 2 * Math.PI * r;
+  // Pure StoryPaws Vertical Loading Bar (fills bottom-to-top with horizontal segment ticks)
+  function renderVerticalBar(pct, segments, color, height, ariaLabel) {
+    var clamped = Math.max(0, Math.min(100, Math.round(pct || 0)));
     var segs = Math.max(1, segments || 5);
-    var gap = segs > 1 ? 6 : 0;
-    var segLen = (circ - gap * segs) / segs;
-    var filledCount = Math.round((Math.max(0, Math.min(100, pct)) / 100) * segs);
-    var tCol = trackColor || "rgba(19,41,75,0.16)";
-    var arcs = "";
-
-    for (var i = 0; i < segs; i++) {
-      var dashOffset = -i * (segLen + gap);
-      var stroke = i < filledCount ? color : tCol;
-      arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + stroke + '" ' +
-        'stroke-width="8.5" stroke-linecap="butt" stroke-dasharray="' + segLen.toFixed(2) + ' ' + circ.toFixed(2) + '" ' +
-        'stroke-dashoffset="' + dashOffset.toFixed(2) + '" transform="rotate(-90 50 50)"/>';
+    var h = height || 68;
+    var fillColor = color || "#10B981";
+    var ticks = "";
+    for (var i = 1; i < segs; i++) {
+      ticks += "<span></span>";
     }
+    var safeLabel = String(ariaLabel || "Progress").replace(/"/g, "&quot;");
 
-    return '<div class="sp-ring" style="width:' + s + 'px;height:' + s + 'px;">' +
-      '<svg viewBox="0 0 100 100" aria-hidden="true">' + arcs + '</svg>' +
-      '<div class="sp-ring-center">' + (centerHtml || "") + '</div>' +
+    return '<div class="vbar" role="progressbar" aria-valuenow="' + clamped + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + safeLabel + '">' +
+      '<div class="vbar-track" style="height:' + h + 'px;">' +
+        '<div class="vbar-fill" style="height:' + clamped + '%;background:' + fillColor + ';"></div>' +
+        '<div class="vbar-ticks" aria-hidden="true">' + ticks + '</div>' +
+      '</div>' +
     '</div>';
   }
 
   window.STORYPAWS_HABITATS = {
     meta: meta,
     scenes: scenes,
-    renderRing: renderRing
+    renderVerticalBar: renderVerticalBar
   };
 })();
