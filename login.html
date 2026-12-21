@@ -3,79 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parent Login — StoryPaws</title>
+  <title>Sign In — StoryPaws</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF8C5A'/%3E%3Cstop offset='100%25' stop-color='%23DF3E20'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cellipse cx='17.5' cy='26.5' rx='4.6' ry='5.9' transform='rotate(-24 17.5 26.5)' fill='%23FFF9F0'/%3E%3Cellipse cx='26.8' cy='18.2' rx='4.8' ry='6.4' transform='rotate(-9 26.8 18.2)' fill='%23FFF9F0'/%3E%3Cellipse cx='37.2' cy='18.2' rx='4.8' ry='6.4' transform='rotate(9 37.2 18.2)' fill='%23FFF9F0'/%3E%3Cellipse cx='46.5' cy='26.5' rx='4.6' ry='5.9' transform='rotate(24 46.5 26.5)' fill='%23FFF9F0'/%3E%3Cpath d='M32 7.5l1.35 3.15 3.15 1.35-3.15 1.35L32 16.5l-1.35-3.15-3.15-1.35 3.15-1.35z' fill='%23FFD166'/%3E%3Cpath d='M12.5 36.2c6.2-2.6 13.4-2.2 19.5 1.9 6.1-4.1 13.3-4.5 19.5-1.9 1.1.5 1.8 1.5 1.8 2.7v9.4c0 1.2-1.2 2-2.3 1.5-6.1-2.5-13-2.2-19 1.6-6-3.8-12.9-4.1-19-1.6-1.1.5-2.3-.3-2.3-1.5v-9.4c0-1.2.7-2.2 1.8-2.7z' fill='%23FFF9F0'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="app-body">
+  <a class="skip-link" href="#loginCard">Skip to sign in</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" id="headerBrand" href="index.html" aria-label="StoryPaws — Home">StoryPaws</a>
-      <div class="header-actions">
-        <span id="langSwitcher"></span>
-        <a class="btn btn-outline btn-sm" href="index.html">← Home</a>
+  <div class="app-stage" role="application" aria-label="StoryPaws Sign In">
+    <div class="stage-bg" id="welcomeBg"></div>
+    <a class="stage-exit-btn" href="index.html" aria-label="Return to home page" title="Back to Home">×</a>
+
+    <main class="stage-content">
+      <div class="login-stage-grid">
+        <div class="login-hero-col">
+          <div class="login-logo-wrap">
+            <a class="brand" id="headerBrand" href="index.html" aria-label="StoryPaws — Home">StoryPaws</a>
+            <h1 style="font-size:clamp(1.7rem,3vw,2.45rem);margin-top:22px;color:#FFFFFF;max-width:440px;">
+              Step inside your reading world.
+            </h1>
+            <p style="color:rgba(255,249,240,0.88);font-size:1rem;max-width:420px;margin-top:10px;">
+              100 Structured Literacy quests across 6 illustrated animal habitats—save your weekly ring, streaks, and earned trading cards safely across devices.
+            </p>
+          </div>
+
+          <div class="login-mascots-peek" aria-hidden="true">
+            <div class="login-mascot-peek" id="peekTiger"></div>
+            <div class="login-mascot-peek" id="peekPeacock" style="width:102px;height:102px;"></div>
+            <div class="login-mascot-peek" id="peekElephant" style="width:94px;height:94px;"></div>
+          </div>
+        </div>
+
+        <section class="login-card" id="loginCard">
+          <span class="pill pill-emerald" style="margin-bottom:8px;">☁ Cloud Sync Ready • Zero Ads</span>
+          <h2 style="font-size:1.45rem;color:var(--navy);margin-bottom:4px;">Welcome to StoryPaws</h2>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Create a free profile or sign in to continue your journey.</p>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account mode">
+            <button type="button" role="tab" class="auth-tab active" data-mode="signup" aria-selected="true" data-i18n="createAccount">Create Free</button>
+            <button type="button" role="tab" class="auth-tab" data-mode="signin" aria-selected="false" data-i18n="signInTab">Sign In</button>
+            <button type="button" role="tab" class="auth-tab" data-mode="magic" aria-selected="false" data-i18n="magicLinkTab">Magic Link</button>
+          </div>
+
+          <form id="loginForm" autocomplete="on">
+            <div class="form-group" id="nameGroup">
+              <label for="studentName">Reader First Name</label>
+              <input id="studentName" name="studentName" type="text" placeholder="Enter first name" required />
+            </div>
+            <div class="form-group">
+              <label for="parentEmail">Parent or Guardian Email</label>
+              <input id="parentEmail" name="parentEmail" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group" id="passwordGroup">
+              <label for="parentPassword">Password (min 6 characters for cloud sync)</label>
+              <div class="pw-wrap">
+                <input id="parentPassword" name="parentPassword" type="password" minlength="6" placeholder="Create or enter password" />
+                <button type="button" class="pw-toggle" id="pwToggleBtn" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="form-group" id="regionGroup">
+              <label for="regionSelect">Country &amp; Curriculum Region</label>
+              <select id="regionSelect" name="region">
+                <option value="IN">India (INR)</option>
+                <option value="AU">Australia (AUD)</option>
+                <option value="NZ">New Zealand (NZD)</option>
+                <option value="GLOBAL">Global (USD)</option>
+              </select>
+            </div>
+
+            <label class="consent-row" id="consentRow" for="parentConsent">
+              <input id="parentConsent" type="checkbox" required />
+              <span data-i18n="consentLabel">I am a parent or legal guardian consenting to create this child-safe reading profile (zero ads, no audio stored).</span>
+            </label>
+
+            <p id="authMsg" style="display:none;font-weight:700;font-size:0.86rem;margin-bottom:10px;" aria-live="polite"></p>
+            <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Create Free Family Account →</button>
+          </form>
+
+          <button type="button" class="btn btn-outline btn-block" id="guestBtn" style="margin-top:8px;" data-i18n="guestBtn">Try Lessons 1–10 as Guest</button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="stage-dock">
+      <div class="dock-left">
+        <div class="dock-lang" id="langSwitcher"></div>
+        <a class="dock-icon-btn dark" href="privacy.html" title="Privacy Policy" aria-label="Privacy Policy">i</a>
+      </div>
+      <div class="dock-center">StoryPaws • Science of Reading &amp; English Fundamentals</div>
+      <div class="dock-right">
+        <a class="dock-pill-btn" href="dashboard.html" style="background:#1E4E79;">Preview Globe →</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Returning Learner Confirmation ("Is this your name?" — inspired by Lexia Core5) -->
+  <div class="modal-backdrop" id="confirmNameModal" role="dialog" aria-modal="true" aria-labelledby="confirmNameTitle">
+    <div class="confirm-name-card">
+      <div id="confirmMascot" style="width:88px;height:88px;margin:0 auto 12px;border-radius:22px;overflow:hidden;border:3px solid var(--sky);"></div>
+      <h2 id="confirmNameTitle" style="font-size:1.35rem;color:var(--navy);margin-bottom:6px;">Is this your name?</h2>
+      <p id="confirmChildName" style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;color:var(--coral-hover);margin:4px 0 2px;"></p>
+      <p style="font-size:0.84rem;color:var(--muted);">Ready to jump back into your reading world?</p>
+      <div class="confirm-name-btns">
+        <button type="button" class="btn btn-outline" id="confirmNoBtn">No</button>
+        <button type="button" class="btn btn-navy" id="confirmYesBtn">Yes →</button>
       </div>
     </div>
-  </header>
-
-  <main id="main" class="container">
-    <div class="card form-card">
-      <span class="pill pill-emerald" style="align-self:flex-start;">☁ Cloud Sync Ready • Zero Ads for Kids</span>
-      <h1 style="font-size:1.7rem;color:var(--navy);">Parent Account &amp; Child Profile</h1>
-      <p style="color:var(--muted);font-size:0.92rem;">Save streaks, tricky words, stars, and earned printables safely across phones, tablets, and laptops.</p>
-
-      <div class="auth-tabs" role="tablist" aria-label="Account mode">
-        <button type="button" role="tab" class="auth-tab active" data-mode="signup" aria-selected="true" data-i18n="createAccount">Create Free Account</button>
-        <button type="button" role="tab" class="auth-tab" data-mode="signin" aria-selected="false" data-i18n="signInTab">Sign In</button>
-        <button type="button" role="tab" class="auth-tab" data-mode="magic" aria-selected="false" data-i18n="magicLinkTab">Magic Link</button>
-      </div>
-
-      <form id="loginForm" autocomplete="on">
-        <div class="form-group" id="nameGroup">
-          <label for="studentName">Student First Name</label>
-          <input id="studentName" name="studentName" type="text" placeholder="Enter student's first name" required />
-        </div>
-        <div class="form-group">
-          <label for="parentEmail">Parent or Guardian Email</label>
-          <input id="parentEmail" name="parentEmail" type="email" placeholder="you@example.com" required />
-        </div>
-        <div class="form-group" id="passwordGroup">
-          <label for="parentPassword">Password (min 6 characters for cloud sync)</label>
-          <input id="parentPassword" name="parentPassword" type="password" minlength="6" placeholder="Create or enter password" />
-        </div>
-        <div class="form-group" id="regionGroup">
-          <label for="regionSelect">Country &amp; Curriculum Region</label>
-          <select id="regionSelect" name="region">
-            <option value="IN">India (INR — CBSE/ICSE/IB)</option>
-            <option value="AU">Australia (AUD — InitiaLit)</option>
-            <option value="NZ">New Zealand (NZD — BSLA)</option>
-            <option value="GLOBAL">Global (USD)</option>
-          </select>
-        </div>
-
-        <label class="consent-row" id="consentRow" for="parentConsent">
-          <input id="parentConsent" type="checkbox" required />
-          <span data-i18n="consentLabel">I am a parent or legal guardian consenting to create this child-safe reading profile (zero ads, no audio stored).</span>
-        </label>
-
-        <p id="authMsg" style="display:none;font-weight:700;font-size:0.88rem;margin-bottom:12px;" aria-live="polite"></p>
-        <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Create Free Family Account →</button>
-      </form>
-
-      <button type="button" class="btn btn-outline btn-block" id="guestBtn" style="margin-top:6px;" data-i18n="guestBtn">Try Lessons 1–10 as Guest</button>
-
-      <p style="text-align:center;font-size:0.82rem;color:var(--muted);margin-top:6px;">
-        Protected by our <a href="privacy.html" style="color:var(--sky);font-weight:700;text-decoration:underline;">Privacy Policy</a> • Audio stays private in your browser
-      </p>
-    </div>
-  </main>
-
-  <footer class="site-footer" id="siteFooter"></footer>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -83,24 +120,56 @@
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
+  <script src="habitats-svg.js"></script>
   <script>
     (function () {
+      var A = window.STORYPAWS_ASSETS;
+      var H = window.STORYPAWS_HABITATS;
       var G = window.STORYPAWS_GATEKEEPER;
       var I = window.STORYPAWS_I18N;
       var mode = "signup";
+
+      document.getElementById("welcomeBg").innerHTML = H.scenes.welcome;
+      document.getElementById("headerBrand").innerHTML = A.renderBrandLogo("Science of Reading • English Fundamentals");
+      document.getElementById("peekTiger").innerHTML = A.mascots.tiger;
+      document.getElementById("peekPeacock").innerHTML = A.mascots.peacock;
+      document.getElementById("peekElephant").innerHTML = A.mascots.elephant;
 
       function applyT() {
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           el.textContent = I.t(el.getAttribute("data-i18n"), el.textContent);
         });
       }
-
-      document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Science of Reading • English Fundamentals");
-      document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
       I.renderSwitcher(document.getElementById("langSwitcher"), applyT);
       applyT();
 
       document.getElementById("regionSelect").value = G.getRegion();
+
+      // Returning learner "Is this your name?" prompt
+      var activeChild = G.getActiveChild();
+      var prog = G.getProgress();
+      var confirmModal = document.getElementById("confirmNameModal");
+      if ((G.isLoggedIn() || prog.completed > 0) && activeChild && activeChild.name && activeChild.name !== "Explorer") {
+        document.getElementById("confirmMascot").innerHTML = A.mascots[activeChild.avatarKey || "tiger"] || A.mascots.tiger;
+        document.getElementById("confirmChildName").textContent = activeChild.name;
+        confirmModal.classList.add("open");
+      }
+      document.getElementById("confirmNoBtn").onclick = function () {
+        confirmModal.classList.remove("open");
+      };
+      document.getElementById("confirmYesBtn").onclick = function () {
+        window.location.href = "dashboard.html";
+      };
+
+      // Password Show / Hide toggle
+      var passInput = document.getElementById("parentPassword");
+      var pwToggle = document.getElementById("pwToggleBtn");
+      pwToggle.onclick = function () {
+        var showing = passInput.type === "text";
+        passInput.type = showing ? "password" : "text";
+        pwToggle.textContent = showing ? "Show" : "Hide";
+        pwToggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      };
 
       var tabs = document.querySelectorAll(".auth-tab");
       var nameGroup = document.getElementById("nameGroup");
@@ -108,7 +177,6 @@
       var regionGroup = document.getElementById("regionGroup");
       var consentRow = document.getElementById("consentRow");
       var studentInput = document.getElementById("studentName");
-      var passInput = document.getElementById("parentPassword");
       var consentInput = document.getElementById("parentConsent");
       var submitBtn = document.getElementById("submitBtn");
       var authMsg = document.getElementById("authMsg");
@@ -161,14 +229,14 @@
           G.signUpParent(email, pw, name, region, true).then(function (res) {
             if (!res.ok) { showMsg(res.message, true); return; }
             showMsg(res.message, false);
-            setTimeout(function () { window.location.href = "dashboard.html"; }, 600);
+            setTimeout(function () { window.location.href = "dashboard.html"; }, 550);
           });
         } else if (mode === "signin") {
           showMsg("Signing in and syncing…", false);
           G.signInParent(email, pw).then(function (res) {
             if (!res.ok) { showMsg(res.message, true); return; }
             showMsg(res.message, false);
-            setTimeout(function () { window.location.href = "dashboard.html"; }, 500);
+            setTimeout(function () { window.location.href = "dashboard.html"; }, 450);
           });
         } else {
           showMsg("Sending secure sign-in link…", false);

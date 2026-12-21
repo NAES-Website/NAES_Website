@@ -10,36 +10,50 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    @media (max-width: 640px) {
-      .lang-select { max-width: 118px; padding: 8px 8px; font-size: 0.78rem; }
-      .catch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .quest-dot { min-width: 48px; padding: 6px 6px; font-size: 0.74rem; }
-      .quest-dot .dot-label { display: none; }
-    }
-    .lesson-meta-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .word-btn.heard { background: var(--emerald-soft); border-color: var(--emerald-dark); color: var(--on-emerald-soft); }
     .catch-round-pill { font-family: var(--font-tile); font-weight: 700; font-size: 0.84rem; color: var(--navy); }
+    @media (max-width: 640px) {
+      .catch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quest-dot .dot-label { display: none; }
+    }
   </style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="app-body">
+  <a class="skip-link" href="#lessonContainer">Skip to lesson</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" id="headerBrand" href="dashboard.html" aria-label="StoryPaws — Adventure Map">StoryPaws</a>
-      <div class="header-actions">
-        <div id="langSwitcher"></div>
-        <button id="muteBtn" type="button" class="btn btn-outline btn-sm" aria-pressed="false" aria-label="Toggle lesson audio">Audio</button>
-        <a class="btn btn-navy btn-sm" id="headerMapLink" href="dashboard.html" aria-label="Back to Adventure Map">← <span class="hide-xs">Map</span></a>
+  <div class="app-stage" role="application" aria-label="StoryPaws Lesson Quest">
+    <div class="stage-bg" id="habitatBg"></div>
+
+    <!-- Pinned Top-Right Exit Button (returns to the world's Habitat Activity Select) -->
+    <a class="stage-exit-btn" id="stageExitLink" href="dashboard.html" aria-label="Exit lesson back to habitat map" title="Back to Habitat">×</a>
+
+    <main class="lesson-stage-content">
+      <div class="lesson-stage-card" id="lessonContainer"></div>
+    </main>
+
+    <!-- Bottom Dark Dock with Dual Progress (Seam Bar + Centered 5-Segment Ring) & Fixed Scaffolding Buttons -->
+    <footer class="stage-dock">
+      <div class="dock-progress-seam" aria-hidden="true">
+        <div class="dock-progress-fill" id="seamProgressFill" style="width:20%;"></div>
+        <div class="dock-progress-ticks"><span></span><span></span><span></span><span></span></div>
       </div>
-    </div>
-  </header>
 
-  <main id="main" class="container player-wrap">
-    <div class="card" id="lessonContainer" style="border-top:5px solid var(--coral);"></div>
-  </main>
+      <div class="dock-quest-ring" id="dockQuestRing" aria-label="Lesson quest step progress"></div>
 
-  <footer class="site-footer" id="siteFooter"></footer>
+      <div class="dock-left">
+        <button type="button" class="dock-icon-btn" id="muteBtn" aria-pressed="false" aria-label="Toggle audio" title="Toggle Audio">🔊</button>
+        <div class="dock-lang" id="langSwitcher"></div>
+        <button type="button" class="dock-icon-btn dark" id="dockGuideBtn" aria-expanded="false" aria-label="Toggle Parent Guide" title="Parent Guide">📖</button>
+      </div>
+
+      <div class="dock-center" id="dockCenterLabel"></div>
+
+      <div class="dock-right">
+        <button type="button" class="dock-icon-btn dark" id="rehearPromptBtn" aria-label="Rehear current prompt" title="Rehear Prompt">↻</button>
+        <button type="button" class="dock-icon-btn" id="rehearDirsBtn" aria-label="Rehear directions" title="Rehear Directions">?</button>
+      </div>
+    </footer>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -47,12 +61,14 @@
   <script src="gatekeeper.js"></script>
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
+  <script src="habitats-svg.js"></script>
   <script src="audio-engine.js"></script>
   <script src="lessons-data.js"></script>
   <script src="voice-coach.js"></script>
   <script>
     (function () {
       var A = window.STORYPAWS_ASSETS;
+      var H = window.STORYPAWS_HABITATS;
       var G = window.STORYPAWS_GATEKEEPER;
       var C = window.STORYPAWS_CONFIG;
       var I = window.STORYPAWS_I18N;
@@ -66,42 +82,30 @@
       var container = document.getElementById("lessonContainer");
       var muted = false;
 
-      document.getElementById("headerBrand").innerHTML = A.renderBrandLogo("Interactive Quest");
-      document.getElementById("siteFooter").innerHTML = A.renderSiteFooter();
-
       var muteBtn = document.getElementById("muteBtn");
-      function updateMuteUI() {
-        muteBtn.innerHTML = (muted ? A.icons.mute : A.icons.sound) + ' <span class="hide-xs">' + (muted ? "Muted" : "Audio") + '</span>';
-        muteBtn.setAttribute("aria-pressed", String(muted));
-      }
-      updateMuteUI();
       muteBtn.onclick = function () {
         muted = !muted;
         AU.setMuted(muted);
-        updateMuteUI();
+        muteBtn.textContent = muted ? "🔇" : "🔊";
+        muteBtn.setAttribute("aria-pressed", String(muted));
       };
 
       function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function renderNotFound() {
-        container.innerHTML = '<span class="pill pill-coral">Lesson Not Found</span>' +
-          '<h1>We could not find Lesson ' + (isNaN(rawId) ? "" : rawId) + '</h1>' +
-          '<p style="color:var(--muted);">Choose any lesson from 1 to 100 on your 6-World Adventure Map.</p>' +
-          '<a class="btn btn-primary" href="dashboard.html">← Back to Adventure Map</a>';
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
       if (!lesson) {
-        renderNotFound();
+        document.getElementById("habitatBg").innerHTML = H.scenes.tiger;
+        container.innerHTML = '<span class="pill pill-coral">Lesson Not Found</span><h1>We could not find Lesson ' + (isNaN(rawId) ? "" : rawId) + '</h1><p style="color:var(--muted);">Choose any lesson from 1 to 100 on your Storybook World Map.</p><a class="btn btn-primary" href="dashboard.html">← Back to World Map</a>';
         return;
       }
 
       var world = window.STORYPAWS_WORLDS.filter(function (w) { return w.id === lesson.stage; })[0];
+      var habMeta = H.meta[world.id];
+      document.getElementById("habitatBg").innerHTML = H.scenes[world.mascotKey] || H.scenes.tiger;
+      document.getElementById("stageExitLink").href = "dashboard.html#world-" + world.id;
+      document.getElementById("dockCenterLabel").textContent = world.title + " • Lesson " + lesson.id;
+
       if (!G.canAccessLesson(lesson.id)) {
         container.innerHTML = '<div class="world-head"><div class="mascot-box">' + A.mascots[world.mascotKey] + '</div><div>' +
           '<span class="pill pill-gold">' + esc(world.title) + ' • Pro Lesson</span>' +
@@ -109,7 +113,7 @@
           '<p style="color:var(--muted);">Lessons 1–10 are free. Ask a grown-up to unlock all 100 structured literacy lessons starting at <strong>' + esc(region.price) + '</strong>.</p>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">' +
             '<button type="button" class="btn btn-primary" id="lockedPricingBtn">Ask Grown-Up to Unlock →</button>' +
-            '<a class="btn btn-outline" href="dashboard.html">← Back to Free Lessons</a>' +
+            '<a class="btn btn-outline" href="dashboard.html#world-' + world.id + '">← Back to ' + esc(habMeta.habitat) + '</a>' +
           '</div>';
         document.getElementById("lockedPricingBtn").onclick = function () {
           G.openParentGate(function () { window.location.href = "index.html#pricing"; });
@@ -127,18 +131,13 @@
       var advanceTimer = null;
       var micController = null;
       var isListening = false;
-
-      // Step 1 tracking
       var heardSounds = {};
       var heardWords = {};
 
       // Step 2: Listen & Catch Mini-Game (2 rounds)
       var uniqueWords = [];
-      lesson.words.forEach(function (w) {
-        if (uniqueWords.indexOf(w) < 0) uniqueWords.push(w);
-      });
+      lesson.words.forEach(function (w) { if (uniqueWords.indexOf(w) < 0) uniqueWords.push(w); });
       while (uniqueWords.length < 4) uniqueWords.push(lesson.wordChain[uniqueWords.length % lesson.wordChain.length] || "cat");
-
       var catchRounds = [
         { target: uniqueWords[0], options: uniqueWords.slice(0, 4).slice().sort() },
         { target: uniqueWords[Math.min(2, uniqueWords.length - 1)], options: uniqueWords.slice(0, 4).slice().reverse() }
@@ -148,7 +147,7 @@
       var catchRoundIdx = 0;
       var catchDone = alreadyDone;
 
-      // Step 3: GuitarTuna Voice Phonics Tuner (4 checkpoints)
+      // Step 3: Voice Phonics Tuner (4 checkpoints)
       var voiceTargets = [
         { label: lesson.wordChain[0], target: lesson.wordChain[0], mode: "word", hint: "Target sounds: " + lesson.sounds.join(" · ") },
         { label: lesson.wordChain[1], target: lesson.wordChain[1], mode: "word", hint: "Apply " + world.title + " strategy aloud" },
@@ -169,6 +168,36 @@
       var regionalNote = (regionCode === "IN" ? lesson.tipIndia : lesson.tipOceania).replace(/^(India tip|AU\/NZ tip):\s*/i, "");
       var regionalHeading = regionCode === "IN" ? "India Parent Coaching Tip:" : "Oceania Accent & Curriculum Tip:";
 
+      function updateDockProgress() {
+        var pct = Math.round((currentQuestStep / 5) * 100);
+        document.getElementById("seamProgressFill").style.width = pct + "%";
+        document.getElementById("dockQuestRing").innerHTML = H.renderRing(
+          pct, 5, savedCompletion ? "#10B981" : "#FF6B4A", 64,
+          '<span style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#FFFFFF;">' + currentQuestStep + '/5</span>',
+          "rgba(255,255,255,0.22)"
+        );
+      }
+
+      // Pinned Dock Scaffolding Buttons (Rehear Prompt + Rehear Directions)
+      document.getElementById("rehearPromptBtn").onclick = function () {
+        if (currentQuestStep === 2) AU.speakWord(catchRounds[catchRoundIdx].target, 0.8);
+        else if (currentQuestStep === 3) {
+          var cur = voiceTargets[activeVoiceIdx];
+          if (cur.mode === "sentence") AU.speakSentence(cur.target, 0.82);
+          else AU.speakWord(cur.target, 0.78);
+        } else if (currentQuestStep === 4) AU.speakSentence(lesson.quiz.question, 0.88);
+        else AU.speakPrompt(I.t("step" + currentQuestStep + "Prompt"));
+      };
+      document.getElementById("rehearDirsBtn").onclick = function () {
+        AU.speakPrompt(I.t("step" + currentQuestStep + "Prompt"));
+      };
+      document.getElementById("dockGuideBtn").onclick = function () {
+        var panel = document.getElementById("parentGuidePanel");
+        if (!panel) return;
+        var open = panel.classList.toggle("open");
+        document.getElementById("dockGuideBtn").setAttribute("aria-expanded", String(open));
+      };
+
       function buildQuestHTML() {
         var stepLabels = ["1", "2", "3", "4", "5"];
         var stepNames = ["Sounds", "Catch", "Speak", "Story", "Win!"];
@@ -178,20 +207,20 @@
             '<div class="world-head">' +
               '<div class="mascot-box">' + A.mascots[world.mascotKey] + '</div>' +
               '<div>' +
-                '<span class="pill pill-coral" style="margin-bottom:4px;">' + esc(world.title) + ' • L' + lesson.id + '/100</span>' +
-                '<h1 style="font-size:1.65rem;">' + esc(lesson.title) + '</h1>' +
+                '<span class="pill pill-coral" style="margin-bottom:4px;">' + esc(habMeta.habitat) + ' • L' + lesson.id + '/100</span>' +
+                '<h1 style="font-size:1.55rem;">' + esc(lesson.title) + '</h1>' +
               '</div>' +
             '</div>' +
-            '<div class="lesson-meta-bar">' +
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-outline btn-sm" id="parentGuideToggle" aria-expanded="false">' + esc(I.t("parentGuide", "Parent Guide")) + '</button>' +
-              (alreadyDone ? '<span class="pill pill-emerald">' + A.icons.check + ' Completed</span>' : '<span class="pill pill-sky">~8 min</span>') +
+              (alreadyDone ? '<span class="pill pill-emerald">' + A.icons.check + ' Completed</span>' : '') +
             '</div>' +
           '</div>' +
 
           '<div class="parent-guide-panel" id="parentGuidePanel">' +
             '<p style="margin-bottom:6px;"><strong>' + esc(world.title) + ':</strong> ' + esc(I.getWorldTip(world.id)) + '</p>' +
             '<p style="margin-bottom:6px;"><strong>' + esc(regionalHeading) + '</strong> ' + esc(regionalNote) + '</p>' +
-            '<p style="margin-bottom:0;"><strong>Family Challenge:</strong> <span class="phonics-ltr">' + esc(lesson.challenge) + '</span></p>' +
+            '<p style="margin-bottom:0;"><strong>Practice Challenge:</strong> <span class="phonics-ltr">' + esc(lesson.challenge) + '</span></p>' +
           '</div>' +
 
           '<nav class="quest-stepper" aria-label="Lesson Quest Steps" id="questStepper">' +
@@ -203,77 +232,53 @@
             }).join("") +
           '</nav>' +
 
-          '<!-- STEP 1: SOUND LAB -->' +
           '<section class="quest-pane" id="pane-1" aria-label="Step 1: Sound Lab">' +
-            '<div class="quest-prompt-row">' +
-              '<div class="quest-prompt-text"><strong>' + esc(I.t("step1Title")) + '</strong><br/><span style="font-weight:500;">' + esc(I.t("step1Prompt")) + '</span></div>' +
-              '<button type="button" class="btn btn-navy btn-sm" data-speak-prompt="step1Prompt">' + A.icons.sound + ' ' + esc(I.t("hearBtn")) + '</button>' +
-            '</div>' +
-            '<div class="exercise-card">' +
-              '<span class="exercise-tag">Sound Tiles • Tap Every Sound</span>' +
+            '<div class="exercise-card" style="margin-top:4px;">' +
+              '<span class="exercise-tag">Tap Every Sound &amp; Word</span>' +
               '<div class="sound-chips phonics-ltr" style="justify-content:flex-start;margin:14px 0;" id="soundChips"></div>' +
-              '<span class="exercise-tag" style="margin-top:8px;">Word Lab • Tap to Blend</span>' +
               '<div class="word-grid phonics-ltr" id="wordGrid"></div>' +
               '<div style="margin-top:16px;">' +
-                '<span class="exercise-tag">Word Chain Mapping</span>' +
+                '<span class="exercise-tag">Word Chain</span>' +
                 '<div class="word-chain phonics-ltr" id="wordChain"></div>' +
               '</div>' +
             '</div>' +
             '<div class="quest-nav-row">' +
-              '<a class="btn btn-outline btn-sm" href="dashboard.html">' + esc(I.t("backToMap")) + '</a>' +
+              '<a class="btn btn-outline btn-sm" href="dashboard.html#world-' + world.id + '">← ' + esc(habMeta.habitat) + '</a>' +
               '<button type="button" class="btn btn-primary" data-go-step="2">' + esc(I.t("nextBtn")) + '</button>' +
             '</div>' +
           '</section>' +
 
-          '<!-- STEP 2: LISTEN & CATCH MINI-GAME -->' +
           '<section class="quest-pane" id="pane-2" aria-label="Step 2: Listen and Catch">' +
-            '<div class="quest-prompt-row">' +
-              '<div class="quest-prompt-text"><strong>' + esc(I.t("step2Title")) + '</strong><br/><span style="font-weight:500;">' + esc(I.t("step2Prompt")) + '</span></div>' +
-              '<button type="button" class="btn btn-navy btn-sm" data-speak-prompt="step2Prompt">' + A.icons.sound + ' ' + esc(I.t("hearBtn")) + '</button>' +
-            '</div>' +
-            '<div class="exercise-card" style="text-align:center;">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">' +
-                '<span class="exercise-tag" style="margin:0;">Mini-Game • Listen &amp; Catch</span>' +
+            '<div class="exercise-card" style="text-align:center;margin-top:4px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">' +
+                '<span class="exercise-tag" style="margin:0;">Listen &amp; Catch</span>' +
                 '<span class="catch-round-pill" id="catchRoundPill">Round 1 of 2</span>' +
               '</div>' +
-              '<button type="button" class="btn btn-primary" id="catchListenBtn" style="min-height:58px;font-size:1.05rem;">' + A.icons.sound + ' ' + esc(I.t("listenWord")) + '</button>' +
+              '<button type="button" class="btn btn-primary" id="catchListenBtn" style="min-height:60px;font-size:1.1rem;padding:0 28px;">' + A.icons.sound + ' ' + esc(I.t("listenWord")) + '</button>' +
               '<div class="catch-grid phonics-ltr" id="catchGrid"></div>' +
               '<p id="catchFeedback" style="font-weight:700;margin-top:14px;min-height:24px;" aria-live="polite"></p>' +
             '</div>' +
             '<div class="quest-nav-row">' +
               '<button type="button" class="btn btn-outline btn-sm" data-go-step="1">' + esc(I.t("backBtn")) + '</button>' +
-              '<button type="button" class="btn btn-primary" id="step2NextBtn" data-go-step="3">' + esc(I.t("nextBtn")) + '</button>' +
+              '<button type="button" class="btn btn-primary" data-go-step="3">' + esc(I.t("nextBtn")) + '</button>' +
             '</div>' +
           '</section>' +
 
-          '<!-- STEP 3: GUITARTUNA VOICE PHONICS TUNER -->' +
           '<section class="quest-pane" id="pane-3" aria-label="Step 3: Voice Phonics Tuner">' +
-            '<div class="quest-prompt-row">' +
-              '<div class="quest-prompt-text"><strong>' + esc(I.t("step3Title")) + '</strong><br/><span style="font-weight:500;">' + esc(I.t("step3Prompt")) + '</span></div>' +
-              '<button type="button" class="btn btn-navy btn-sm" data-speak-prompt="step3Prompt">' + A.icons.sound + ' ' + esc(I.t("hearBtn")) + '</button>' +
-            '</div>' +
-            '<div class="tuner-card' + (alreadyDone ? ' all-done' : '') + '" id="tunerCard" style="margin-top:0;">' +
+            '<div class="tuner-card' + (alreadyDone ? " all-done" : "") + '" id="tunerCard" style="margin-top:4px;">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
                 '<span class="exercise-tag" style="margin-bottom:0;background:var(--sky);">Phonics Tuner • Say It Out Loud</span>' +
-                '<span class="pill ' + (alreadyDone ? 'pill-emerald' : 'pill-sky') + '" id="tunerProgressPill"></span>' +
+                '<span class="pill ' + (alreadyDone ? "pill-emerald" : "pill-sky") + '" id="tunerProgressPill"></span>' +
               '</div>' +
-              '<p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">' + esc(V.getStrategyCue(world.id)) + '</p>' +
               '<div class="tuner-steps phonics-ltr" id="tunerSteps" role="tablist" aria-label="Voice check targets"></div>' +
               '<div class="tuner-stage">' +
                 '<span class="tuner-target-label" id="tunerTargetLabel">Target 1 of 4</span>' +
                 '<div class="tuner-target-word phonics-ltr" id="tunerTargetWord"></div>' +
                 '<p class="tuner-hint phonics-ltr" id="tunerHint"></p>' +
                 '<div class="tuner-meter" aria-hidden="true">' +
-                  '<div class="tuner-track">' +
-                    '<div class="tuner-sweetspot"></div>' +
-                    '<div class="tuner-needle" id="tunerNeedle" style="--pos:14%;"></div>' +
-                  '</div>' +
+                  '<div class="tuner-track"><div class="tuner-sweetspot"></div><div class="tuner-needle" id="tunerNeedle" style="--pos:14%;"></div></div>' +
                   '<div class="tuner-scale-labels"><span>Keep trying</span><span>Approved zone</span><span>Try crisp</span></div>' +
-                  '<div class="tuner-bars" id="tunerBars">' +
-                    '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
-                    '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
-                    '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
-                  '</div>' +
+                  '<div class="tuner-bars" id="tunerBars"><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span></div>' +
                 '</div>' +
                 '<div class="tuner-controls">' +
                   '<button type="button" class="btn btn-primary tuner-mic-btn" id="tunerMicBtn">' + A.icons.mic + ' <span>Tap &amp; Speak</span></button>' +
@@ -290,21 +295,16 @@
             '</div>' +
           '</section>' +
 
-          '<!-- STEP 4: MINI-STORY & AUDIO MASTERY QUIZ -->' +
           '<section class="quest-pane" id="pane-4" aria-label="Step 4: Mini-Story and Quiz">' +
-            '<div class="quest-prompt-row">' +
-              '<div class="quest-prompt-text"><strong>' + esc(I.t("step4Title")) + '</strong><br/><span style="font-weight:500;">' + esc(I.t("step4Prompt")) + '</span></div>' +
-              '<button type="button" class="btn btn-navy btn-sm" data-speak-prompt="step4Prompt">' + A.icons.sound + ' ' + esc(I.t("hearBtn")) + '</button>' +
-            '</div>' +
-            '<div class="exercise-card">' +
+            '<div class="exercise-card" style="margin-top:4px;">' +
               '<span class="exercise-tag">3-Sentence Mini-Storybook</span>' +
               '<div class="story-card phonics-ltr" id="storyCard"></div>' +
-              '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">' +
                 '<button type="button" class="btn btn-navy btn-sm" id="readStoryBtn">' + A.icons.sound + ' ' + esc(I.t("readStory")) + '</button>' +
                 '<button type="button" class="btn btn-outline btn-sm" id="slowStoryBtn">' + esc(I.t("slowEcho")) + '</button>' +
               '</div>' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">' +
-                '<h3 style="font-size:1.1rem;margin:0;">Mastery Quick Check</h3>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
+                '<h3 style="font-size:1.1rem;margin:0;">Quick Check</h3>' +
                 '<button type="button" class="quiz-listen-btn" id="quizQuestionAudioBtn" aria-label="Hear quiz question">' + A.icons.sound + '</button>' +
               '</div>' +
               '<p style="font-weight:700;margin-bottom:12px;" class="phonics-ltr">' + esc(lesson.quiz.question) + '</p>' +
@@ -312,9 +312,8 @@
               '<p id="quizFeedback" style="font-weight:700;margin-top:8px;" aria-live="polite"></p>' +
             '</div>' +
             '<div class="gate-bar" id="gateBar" aria-live="polite">' +
-              '<span style="font-family:var(--font-tile);font-weight:700;font-size:0.84rem;color:var(--navy);">To celebrate &amp; unlock cards:</span>' +
-              '<span class="pill pill-sky" id="gateVoicePill">Voice Check: 0 / 4 Approved</span>' +
-              '<span class="pill pill-sky" id="gateQuizPill">Mastery Quiz: Waiting</span>' +
+              '<span class="pill pill-sky" id="gateVoicePill">Voice Check: 0 / 4</span>' +
+              '<span class="pill pill-sky" id="gateQuizPill">Quiz: Waiting</span>' +
             '</div>' +
             '<div class="quest-nav-row">' +
               '<button type="button" class="btn btn-outline btn-sm" data-go-step="3">' + esc(I.t("backBtn")) + '</button>' +
@@ -322,7 +321,6 @@
             '</div>' +
           '</section>' +
 
-          '<!-- STEP 5: CELEBRATION & EARNED PRINTABLE -->' +
           '<section class="quest-pane" id="pane-5" aria-label="Step 5: Celebration">' +
             '<div class="celebration-box" id="celebrationBox"></div>' +
           '</section>';
@@ -334,7 +332,6 @@
         stopMic();
         container.innerHTML = buildQuestHTML();
 
-        // Parent Guide toggle
         var pgToggle = document.getElementById("parentGuideToggle");
         var pgPanel = document.getElementById("parentGuidePanel");
         pgToggle.onclick = function () {
@@ -343,63 +340,46 @@
           pgToggle.textContent = open ? I.t("hideParentGuide", "Hide Guide") : I.t("parentGuide", "Parent Guide");
         };
 
-        // Speak prompt buttons
-        container.querySelectorAll("[data-speak-prompt]").forEach(function (btn) {
-          btn.onclick = function () {
-            AU.speakPrompt(I.t(btn.getAttribute("data-speak-prompt")));
-          };
-        });
-
-        // Step 1: Sound Lab
         var sc = document.getElementById("soundChips");
         sc.innerHTML = lesson.sounds.map(function (s) {
-          return '<button type="button" class="phoneme-tile" data-phoneme="' + esc(s) + '" aria-pressed="false">' +
-            esc(s) + '<span class="tile-speaker" aria-hidden="true">' + A.icons.sound + '</span></button>';
+          return '<button type="button" class="phoneme-tile" data-phoneme="' + esc(s) + '" aria-pressed="false">' + esc(s) + '<span class="tile-speaker" aria-hidden="true">' + A.icons.sound + '</span></button>';
         }).join("");
         sc.querySelectorAll("button").forEach(function (b) {
           b.onclick = function () {
-            var ph = b.getAttribute("data-phoneme");
             sc.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
             b.classList.add("active");
             b.setAttribute("aria-pressed", "true");
-            heardSounds[ph] = true;
-            AU.speakPhoneme(ph);
+            heardSounds[b.getAttribute("data-phoneme")] = true;
+            AU.speakPhoneme(b.getAttribute("data-phoneme"));
           };
         });
 
         var wg = document.getElementById("wordGrid");
         wg.innerHTML = lesson.words.map(function (w) {
-          return '<button type="button" class="word-btn' + (heardWords[w] ? ' heard' : '') + '" data-word="' + esc(w) + '">' + A.icons.sound + ' <span>' + esc(w) + '</span></button>';
+          return '<button type="button" class="word-btn' + (heardWords[w] ? " heard" : "") + '" data-word="' + esc(w) + '">' + A.icons.sound + ' <span>' + esc(w) + '</span></button>';
         }).join("");
         wg.querySelectorAll("button").forEach(function (b) {
           b.onclick = function () {
-            var w = b.getAttribute("data-word");
-            heardWords[w] = true;
+            heardWords[b.getAttribute("data-word")] = true;
             b.classList.add("heard");
-            AU.speakWord(w, 0.85);
+            AU.speakWord(b.getAttribute("data-word"), 0.85);
           };
         });
 
         var wc = document.getElementById("wordChain");
         wc.innerHTML = lesson.wordChain.map(function (w, i) {
-          return (i > 0 ? '<span class="chain-arrow" aria-hidden="true">→</span>' : "") +
-            '<button type="button" class="chain-tile" data-word="' + esc(w) + '">' + esc(w) + '</button>';
+          return (i > 0 ? '<span class="chain-arrow" aria-hidden="true">→</span>' : "") + '<button type="button" class="chain-tile" data-word="' + esc(w) + '">' + esc(w) + '</button>';
         }).join("");
         wc.querySelectorAll("button").forEach(function (b) {
           b.onclick = function () { AU.speakWord(b.getAttribute("data-word"), 0.82); };
         });
 
-        // Step 2: Listen & Catch Mini-Game
         var catchGrid = document.getElementById("catchGrid");
         var catchFeedback = document.getElementById("catchFeedback");
         var catchRoundPill = document.getElementById("catchRoundPill");
-        var catchListenBtn = document.getElementById("catchListenBtn");
-
         function renderCatchRound() {
           var round = catchRounds[catchRoundIdx];
-          catchRoundPill.textContent = catchDone
-            ? "Mini-Game Complete ✓"
-            : "Round " + (catchRoundIdx + 1) + " of " + catchRounds.length;
+          catchRoundPill.textContent = catchDone ? "Mini-Game Complete ✓" : "Round " + (catchRoundIdx + 1) + " of " + catchRounds.length;
           catchGrid.innerHTML = round.options.map(function (opt) {
             return '<button type="button" class="catch-card" data-catch-opt="' + esc(opt) + '">' + esc(opt) + '</button>';
           }).join("");
@@ -413,11 +393,7 @@
                 catchFeedback.textContent = I.t("greatJob") + " (" + round.target + ")";
                 AU.speakPrompt(I.t("greatJob"));
                 if (catchRoundIdx < catchRounds.length - 1) {
-                  setTimeout(function () {
-                    catchRoundIdx += 1;
-                    renderCatchRound();
-                    catchFeedback.textContent = "";
-                  }, 950);
+                  setTimeout(function () { catchRoundIdx += 1; renderCatchRound(); catchFeedback.textContent = ""; }, 900);
                 } else {
                   catchDone = true;
                   catchRoundPill.textContent = "Mini-Game Complete ✓";
@@ -433,13 +409,9 @@
             };
           });
         }
-        catchListenBtn.onclick = function () {
-          var round = catchRounds[catchRoundIdx];
-          AU.speakWord(round.target, 0.8);
-        };
+        document.getElementById("catchListenBtn").onclick = function () { AU.speakWord(catchRounds[catchRoundIdx].target, 0.8); };
         renderCatchRound();
 
-        // Step 3: Voice Phonics Tuner
         var tunerCard = document.getElementById("tunerCard");
         var tunerStepsEl = document.getElementById("tunerSteps");
         var tunerProgressPill = document.getElementById("tunerProgressPill");
@@ -450,10 +422,7 @@
         var tunerBarsEl = document.getElementById("tunerBars");
         var tunerBars = Array.prototype.slice.call(tunerBarsEl.querySelectorAll(".tuner-bar"));
         var tunerMicBtn = document.getElementById("tunerMicBtn");
-        var tunerModelBtn = document.getElementById("tunerModelBtn");
-        var tunerParentBtn = document.getElementById("tunerParentBtn");
         var tunerFeedback = document.getElementById("tunerFeedback");
-        var tunerLocaleNote = document.getElementById("tunerLocaleNote");
         var gateVoicePill = document.getElementById("gateVoicePill");
         var gateQuizPill = document.getElementById("gateQuizPill");
         var toCelebrateBtn = document.getElementById("toCelebrateBtn");
@@ -464,20 +433,17 @@
           tunerProgressPill.textContent = doneCount + " / " + voiceTargets.length + " Approved";
           tunerProgressPill.className = "pill " + (allVoiceDone ? "pill-emerald" : "pill-sky");
           tunerCard.classList.toggle("all-done", allVoiceDone);
-
-          gateVoicePill.textContent = "Voice Check: " + doneCount + " / " + voiceTargets.length + (allVoiceDone ? " Approved ✓" : " Approved");
+          gateVoicePill.textContent = "Voice Check: " + doneCount + " / " + voiceTargets.length + (allVoiceDone ? " ✓" : "");
           gateVoicePill.className = "pill " + (allVoiceDone ? "pill-emerald" : "pill-sky");
-
-          gateQuizPill.textContent = quizPassed ? "Mastery Quiz: Passed ✓" : "Mastery Quiz: Waiting";
+          gateQuizPill.textContent = quizPassed ? "Quiz: Passed ✓" : "Quiz: Waiting";
           gateQuizPill.className = "pill " + (quizPassed ? "pill-emerald" : "pill-sky");
-
           toCelebrateBtn.disabled = !(allVoiceDone && quizPassed);
           updateStepperDots();
+          updateDockProgress();
         }
 
         function setNeedle(pct, stateCls) {
-          var clamped = Math.max(10, Math.min(90, pct));
-          tunerNeedle.style.setProperty("--pos", clamped + "%");
+          tunerNeedle.style.setProperty("--pos", Math.max(10, Math.min(90, pct)) + "%");
           tunerNeedle.className = "tuner-needle" + (stateCls ? " " + stateCls : "");
         }
 
@@ -485,8 +451,7 @@
           tunerStepsEl.innerHTML = voiceTargets.map(function (item, idx) {
             var cls = "tuner-step" + (idx === activeVoiceIdx ? " active" : "") + (approvedSteps[idx] ? " approved" : "");
             return '<button type="button" role="tab" class="' + cls + '" data-step-idx="' + idx + '" aria-selected="' + String(idx === activeVoiceIdx) + '">' +
-              (approvedSteps[idx] ? A.icons.check + " " : "") + (idx + 1) + ". " + esc(item.label) +
-            '</button>';
+              (approvedSteps[idx] ? A.icons.check + " " : "") + (idx + 1) + ". " + esc(item.label) + '</button>';
           }).join("");
           tunerStepsEl.querySelectorAll("button").forEach(function (b) {
             b.onclick = function () {
@@ -514,7 +479,7 @@
             tunerFeedback.className = "tuner-feedback info";
             tunerFeedback.textContent = V.isSupported()
               ? 'Tap "Tap & Speak" and say "' + (cur.mode === "sentence" ? "the sentence" : cur.target) + '" aloud!'
-              : "This browser doesn’t support built-in mic recognition—practice aloud with a parent and tap Parent Verified.";
+              : "Use Parent Verified if mic recognition isn't available on this browser.";
           }
           updateGateUI();
         }
@@ -531,22 +496,14 @@
           clearTimeout(advanceTimer);
           var nextPending = approvedSteps.indexOf(false);
           if (nextPending >= 0) {
-            advanceTimer = setTimeout(function () {
-              activeVoiceIdx = nextPending;
-              renderActiveTunerStep();
-            }, 850);
+            advanceTimer = setTimeout(function () { activeVoiceIdx = nextPending; renderActiveTunerStep(); }, 800);
           } else {
             tunerFeedback.textContent = msg + " All 4 spoken checks approved!";
           }
         }
 
         tunerMicBtn.onclick = function () {
-          if (isListening) {
-            stopMic();
-            tunerFeedback.className = "tuner-feedback info";
-            tunerFeedback.textContent = "Paused listening. Tap Speak whenever you’re ready!";
-            return;
-          }
+          if (isListening) { stopMic(); tunerFeedback.className = "tuner-feedback info"; tunerFeedback.textContent = "Paused listening."; return; }
           clearTimeout(advanceTimer);
           var cur = voiceTargets[activeVoiceIdx];
           isListening = true;
@@ -555,133 +512,84 @@
           tunerBarsEl.classList.add("active");
           tunerBarsEl.classList.remove("approved");
           tunerFeedback.className = "tuner-feedback info";
-          tunerFeedback.textContent = "Listening (" + voiceLocale + ")… say \"" + (cur.mode === "sentence" ? "the sentence" : cur.target) + "\" now!";
-
+          tunerFeedback.textContent = "Listening (" + voiceLocale + ")…";
           micController = V.startListening({
             lang: voiceLocale,
             onLevel: function (level) {
-              var weights = [0.35, 0.6, 0.85, 1.0, 0.92, 1.0, 0.82, 0.58, 0.32];
-              tunerBars.forEach(function (bar, idx) {
-                var h = 8 + Math.round(level * 26 * weights[idx]);
-                bar.style.height = h + "px";
-              });
+              var w = [0.35, 0.6, 0.85, 1.0, 0.92, 1.0, 0.82, 0.58, 0.32];
+              tunerBars.forEach(function (bar, i) { bar.style.height = (8 + Math.round(level * 26 * w[i])) + "px"; });
             },
-            onInterim: function (txt) {
-              tunerFeedback.className = "tuner-feedback info";
-              tunerFeedback.textContent = 'Hearing: "' + txt + '"…';
-            },
+            onInterim: function (txt) { tunerFeedback.textContent = 'Hearing: "' + txt + '"…'; },
             onResult: function (alts) {
               stopMic();
               var check = V.evaluate(alts, cur.target, cur.mode);
-              if (check.ok) {
-                approveCurrentStep(check.reason);
-              } else {
+              if (check.ok) approveCurrentStep(check.reason);
+              else {
                 mistakes += 1;
                 if (cur.mode === "word") G.recordTrickyWord(cur.target);
-                var needlePos = 12 + Math.round((check.score / 100) * 26);
-                setNeedle(needlePos, "warn");
+                setNeedle(12 + Math.round((check.score / 100) * 26), "warn");
                 tunerFeedback.className = "tuner-feedback warn";
                 tunerFeedback.textContent = check.reason;
                 V.playTryAgainTone();
               }
             },
-            onError: function (err) {
-              stopMic();
-              setNeedle(14, "warn");
-              tunerFeedback.className = "tuner-feedback warn";
-              tunerFeedback.textContent = err.message;
-            },
-            onEnd: function () {
-              if (isListening) stopMic();
-            }
+            onError: function (err) { stopMic(); setNeedle(14, "warn"); tunerFeedback.className = "tuner-feedback warn"; tunerFeedback.textContent = err.message; },
+            onEnd: function () { if (isListening) stopMic(); }
           });
         };
 
-        tunerModelBtn.onclick = function () {
+        document.getElementById("tunerModelBtn").onclick = function () {
           var cur = voiceTargets[activeVoiceIdx];
           if (cur.mode === "sentence") AU.speakSentence(cur.target, 0.82);
           else AU.speakWord(cur.target, 0.76);
         };
-
-        tunerParentBtn.onclick = function () {
+        document.getElementById("tunerParentBtn").onclick = function () {
           stopMic();
           var cur = voiceTargets[activeVoiceIdx];
           approveCurrentStep('Parent verified "' + (cur.mode === "sentence" ? "sentence" : cur.target) + '" aloud!');
         };
-
-        tunerLocaleNote.textContent = "Listening accent: " + voiceLocale + " • Audio stays private in your browser (never stored by StoryPaws).";
+        document.getElementById("tunerLocaleNote").textContent = "Listening accent: " + voiceLocale + " • Audio stays private in your browser.";
         renderActiveTunerStep();
 
-        // Step 4: 3-Sentence Decodable Mini-Story with word highlight
         var storyCard = document.getElementById("storyCard");
-        var wordSpans = [];
-        storyCard.innerHTML = storySentences.map(function (line, lineIdx) {
-          var tokens = line.split(/\s+/).map(function (tok, tokIdx) {
-            return '<span class="story-word" data-sw="' + lineIdx + '-' + tokIdx + '">' + esc(tok) + '</span>';
-          }).join(" ");
-          return '<p class="story-line">' + tokens + '</p>';
+        storyCard.innerHTML = storySentences.map(function (line, li) {
+          return '<p class="story-line">' + line.split(/\s+/).map(function (tok, ti) {
+            return '<span class="story-word" data-sw="' + li + '-' + ti + '">' + esc(tok) + '</span>';
+          }).join(" ") + '</p>';
         }).join("");
-        wordSpans = Array.prototype.slice.call(storyCard.querySelectorAll(".story-word"));
-
-        function clearWordHighlights() {
-          wordSpans.forEach(function (sp) { sp.classList.remove("speaking"); });
-          clearTimeout(storyHighlightTimer);
-        }
-
+        var wordSpans = Array.prototype.slice.call(storyCard.querySelectorAll(".story-word"));
+        function clearWordHighlights() { wordSpans.forEach(function (sp) { sp.classList.remove("speaking"); }); clearTimeout(storyHighlightTimer); }
         function playStoryWithHighlight(rate) {
           clearWordHighlights();
-          var fullText = storySentences.join(" ");
-          var stepMs = Math.round(370 / (rate || 0.88));
           var i = 0;
           function tick() {
             clearWordHighlights();
-            if (i < wordSpans.length) {
-              wordSpans[i].classList.add("speaking");
-              i += 1;
-              storyHighlightTimer = setTimeout(tick, stepMs);
-            }
+            if (i < wordSpans.length) { wordSpans[i].classList.add("speaking"); i += 1; storyHighlightTimer = setTimeout(tick, Math.round(370 / (rate || 0.88))); }
           }
-          if (!muted) {
-            tick();
-            AU.speakSentence(fullText, rate, function () { clearWordHighlights(); });
-          }
+          if (!muted) { tick(); AU.speakSentence(storySentences.join(" "), rate, clearWordHighlights); }
         }
         document.getElementById("readStoryBtn").onclick = function () { playStoryWithHighlight(0.9); };
         document.getElementById("slowStoryBtn").onclick = function () { playStoryWithHighlight(0.65); };
 
-        // Audio Mastery Quiz (speaker button on question + every option!)
-        document.getElementById("quizQuestionAudioBtn").onclick = function () {
-          AU.speakSentence(lesson.quiz.question, 0.88);
-        };
+        document.getElementById("quizQuestionAudioBtn").onclick = function () { AU.speakSentence(lesson.quiz.question, 0.88); };
         var qb = document.getElementById("quizBox");
         var fb = document.getElementById("quizFeedback");
         qb.innerHTML = lesson.quiz.options.map(function (opt) {
-          return '<div class="quiz-row">' +
-            '<button type="button" class="quiz-opt phonics-ltr" data-opt="' + esc(opt) + '"><span>' + esc(opt) + '</span><span class="opt-mark" aria-hidden="true"></span></button>' +
-            '<button type="button" class="quiz-listen-btn" data-listen-opt="' + esc(opt) + '" aria-label="Listen to ' + esc(opt) + '">' + A.icons.sound + '</button>' +
-          '</div>';
+          return '<div class="quiz-row"><button type="button" class="quiz-opt phonics-ltr" data-opt="' + esc(opt) + '"><span>' + esc(opt) + '</span><span class="opt-mark" aria-hidden="true"></span></button><button type="button" class="quiz-listen-btn" data-listen-opt="' + esc(opt) + '" aria-label="Listen to ' + esc(opt) + '">' + A.icons.sound + '</button></div>';
         }).join("");
-
         qb.querySelectorAll("[data-listen-opt]").forEach(function (btn) {
-          btn.onclick = function () {
-            AU.speakWord(btn.getAttribute("data-listen-opt"), 0.84);
-          };
+          btn.onclick = function () { AU.speakWord(btn.getAttribute("data-listen-opt"), 0.84); };
         });
         qb.querySelectorAll(".quiz-opt").forEach(function (btn) {
           btn.onclick = function () {
-            qb.querySelectorAll(".quiz-opt").forEach(function (x) {
-              x.classList.remove("correct", "wrong");
-              x.querySelector(".opt-mark").innerHTML = "";
-            });
+            qb.querySelectorAll(".quiz-opt").forEach(function (x) { x.classList.remove("correct", "wrong"); x.querySelector(".opt-mark").innerHTML = ""; });
             if (btn.getAttribute("data-opt") === lesson.quiz.answer) {
               btn.classList.add("correct");
               btn.querySelector(".opt-mark").innerHTML = A.icons.check;
               quizPassed = true;
               fb.style.color = "var(--on-emerald-soft)";
-              var voiceLeft = approvedSteps.filter(function (v) { return !v; }).length;
-              fb.textContent = voiceLeft > 0
-                ? "Quiz passed! Complete " + voiceLeft + " remaining Phonics Tuner check(s) in Step 3."
-                : "Awesome reading! Both checks passed—tap Celebrate & Save below!";
+              var left = approvedSteps.filter(function (v) { return !v; }).length;
+              fb.textContent = left > 0 ? ("Quiz passed! Complete " + left + " Phonics Tuner check(s) in Step 3.") : "Awesome reading! Tap Celebrate & Save below!";
               updateGateUI();
               AU.speakPrompt(I.t("greatJob"));
             } else {
@@ -699,14 +607,10 @@
           completeAndCelebrate();
         };
 
-        // Wire step navigation buttons
         container.querySelectorAll("[data-go-step]").forEach(function (btn) {
           btn.onclick = function () {
             var nextStep = Number(btn.getAttribute("data-go-step"));
-            if (nextStep === 5 && (!approvedSteps.every(Boolean) || !quizPassed)) {
-              goToStep(4, false);
-              return;
-            }
+            if (nextStep === 5 && (!approvedSteps.every(Boolean) || !quizPassed)) { goToStep(4, false); return; }
             goToStep(nextStep, true);
           };
         });
@@ -716,21 +620,12 @@
       }
 
       function stopMic() {
-        if (micController) {
-          micController.stop();
-          micController = null;
-        }
+        if (micController) { micController.stop(); micController = null; }
         isListening = false;
         var btn = document.getElementById("tunerMicBtn");
         var barsEl = document.getElementById("tunerBars");
-        if (btn) {
-          btn.classList.remove("listening");
-          btn.innerHTML = A.icons.mic + " <span>Tap &amp; Speak</span>";
-        }
-        if (barsEl) {
-          barsEl.classList.remove("active");
-          barsEl.querySelectorAll(".tuner-bar").forEach(function (bar) { bar.style.height = "8px"; });
-        }
+        if (btn) { btn.classList.remove("listening"); btn.innerHTML = A.icons.mic + " <span>Tap &amp; Speak</span>"; }
+        if (barsEl) { barsEl.classList.remove("active"); barsEl.querySelectorAll(".tuner-bar").forEach(function (bar) { bar.style.height = "8px"; }); }
       }
 
       function updateStepperDots() {
@@ -738,13 +633,7 @@
           var s = Number(dot.getAttribute("data-go-step"));
           dot.classList.remove("active", "done");
           if (s === currentQuestStep) dot.classList.add("active");
-          else if (
-            (s === 1 && Object.keys(heardWords).length > 0) ||
-            (s === 2 && catchDone) ||
-            (s === 3 && approvedSteps.every(Boolean)) ||
-            (s === 4 && quizPassed) ||
-            (s === 5 && savedCompletion)
-          ) {
+          else if ((s === 1 && Object.keys(heardWords).length > 0) || (s === 2 && catchDone) || (s === 3 && approvedSteps.every(Boolean)) || (s === 4 && quizPassed) || (s === 5 && savedCompletion)) {
             dot.classList.add("done");
           }
         });
@@ -758,45 +647,39 @@
         var targetPane = document.getElementById("pane-" + currentQuestStep);
         if (targetPane) targetPane.classList.add("active");
         updateStepperDots();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        if (autoSpeak && currentQuestStep <= 4) {
-          AU.speakPrompt(I.t("step" + currentQuestStep + "Prompt"));
-        }
+        updateDockProgress();
+        if (autoSpeak && currentQuestStep <= 4) AU.speakPrompt(I.t("step" + currentQuestStep + "Prompt"));
       }
 
       function renderCelebration() {
         var box = document.getElementById("celebrationBox");
         if (!box) return;
         var stars = completionResult ? completionResult.stars : (G.getLessonStars(lesson.id) || 3);
-        var starHtml = ("★").repeat(stars) + ("☆").repeat(3 - stars);
         var p = G.getProgress();
+        var wk = G.getWeeklyStats();
         var msBanner = (completionResult && completionResult.newMilestone)
-          ? '<div class="pill pill-coral" style="margin:10px auto;">🎉 New Milestone Sticker Earned: L' + completionResult.newMilestone + '!</div>'
-          : "";
+          ? '<div class="pill pill-coral" style="margin:10px auto;">🎉 New Milestone Sticker: L' + completionResult.newMilestone + '!</div>' : "";
         var colors = ["#FF6B4A", "#F5B700", "#059669", "#38BDF8", "#13294B", "#FF8C5A"];
-        var confetti = colors.concat(colors).map(function (c, idx) {
-          return '<span class="confetti-dot" style="background:' + c + ';animation-delay:' + ((idx % 5) * 0.14) + 's;"></span>';
-        }).join("");
+        var confetti = colors.concat(colors).map(function (c, i) { return '<span class="confetti-dot" style="background:' + c + ';animation-delay:' + ((i % 5) * 0.14) + 's;"></span>'; }).join("");
 
         box.innerHTML =
           '<div class="confetti-row" aria-hidden="true">' + confetti + '</div>' +
           '<div style="width:92px;height:92px;margin:0 auto 10px;">' + A.mascots[world.mascotKey] + '</div>' +
           '<span class="pill pill-emerald" style="margin-bottom:8px;">Lesson ' + lesson.id + ' Mastered!</span>' +
-          '<h2 style="font-size:2rem;color:var(--navy);margin-bottom:4px;">' + esc(I.t("step5Title")) + '</h2>' +
-          '<div class="stars-display" aria-label="' + stars + ' out of 3 stars">' + starHtml + '</div>' +
+          '<h2 style="font-size:1.9rem;color:var(--navy);margin-bottom:4px;">' + esc(I.t("step5Title")) + '</h2>' +
+          '<div class="stars-display" aria-label="' + stars + ' out of 3 stars">' + ("★").repeat(stars) + ("☆").repeat(3 - stars) + '</div>' +
           msBanner +
-          '<p style="color:var(--muted);max-width:480px;margin:8px auto 18px;">' + esc(I.t("step5Prompt")) + '</p>' +
+          '<p style="color:var(--muted);max-width:460px;margin:8px auto 16px;">' + esc(I.t("step5Prompt")) + '</p>' +
           '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;">' +
             '<span class="pill pill-gold">' + A.icons.flame + ' ' + p.streakDays + '-Day Streak</span>' +
-            '<span class="pill pill-sky">' + p.totalStars + ' Total Stars</span>' +
+            '<span class="pill pill-sky">' + wk.minutes + ' / ' + wk.goal + ' min this week</span>' +
           '</div>' +
           '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">' +
             '<a class="btn btn-navy" href="print.html?type=lesson&id=' + lesson.id + '">🖨️ ' + esc(I.t("printRewardBtn")) + '</a>' +
             '<a class="btn btn-primary" href="' + (lesson.id < 100 ? "lesson.html?id=" + (lesson.id + 1) : "dashboard.html") + '">' +
-              (lesson.id < 100 ? esc(I.t("nextLessonBtn")) : "Back to Adventure Map →") +
-            '</a>' +
+              (lesson.id < 100 ? esc(I.t("nextLessonBtn")) : "Back to World Map →") + '</a>' +
           '</div>' +
-          '<div style="margin-top:16px;"><a class="btn btn-outline btn-sm" href="dashboard.html">' + esc(I.t("backToMap")) + '</a></div>';
+          '<div style="margin-top:14px;"><a class="btn btn-outline btn-sm" href="dashboard.html#world-' + world.id + '">← Back to ' + esc(habMeta.habitat) + '</a></div>';
       }
 
       function completeAndCelebrate() {
@@ -810,10 +693,7 @@
         if (V && typeof V.playSuccessChime === "function") V.playSuccessChime();
       }
 
-      I.renderSwitcher(document.getElementById("langSwitcher"), function () {
-        renderLessonUI();
-      });
-
+      I.renderSwitcher(document.getElementById("langSwitcher"), function () { renderLessonUI(); });
       renderLessonUI();
     })();
   </script>
