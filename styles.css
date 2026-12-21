@@ -71,7 +71,23 @@ img,svg{max-width:100%}
   display:flex;align-items:center;justify-content:space-between;
   gap:16px;min-height:72px;padding:10px 0;
 }
-.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px}
+.brand{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;min-height:48px;text-decoration:none}
+.brand-emblem{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(223,62,32,0.28),0 1px 2px rgba(19,41,75,0.12);
+  transition:transform .16s cubic-bezier(0.22,1,0.36,1),box-shadow .16s ease;
+}
+.brand-emblem svg{width:100%;height:100%;display:block}
+.brand:hover .brand-emblem{transform:translateY(-1px) rotate(-3deg);box-shadow:0 10px 20px rgba(223,62,32,0.34)}
+.brand-lockup{display:flex;flex-direction:column;justify-content:center;line-height:1}
+.brand-wordmark{
+  position:relative;display:inline-flex;align-items:baseline;
+  font-family:var(--font-display);font-size:1.52rem;font-weight:700;letter-spacing:-0.025em;
+  padding-bottom:5px;line-height:1;
+}
+.brand-story{color:var(--navy)}
+.brand-paws{color:#DF4422}
+.brand-swoosh{position:absolute;left:2px;right:1px;bottom:0;width:calc(100% - 3px);height:7px;pointer-events:none}
 .brand-mark{
   width:42px;height:42px;border-radius:50%;flex-shrink:0;
   background:linear-gradient(135deg,#FF8A65,var(--coral));
@@ -79,7 +95,10 @@ img,svg{max-width:100%}
   box-shadow:0 4px 12px rgba(255,107,74,0.32);
 }
 .brand-text{font-size:1.35rem;font-weight:700;color:var(--navy)}
-.brand-sub{display:block;font-family:var(--font-body);font-size:0.68rem;font-weight:600;color:var(--muted);line-height:1}
+.brand-sub{
+  display:block;font-family:var(--font-body);font-size:0.62rem;font-weight:700;
+  color:var(--muted);line-height:1;letter-spacing:0.055em;text-transform:uppercase;margin-top:2px;
+}
 
 .nav-desktop{display:flex;align-items:center;gap:22px}
 .nav-desktop a.nav-link{
@@ -456,6 +475,10 @@ img,svg{max-width:100%}
   .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-mascot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{padding:28px 0 44px}
+  .brand{gap:8px}
+  .brand-emblem{width:38px;height:38px;border-radius:11px}
+  .brand-wordmark{font-size:1.22rem;padding-bottom:4px}
+  .brand-swoosh{height:5px}
   .brand-sub{display:none}
   .brand-text{font-size:1.18rem}
   .phoneme-tile{width:62px;height:62px;font-size:1.65rem}

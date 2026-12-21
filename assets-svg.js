@@ -3,7 +3,7 @@
 // - 6 custom 2D storybook animal mascots
 // - 13 crisp SVG payment badges (UPI, GPay, PhonePe, Paytm, RuPay, PayID,
 //   Apple Pay, Google Pay, Afterpay, Zip, Visa, Mastercard, PayPal)
-// - Accessible UI icons
+// - Accessible UI icons & signature Storybook-Paw logo lockup
 // =========================================================================
 (function () {
   var mascots = {
@@ -144,10 +144,70 @@
     arrowDown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg>'
   };
 
+  var logoUid = 0;
+
+  function buildLogoMark(uid) {
+    var bgId = "spBg" + uid;
+    var shineId = "spSh" + uid;
+    return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="' + bgId + '" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="#FF8C5A"/>' +
+          '<stop offset="52%" stop-color="#FF5A36"/>' +
+          '<stop offset="100%" stop-color="#DF3E20"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + shineId + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.30"/>' +
+          '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      // Signature rounded squircle emblem with subtle rim
+      '<rect x="1" y="1" width="62" height="62" rx="18" fill="url(#' + bgId + ')"/>' +
+      '<rect x="2.5" y="2.5" width="59" height="59" rx="16.5" fill="none" stroke="#FFF9F0" stroke-opacity="0.28" stroke-width="1.5"/>' +
+      '<path d="M18 2.5h28a15.5 15.5 0 0 1 15.5 15.5v9c-14 7-35 7-59 0v-9A15.5 15.5 0 0 1 18 2.5z" fill="url(#' + shineId + ')"/>' +
+      // 4 sculpted paw-toe pads arcing above the open storybook
+      '<ellipse cx="17.5" cy="26.5" rx="4.6" ry="5.9" transform="rotate(-24 17.5 26.5)" fill="#FFF9F0"/>' +
+      '<ellipse cx="26.8" cy="18.2" rx="4.8" ry="6.4" transform="rotate(-9 26.8 18.2)" fill="#FFF9F0"/>' +
+      '<ellipse cx="37.2" cy="18.2" rx="4.8" ry="6.4" transform="rotate(9 37.2 18.2)" fill="#FFF9F0"/>' +
+      '<ellipse cx="46.5" cy="26.5" rx="4.6" ry="5.9" transform="rotate(24 46.5 26.5)" fill="#FFF9F0"/>' +
+      // Golden 4-point sparkle star above the center spine
+      '<path d="M32 7.5l1.35 3.15 3.15 1.35-3.15 1.35L32 16.5l-1.35-3.15-3.15-1.35 3.15-1.35z" fill="#FFD166"/>' +
+      // Golden book cover base
+      '<path d="M10.5 38.5c6.5-3 14.5-2.8 21.5 1.5 7-4.3 15-4.5 21.5-1.5 1.3.6 2 1.8 2 3.1v10.2c0 1.7-1.7 2.8-3.3 2.1-6.5-2.8-13.7-2.4-20.2 1.4-6.5-3.8-13.7-4.2-20.2-1.4-1.6.7-3.3-.4-3.3-2.1V41.6c0-1.3.7-2.5 2-3.1z" fill="#F5B700"/>' +
+      // Open cream storybook pages forming the central paw pad
+      '<path d="M12.5 36.2c6.2-2.6 13.4-2.2 19.5 1.9 6.1-4.1 13.3-4.5 19.5-1.9 1.1.5 1.8 1.5 1.8 2.7v9.4c0 1.2-1.2 2-2.3 1.5-6.1-2.5-13-2.2-19 1.6-6-3.8-12.9-4.1-19-1.6-1.1.5-2.3-.3-2.3-1.5v-9.4c0-1.2.7-2.2 1.8-2.7z" fill="#FFF9F0"/>' +
+      // Subtle navy spine crease + golden bookmark ribbon
+      '<path d="M32 38.1v13.2" stroke="#13294B" stroke-opacity="0.22" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<path d="M37.5 35.6h5v8.2l-2.5-2-2.5 2z" fill="#F5B700"/>' +
+      // Gentle page-text accents
+      '<path d="M16.5 41.2c3.8-1 7.6-.8 11 .8M16.5 45.2c3.2-.8 6.4-.6 9.2.6" stroke="#13294B" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M47.5 45.2c-3.2-.8-6.4-.6-9.2.6" stroke="#13294B" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>' +
+    '</svg>';
+  }
+
+  function renderBrandLogo(subtitle) {
+    logoUid += 1;
+    var uid = logoUid;
+    var swId = "spSw" + uid;
+    var subHtml = subtitle ? '<span class="brand-sub">' + subtitle + '</span>' : '';
+    return '<span class="brand-emblem" aria-hidden="true">' + buildLogoMark(uid) + '</span>' +
+      '<span class="brand-lockup">' +
+        '<span class="brand-wordmark">' +
+          '<span class="brand-story">Story</span><span class="brand-paws">Paws</span>' +
+          '<svg class="brand-swoosh" viewBox="0 0 112 10" preserveAspectRatio="none" aria-hidden="true">' +
+            '<defs><linearGradient id="' + swId + '" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F5B700"/><stop offset="100%" stop-color="#FF5A36"/></linearGradient></defs>' +
+            '<path d="M2 7.5C32 1.2 78 1.2 110 6.8" fill="none" stroke="url(#' + swId + ')" stroke-width="3.2" stroke-linecap="round"/>' +
+          '</svg>' +
+        '</span>' +
+        subHtml +
+      '</span>';
+  }
+
   window.STORYPAWS_ASSETS = {
     mascots: mascots,
     payments: payments,
     icons: icons,
+    renderBrandLogo: renderBrandLogo,
     renderPaymentBadges: function (keys) {
       return (keys || []).map(function (k) {
         return '<span class="pay-badge">' + (payments[k] || "") + '</span>';
