@@ -209,7 +209,7 @@
       </div>
 
       <div style="margin:12px 0;padding-top:12px;border-top:1px solid var(--outline);">
-        <strong style="font-size:0.84rem;color:var(--navy);">Message Support (rleasa@gmail.com)</strong>
+        <strong style="font-size:0.84rem;color:var(--navy);">Message Support (hello@storypawsreading.com)</strong>
         <form id="parentSupportForm" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
           <input id="psEmail" type="email" placeholder="Your email" required style="min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--outline);" />
           <input id="psMessage" type="text" placeholder="Question or feedback…" required style="min-height:42px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--outline);" />
@@ -649,7 +649,7 @@
         msgEl.textContent = "Sending…";
         G.submitSupportMessage(G.getActiveChild().name, document.getElementById("psEmail").value, "Parent Zone Support", document.getElementById("psMessage").value).then(function (res) {
           msgEl.style.color = res.ok ? "var(--on-emerald-soft)" : "#991B1B";
-          msgEl.textContent = res.ok ? "Sent to rleasa@gmail.com queue! ✓" : (res.message || "Error sending.");
+          msgEl.textContent = res.ok ? "Sent to hello@storypawsreading.com queue! ✓" : (res.message || "Error sending.");
           if (res.ok) document.getElementById("parentSupportForm").reset();
         });
       };

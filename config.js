@@ -1,15 +1,15 @@
 // =========================================================================
 // StoryPaws v8 Configuration
-// Linked Gmail Support: rleasa@gmail.com
+// Linked Gmail Support: hello@storypawsreading.com
 // Webhook Endpoint: Supabase Edge Function (Stripe + Razorpay)
 // =========================================================================
 window.STORYPAWS_CONFIG = {
   brandName: "StoryPaws",
   tagline: "Science of Reading • English Reading Fundamentals",
   standardBadge: "Backed by the NAES Structured Literacy Standard",
-  supportEmail: "rleasa@gmail.com",
+  supportEmail: "hello@storypawsreading.com",
   webhookUrl: "https://jfoujcqbvfkpuzpdvqxe.supabase.co/functions/v1/storypaws-webhook-ops",
-  release: "storypaws@8.5.4",
+  release: "storypaws@8.5.5",
   freeLessonsCount: 10,
 
   // Top 10 Most Populous Stripe-Supported Countries (~4.7B people)
@@ -195,7 +195,7 @@ window.STORYPAWS_CONFIG = {
   sentry: {
     dsn: "https://740bbcb19ca503be5c3e22637927b974@o4512640440860672.ingest.us.sentry.io/4512640447741952",
     environment: "production",
-    release: "storypaws@8.5.4",
+    release: "storypaws@8.5.5",
     tracesSampleRate: 0.25
   },
 

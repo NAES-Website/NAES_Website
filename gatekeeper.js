@@ -776,7 +776,7 @@
           if (res.error) return { ok: false, message: res.error.message };
           return { ok: true, mode: "cloud" };
         })
-        .catch(function () { return { ok: false, message: "Could not reach support right now. Email rleasa@gmail.com directly." }; });
+        .catch(function () { return { ok: false, message: "Could not reach support right now. Email hello@storypawsreading.com directly." }; });
     },
     getOrCreateReferralCode: function () {
       var state = loadState();
