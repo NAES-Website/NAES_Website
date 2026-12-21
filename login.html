@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login — NAES Reading</title><link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a><nav class="nav-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></nav></div></header>
+  <main class="container">
+    <div class="card form-card">
+      <h2 style="margin-bottom:6px;">Student &amp; Parent Login</h2>
+      <p style="color:var(--muted);font-size:0.93rem;margin-bottom:20px;">Create your free account or sign in to access Lessons 1–100 and save your reading progress.</p>
+      <form id="loginForm">
+        <div class="form-group"><label for="studentName">Student Name</label><input id="studentName" type="text" placeholder="e.g., Maya" required /></div>
+        <div class="form-group"><label for="parentEmail">Parent / Student Email</label><input id="parentEmail" type="email" placeholder="you@example.com" required /></div>
+        <div class="form-group"><label for="regionSelect">Country / Payment Region</label>
+          <select id="regionSelect">
+            <option value="GLOBAL">Global (USD — Stripe / PayPal / Apple Pay)</option>
+            <option value="IN">India (INR — UPI / Paytm / Card)</option>
+            <option value="ID">Indonesia (IDR — QRIS / GoPay / OVO)</option>
+            <option value="CN">China (CNY — Alipay / WeChat Pay)</option>
+            <option value="TR">Turkey (TRY — Local Card / Troy)</option>
+            <option value="EG">Egypt (EGP — Card / Meeza / Fawry)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Enter My Reading Dashboard →</button>
+      </form>
+      <div class="notice" style="margin-top:18px;"><strong>Setup note:</strong> This portal works right now using local browser storage for instant testing. To enable cloud accounts across devices, paste your Supabase URL &amp; anon key into <code>config.js</code>.</div>
+    </div>
+  </main>
+  <script src="config.js"></script><script src="gatekeeper.js"></script>
+  <script>
+    const existing = window.NAES_GATEKEEPER.getUser();
+    if (existing) { document.getElementById("studentName").value = existing.name || ""; document.getElementById("parentEmail").value = existing.email || ""; }
+    document.getElementById("regionSelect").value = window.NAES_GATEKEEPER.getRegion();
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.NAES_GATEKEEPER.setRegion(document.getElementById("regionSelect").value);
+      window.NAES_GATEKEEPER.login(document.getElementById("studentName").value, document.getElementById("parentEmail").value);
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>

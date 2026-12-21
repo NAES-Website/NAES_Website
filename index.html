@@ -1,239 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - NAES</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #172c4b;
-            --gold: #cdab63;
-            --white: #FFFFFF;
-            --light-bg: #F8F9FA;
-            --dark-gray: #333333;
-        }
-        body {
-            font-family: 'Lato', sans-serif;
-            color: var(--dark-gray);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            color: var(--navy);
-            margin-top: 0;
-            text-align: center;
-        }
-        header {
-            background-color: var(--navy);
-            color: var(--white);
-            padding: 2rem 0;
-            border-bottom: 5px solid var(--gold);
-        }
-        .header-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            width: 100%;
-        }
-        .header-nav {
-            margin-top: 1.5rem;
-        }
-        .header-nav a {
-            color: var(--white);
-            text-decoration: none;
-            margin: 0 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
-        .header-nav a.active {
-            color: var(--gold);
-            font-weight: bold;
-        }
-        .hero {
-            background-color: var(--light-bg);
-            padding: 5rem 2rem;
-            text-align: center;
-        }
-        .hero h2 {
-            font-size: 2.5rem;
-            max-width: 800px;
-            margin: 0 auto 1.5rem auto;
-            line-height: 1.4;
-        }
-        .hero p {
-            font-size: 1.25rem;
-            max-width: 800px;
-            margin: 0 auto 2rem auto;
-            color: var(--dark-gray);
-        }
-        .btn-gold {
-            background-color: var(--gold);
-            color: var(--navy);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s ease;
-            display: inline-block;
-            margin: 0.5rem;
-        }
-        .btn-gold:hover {
-            background-color: #b59048;
-        }
-        .btn-voice {
-            background-color: transparent;
-            color: var(--navy);
-            border: 2px solid var(--navy);
-            padding: 0.9rem 2rem;
-            font-size: 1.1rem;
-            font-family: 'Lato', sans-serif;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            transition: all 0.3s ease;
-            margin: 0.5rem;
-        }
-        .btn-voice span {
-            color: var(--gold);
-            margin-right: 0.5rem;
-            font-size: 1.2rem;
-        }
-        .btn-voice:hover {
-            background-color: var(--navy);
-            color: var(--white);
-        }
-        .section {
-            padding: 4rem 2rem;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        .chevron-divider {
-            text-align: center;
-            margin: 3rem 0;
-            color: var(--gold);
-            font-size: 2rem;
-            letter-spacing: 15px;
-            font-weight: 300;
-            opacity: 0.8;
-        }
-        .chevron-divider::after {
-            content: '› ❖ ‹';
-        }
-        .content-block {
-            background-color: var(--white);
-            padding: 3rem;
-            margin-bottom: 2.5rem;
-            border-top: 5px solid var(--gold);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            text-align: center;
-            border-radius: 8px;
-        }
-        .content-block p {
-            font-size: 1.15rem;
-            max-width: 800px;
-            margin: 0 auto 1rem auto;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .card {
-            background-color: var(--white);
-            border: 1px solid #e1e1e1;
-            padding: 2.5rem;
-            border-top: 4px solid var(--navy);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            text-align: center;
-            border-radius: 8px;
-        }
-        .card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-        }
-        .card p {
-            font-size: 1.1rem;
-        }
-        footer {
-            background-color: #0d192c;
-            color: var(--white);
-            padding: 3rem 2rem;
-            font-size: 0.95rem;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAES — Learn to Read in 100 Structured Lessons</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <header>
-        <div class="container header-container">
-            <img src="logo.png" alt="NAES Logo" style="max-height: 140px; width: auto; margin-bottom: 0.5rem; object-fit: contain;">
-            <p style="margin-top: 0; font-weight: 400; font-size: 1.2rem;">The North American English Standard - Canada and United States Certified Excellence</p>
-            <nav class="header-nav">
-                <a href="index.html" class="active">Home</a>
-                    <a href="about.html" class="">About Us</a>
-                    <a href="curriculum.html" class="">Curriculum</a>
-                    <a href="playbook.html" class="">The Playbook</a>
-                    <a href="assessment.html" class="">Assessment</a>
-                    
-            </nav>
-        </div>
-    </header>
-    
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a>
+      <nav class="nav-links">
+        <a class="hide-mobile" href="#curriculum">100 Lessons</a>
+        <a class="hide-mobile" href="#pricing">Pricing</a>
+        <a class="hide-mobile" href="#payments">Global Payments</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="btn btn-primary btn-sm" href="login.html">Student Login</a>
+      </nav>
+    </div>
+  </header>
+  <main>
     <section class="hero">
-        <div class="container header-container">
-            <h2>Learning to read should be a joyful adventure!</h2>
-            <p>The NAES makes reading feel easy by combining the very best, most proven tools from Canada and the United States. We bring these wonderful secrets right to your family!</p>
-            <div style="margin-top: 2rem; display: flex; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <a href="#contact" class="btn-gold">Begin the Fun</a>
-                <button class="btn-voice" onclick="alert('ElevenLabs Voice Note: Welcome to our happy reading family!')">
-                    <span>▶</span> Hear from our Team
-                </button>
-            </div>
+      <div class="container">
+        <span class="pill">Aligned with the Ontario Curriculum &amp; Science of Reading</span>
+        <h1>Help Your Child Read Confidently in 100 Step-by-Step Lessons</h1>
+        <p>A complete, self-paced structured literacy platform with interactive sound tapping, built-in audio pronunciation, decodable sentences, and mastery checks. Start Lessons 1–10 completely free.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="login.html">Start Lessons 1–10 Free →</a>
+          <a class="btn btn-outline" href="#pricing">View Global Pricing</a>
         </div>
+        <div class="trust-row">
+          <span>✓ 100 Interactive Audio Lessons</span>
+          <span>✓ Instant Account Access</span>
+          <span>✓ Works on Phone, Tablet &amp; Desktop</span>
+          <span>✓ Local Pricing for India, Indonesia, China, Turkey &amp; Egypt</span>
+        </div>
+      </div>
     </section>
-
-    <div class="chevron-divider"></div>
-
-    <section class="section container">
-        <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Why Choose NAES?</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Clear Sound Training</h3>
-                <p>We start by playing with sounds! This fun listening training builds a super-strong foundation and makes spelling and speaking an absolute breeze.</p>
-            </div>
-            <div class="card">
-                <h3>Brain-Friendly Spelling</h3>
-                <p>No more stressful memorizing! We use Memory Mapping to connect letters and sounds so that new words stick naturally and easily.</p>
-            </div>
-            <div class="card">
-                <h3>Word Solving Secrets</h3>
-                <p>We teach students how to solve big words step-by-step. Before long, they'll be Reading with Natural Rhythm and loving every story!</p>
-            </div>
+    <section id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <h2>The Complete 5-Stage Reading Roadmap</h2>
+          <p>Every lesson takes 10–15 minutes and builds cleanly from basic letter sounds to fluent multi-syllable reading.</p>
         </div>
+        <div class="grid grid-3" id="stageGrid"></div>
+      </div>
     </section>
-
-    <footer>
-        <div class="container" style="max-width: 800px; margin: 0 auto; color: rgba(255,255,255,0.7); line-height: 1.6;">
-            <p>&copy; The North American English Standard. All rights reserved.</p>
-            <p style="margin-top: 1rem;"><strong>Our Promise:</strong> We bring the very best of Canada and the United States together to make learning joyful, encouraging, and highly effective!</p>
+    <section id="pricing" style="background:#f1f5f9;">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple Global Pricing (With Regional Rates)</h2>
+          <p>Select your country/region to see local pricing and supported payment methods.</p>
         </div>
-    </footer>
+        <div class="region-bar" id="regionBar">
+          <button class="region-btn" data-region="GLOBAL">🌍 Global (USD)</button>
+          <button class="region-btn" data-region="IN">🇮🇳 India (UPI)</button>
+          <button class="region-btn" data-region="ID">🇮🇩 Indonesia (QRIS)</button>
+          <button class="region-btn" data-region="CN">🇨🇳 China (Alipay/WeChat)</button>
+          <button class="region-btn" data-region="TR">🇹🇷 Turkey (TRY)</button>
+          <button class="region-btn" data-region="EG">🇪🇬 Egypt (EGP)</button>
+        </div>
+        <div class="grid grid-2" style="max-width:860px;margin:0 auto;">
+          <div class="card price-card">
+            <h3>Starter Free Trial</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">No credit card required</div>
+            <ul class="feature-list">
+              <li>Full access to Lessons 1–10 (Short Vowels &amp; Sound Tapping)</li>
+              <li>Interactive audio pronunciation player</li>
+              <li>Progress &amp; streak tracking dashboard</li>
+              <li>Quick mastery checks included</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="login.html">Start Free Account</a>
+          </div>
+          <div class="card price-card featured">
+            <span class="pill" style="align-self:flex-start;margin-bottom:8px;">Full 100-Lesson Access</span>
+            <h3 id="proTitle">All-Access Reading Pass</h3>
+            <div class="price-tag" id="proPrice">$19/mo</div>
+            <div class="price-sub" id="proSub">Or $99/yr · Cancel anytime</div>
+            <ul class="feature-list">
+              <li>All 100 Structured Literacy Lessons (Stages 1–5)</li>
+              <li>Audio word blending &amp; slow-speed listening</li>
+              <li>Decodable sentences &amp; fluency passages</li>
+              <li>Parent/student progress tracker across all stages</li>
+              <li id="proMethods">Visa, Mastercard, Apple Pay, Google Pay, PayPal</li>
+            </ul>
+            <a id="proCheckoutBtn" class="btn btn-primary btn-block" href="login.html">Unlock All 100 Lessons →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="payments">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Payments Work Worldwide</h2>
+          <p>Built to accept cards and local payment methods seamlessly through Stripe, Lemon Squeezy, Paddle, or Razorpay.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><h3>🇮🇳 India</h3><p><strong>UPI, Paytm, RuPay, Visa/MC</strong> via Razorpay or Stripe India (INR).</p></div>
+          <div class="card"><h3>🇮🇩 Indonesia</h3><p><strong>QRIS, GoPay, OVO, DANA</strong> &amp; bank transfers via Xendit / Midtrans / Paddle.</p></div>
+          <div class="card"><h3>🇨🇳 China</h3><p><strong>Alipay, WeChat Pay &amp; UnionPay</strong> via Stripe (international checkout).</p></div>
+          <div class="card"><h3>🇹🇷 Turkey</h3><p><strong>Visa, Mastercard, Troy</strong> &amp; local wallets via Lemon Squeezy / Paddle / PayTR.</p></div>
+          <div class="card"><h3>🇪🇬 Egypt</h3><p><strong>Visa/MC, Meeza &amp; Fawry</strong> via Paymob or Paddle/Lemon Squeezy cards.</p></div>
+          <div class="card"><h3>🌎 US, Canada &amp; Global</h3><p><strong>Stripe, Apple Pay, Google Pay &amp; PayPal</strong> with instant automated access.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p><strong>NAES — The North American English Standard</strong> · Aligned with the Ontario Curriculum &amp; Science of Reading.</p>
+      <p style="margin-top:6px;">Disclaimer: Independent educational program; not officially endorsed by or affiliated with the Ontario Ministry of Education.</p>
+    </div>
+  </footer>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="lessons-data.js"></script>
+  <script>
+    document.getElementById("stageGrid").innerHTML = (window.NAES_STAGES || []).map(s => `<div class="card"><span class="pill" style="margin-bottom:10px;">${s.range}</span><h3>${s.title}</h3><p>${s.desc}</p><div style="margin-top:14px;"><a class="btn btn-outline btn-sm" href="dashboard.html#stage-${s.id}">Preview Stage →</a></div></div>`).join("");
+    function applyRegion(code) {
+      const cfg = window.NAES_CONFIG.checkout.regional[code] || window.NAES_CONFIG.checkout.regional.GLOBAL;
+      window.NAES_GATEKEEPER.setRegion(code);
+      document.querySelectorAll(".region-btn").forEach(b => b.classList.toggle("active", b.dataset.region === code));
+      document.getElementById("proTitle").textContent = "All-Access Pass — " + cfg.label;
+      document.getElementById("proPrice").textContent = cfg.price;
+      document.getElementById("proSub").textContent = "Or " + cfg.annual + " · Instant automated access";
+      document.getElementById("proMethods").textContent = cfg.methods;
+      const btn = document.getElementById("proCheckoutBtn");
+      if (cfg.url && !cfg.url.includes("YOUR-")) { btn.href = cfg.url; btn.target = "_blank"; btn.rel = "noopener"; }
+      else { btn.href = "dashboard.html?upgrade=1"; }
+    }
+    document.querySelectorAll(".region-btn").forEach(btn => btn.addEventListener("click", () => applyRegion(btn.dataset.region)));
+    applyRegion(window.NAES_GATEKEEPER.getRegion());
+  </script>
 </body>
 </html>
