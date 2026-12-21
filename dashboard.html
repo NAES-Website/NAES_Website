@@ -2,95 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>100-Lesson Dashboard — NAES Reading</title><link rel="stylesheet" href="styles.css" />
+  <title>6-World Adventure Map — StoryPaws</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html"><span class="seal">N</span><span>NAES Reading<small>North American English Standard</small></span></a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#pricing">Pricing</a>
-        <span id="userGreeting" style="font-weight:700;color:#f8e287;"></span>
-        <button id="authBtn" class="btn btn-outline-light btn-sm">Sign Out</button>
-      </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" id="brandPaw"></span><span><span class="brand-text">StoryPaws</span><span class="brand-sub">6-World Adventure Map</span></span></a>
+      <nav class="nav-desktop" aria-label="Dashboard navigation"><a class="nav-link" href="#adventure-map">Adventure Map</a><a class="nav-link" href="#sticker-shelf">Sticker Shelf</a><a class="nav-link" href="index.html#pricing">Pricing</a></nav>
+      <div class="header-actions"><span class="pill pill-gold hide-mobile" id="headerStreak"></span><span id="userGreeting" class="hide-mobile" style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);"></span><button id="authBtn" type="button" class="btn btn-outline btn-sm">Sign In</button></div>
     </div>
   </header>
-  <main class="container" style="padding:32px 20px 64px;">
-    <div class="card" style="border-top:4px solid var(--gold);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
-        <div>
-          <h1 style="font-size:1.65rem;color:var(--navy);">My 100-Lesson Reading Journey</h1>
-          <p id="planStatusText" style="color:var(--muted);font-size:.94rem;"></p>
+  <main id="main" class="container" style="padding-top:24px;padding-bottom:64px;">
+    <div class="mobile-dash-tabs" role="navigation" aria-label="Quick section jump"><a class="btn btn-outline btn-sm" style="flex:1;" href="#adventure-map">Adventure Map</a><a class="btn btn-outline btn-sm" style="flex:1;" href="#sticker-shelf">Sticker Shelf</a></div>
+    <section class="dash-hero" aria-label="Reading progress summary">
+      <div>
+        <div class="dash-status-row"><span class="pill pill-emerald" id="planPill">Free Plan (Lessons 1–10)</span><span class="pill pill-navy" id="guestPill">Guest Explorer Mode</span><span class="pill pill-gold" id="mobileStreak"></span></div>
+        <h1>Your 6-World Reading Adventure</h1>
+        <p id="heroSub" style="color:var(--muted);font-size:1rem;max-width:600px;">Try Lessons 1–10 free—sign in anytime to save your streaks and earnable animal stickers.</p>
+        <div class="progress-wrap" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall lesson progress"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px;"><a id="resumeBtn" class="btn btn-primary" href="lesson.html?id=1">Continue Lesson 1 →</a><span id="progressLabel" style="font-family:var(--font-tile);font-weight:700;font-size:0.9rem;color:var(--muted);">0 / 100 lessons completed</span></div>
+      </div>
+      <div class="next-up-card"><div class="mascot-box" id="nextUpMascot"></div><div><span class="pill pill-coral" style="margin-bottom:6px;">NEXT UP</span><h2 id="nextUpTitle" style="font-size:1.15rem;color:var(--navy);">Lesson 1: Short /a/</h2><p id="nextUpMeta" style="font-size:0.86rem;color:var(--muted);">Est. 8 mins • Tiger Tones</p></div></div>
+    </section>
+    <div class="map-layout">
+      <section id="adventure-map" aria-label="6-World Storybook Path">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;"><h2 style="font-size:1.55rem;color:var(--navy);">Winding Storybook Path</h2><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="pill pill-emerald">1–10 Free</span><span class="pill pill-gold">11–100 Pro</span></div></div>
+        <div class="world-path" id="worldPath"></div>
+      </section>
+      <aside id="sticker-shelf" aria-label="Animal Sticker Shelf">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><h2 style="font-size:1.35rem;color:var(--navy);">Animal Sticker Shelf</h2><span class="pill pill-gold" id="stickerCount">0 / 6 Earned</span></div>
+          <p style="color:var(--muted);font-size:0.9rem;">Complete each world’s milestone to unlock its full-color storybook mascot sticker.</p>
+          <div class="sticker-grid" id="stickerGrid"></div>
+          <div style="margin-top:8px;padding-top:16px;border-top:1px solid var(--outline);display:flex;flex-direction:column;gap:10px;"><p id="sidebarPriceNote" style="font-size:0.84rem;color:var(--muted);font-weight:600;text-align:center;"></p><a class="btn btn-sky btn-block" href="index.html#pricing">Unlock All 100 Lessons (Pro) →</a></div>
         </div>
-        <a id="resumeBtn" class="btn btn-gold" href="lesson.html?id=1">Continue Lesson 1 →</a>
-      </div>
-      <div style="margin-top:18px;">
-        <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;">
-          <span id="progressLabel">0 / 100 lessons completed (0%)</span>
-          <span id="streakLabel">🔥 0 day streak</span>
-        </div>
-        <div class="progress-bar-wrap"><div id="progressFill" class="progress-bar-fill" style="width:0%;"></div></div>
-      </div>
-      <div id="upgradeBanner" class="notice" style="display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span><strong>Lessons 11–100 unlock all 6 animal strategies.</strong> Upgrade anytime (<span id="bannerRegion"></span>).</span>
-        <a class="btn btn-navy btn-sm" href="index.html#pricing">Unlock All 100 →</a>
-      </div>
+      </aside>
     </div>
-    <div class="stage-tabs" id="stageTabs"></div>
-    <div class="lesson-grid" id="lessonGrid"></div>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@naesreading.com">support@naesreading.com</a></div>
-      <p>© 2026 NAES Reading</p>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-text" style="font-size:1.1rem;">StoryPaws</span><span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span></div><div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a></div></div></footer>
+  <div class="modal-backdrop" id="worldModal" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeWorldModal" type="button" aria-label="Close world preview">×</button>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;"><div class="mascot-box" id="worldModalMascot"></div><div><span class="pill pill-gold" id="worldModalRange" style="margin-bottom:4px;"></span><h2 id="worldModalTitle" style="font-size:1.4rem;"></h2></div></div>
+      <p id="worldModalDesc" style="color:var(--muted);margin-bottom:14px;"></p><p id="worldModalPrice" style="font-weight:700;color:var(--navy);margin-bottom:16px;"></p><a class="btn btn-primary btn-block" href="index.html#pricing">View Regional Pricing &amp; Unlock →</a>
     </div>
-  </footer>
-  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="lessons-data.js"></script>
+  </div>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="lessons-data.js"></script>
   <script>
-    const G = window.NAES_GATEKEEPER, user = G.getUser(); let activeStage = 0;
-    const greeting = document.getElementById("userGreeting"), authBtn = document.getElementById("authBtn");
-    if (user) {
-      greeting.textContent = "Hi, " + user.name;
-      authBtn.textContent = "Sign Out";
-      authBtn.onclick = () => { G.logout(); window.location.href = "index.html"; };
-    } else {
-      greeting.textContent = "Guest Mode";
-      authBtn.textContent = "Sign In";
-      authBtn.onclick = () => { window.location.href = "login.html"; };
-    }
-    function renderHeader() {
-      const p = G.getProgress(), isPro = G.isPro();
-      const region = window.NAES_CONFIG.checkout.regional[G.getRegion()] || window.NAES_CONFIG.checkout.regional.GLOBAL;
-      document.getElementById("planStatusText").textContent = isPro
-        ? "Plan: All-Access Pro (Lessons 1–100 Unlocked)"
-        : "Plan: Starter Free Trial (Lessons 1–10 Unlocked)";
-      document.getElementById("progressLabel").textContent = `${p.completed} / 100 lessons completed (${p.percent}%)`;
-      document.getElementById("streakLabel").textContent = `🔥 ${p.streakDays} day streak`;
-      document.getElementById("progressFill").style.width = `${p.percent}%`;
-      const nextId = (!isPro && p.nextLessonId > 10) ? 10 : p.nextLessonId;
-      document.getElementById("resumeBtn").href = `lesson.html?id=${nextId}`;
-      document.getElementById("resumeBtn").textContent = `Continue Lesson ${nextId} →`;
-      document.getElementById("upgradeBanner").style.display = isPro ? "none" : "flex";
-      document.getElementById("bannerRegion").textContent = `${region.label} · ${region.price}`;
-    }
-    function renderTabs() {
-      const tabs = document.getElementById("stageTabs");
-      const labels = [{ id: 0, icon: "⭐", title: "All 100" }, ...window.NAES_STAGES];
-      tabs.innerHTML = labels.map(t => `<button class="stage-tab ${activeStage === t.id ? "active" : ""}" data-stage="${t.id}">${t.icon} ${t.title}</button>`).join("");
-      tabs.querySelectorAll(".stage-tab").forEach(btn => btn.addEventListener("click", () => { activeStage = Number(btn.dataset.stage); renderTabs(); renderLessons(); }));
-    }
-    function renderLessons() {
-      const list = activeStage === 0 ? window.NAES_LESSONS : window.NAES_LESSONS.filter(l => l.stage === activeStage);
-      document.getElementById("lessonGrid").innerHTML = list.map(l => {
-        const done = G.isCompleted(l.id), unlocked = G.canAccessLesson(l.id);
-        const badge = done ? `<span class="badge-free">✓ Done</span>` : unlocked ? `<span class="badge-free">${l.id <= 10 ? "Free" : "Unlocked"}</span>` : `<span class="badge-lock">🔒 Pro</span>`;
-        return `<a class="lesson-tile ${done ? "completed" : ""} ${!unlocked ? "locked" : ""}" href="${unlocked ? `lesson.html?id=${l.id}` : "index.html#pricing"}"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="lesson-num">${l.strategyIcon} Lesson ${l.id}</span>${badge}</div><div class="lesson-title">${l.title}</div><div class="lesson-meta">${l.strategyName} · ${l.sounds.slice(0, 3).join(", ")}</div></a>`;
+    (function () {
+      var A = window.STORYPAWS_ASSETS, G = window.STORYPAWS_GATEKEEPER, C = window.STORYPAWS_CONFIG, region = C.checkout.regional[G.getRegion()] || C.checkout.regional.IN, user = G.getUser(), p = G.getProgress(), isPro = G.isPro();
+      document.getElementById("brandPaw").innerHTML = A.icons.paw;
+      var greeting = document.getElementById("userGreeting"), guestPill = document.getElementById("guestPill"), authBtn = document.getElementById("authBtn");
+      if (user && user.name) { greeting.textContent = "Hi, " + user.name; guestPill.textContent = "Signed In: " + user.name; document.getElementById("heroSub").textContent = "Welcome back, " + user.name + "! Pick up where you left off and keep your reading streak glowing."; authBtn.textContent = "Sign Out"; authBtn.onclick = function () { G.logout(); window.location.reload(); }; }
+      else { greeting.textContent = ""; guestPill.textContent = "Guest Explorer Mode"; authBtn.textContent = "Sign In to Save"; authBtn.onclick = function () { window.location.href = "login.html"; }; }
+      var streakHtml = A.icons.flame + " <span>" + p.streakDays + "-Day Streak</span>";
+      document.getElementById("headerStreak").innerHTML = streakHtml; document.getElementById("mobileStreak").innerHTML = streakHtml;
+      document.getElementById("planPill").textContent = isPro ? "All-Access Pro (1–100)" : "Free Plan (Lessons 1–10)";
+      document.getElementById("progressFill").style.width = p.percent + "%"; document.getElementById("progressBar").setAttribute("aria-valuenow", String(p.percent)); document.getElementById("progressLabel").textContent = p.completed + " / 100 lessons completed (" + p.percent + "%)";
+      var nextId = (!isPro && p.nextLessonId > 10) ? 10 : p.nextLessonId, nextLesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === nextId; })[0] || window.STORYPAWS_LESSONS[0];
+      document.getElementById("resumeBtn").href = "lesson.html?id=" + nextLesson.id; document.getElementById("resumeBtn").textContent = "Continue Lesson " + nextLesson.id + ": " + nextLesson.strategyName + " →";
+      document.getElementById("nextUpMascot").innerHTML = A.mascots[nextLesson.mascotKey]; document.getElementById("nextUpTitle").textContent = "Lesson " + nextLesson.id + ": " + nextLesson.title; document.getElementById("nextUpMeta").textContent = "Est. 8–10 mins • " + nextLesson.strategyName;
+      document.getElementById("sidebarPriceNote").textContent = "From " + region.price + " (" + region.name + ") • 14-day money-back guarantee";
+      var badgeCls = { coral: "pill-coral", sky: "pill-sky", emerald: "pill-emerald", gold: "pill-gold" }, pathEl = document.getElementById("worldPath");
+      pathEl.innerHTML = window.STORYPAWS_WORLDS.map(function (w, idx) {
+        var worldLessons = window.STORYPAWS_LESSONS.filter(function (l) { return l.stage === w.id; }), stones = w.id === 1 ? [1, 5, 10, 15, 20] : [worldLessons[0].id, worldLessons[Math.floor(worldLessons.length / 2)].id, worldLessons[worldLessons.length - 1].id];
+        var stonesHtml = stones.map(function (lid) { var done = G.isCompleted(lid), unlocked = G.canAccessLesson(lid); if (done) return '<a class="stone-btn done" href="lesson.html?id=' + lid + '">' + A.icons.check + ' L' + lid + '</a>'; if (lid === nextId && unlocked) return '<a class="stone-btn current" href="lesson.html?id=' + lid + '">L' + lid + ' Start</a>'; if (unlocked) return '<a class="stone-btn free" href="lesson.html?id=' + lid + '">L' + lid + ' Free</a>'; return '<button type="button" class="stone-btn locked" data-preview-world="' + w.id + '">' + A.icons.lock + ' L' + lid + ' Pro</button>'; }).join("");
+        var fullListHtml = worldLessons.map(function (l) { var done = G.isCompleted(l.id), unlocked = G.canAccessLesson(l.id); if (unlocked) return '<a class="mini-lesson ' + (done ? "done" : "") + '" href="lesson.html?id=' + l.id + '"><strong>L' + l.id + (done ? " ✓" : " • Free") + '</strong><span>' + l.title + '</span></a>'; return '<button type="button" class="mini-lesson locked" data-preview-world="' + w.id + '" style="text-align:left;cursor:pointer;"><strong>L' + l.id + ' • Pro</strong><span>' + l.title + '</span></button>'; }).join("");
+        return '<article class="map-world ' + (w.id === nextLesson.stage ? "active-world" : "") + '" id="world-' + w.id + '"><div class="map-world-top"><div class="world-head"><div class="mascot-box">' + A.mascots[w.mascotKey] + '</div><div><span class="pill ' + badgeCls[w.badgeBg] + '" style="margin-bottom:4px;">WORLD ' + w.id + ' • ' + w.range.toUpperCase() + '</span><h3 style="font-size:1.3rem;">' + w.title + '</h3></div></div><span class="pill ' + (w.id === 1 ? "pill-emerald" : "pill-gold") + '">' + (w.id === 1 ? "Lessons 1–10 Free" : "Pro Unlock") + '</span></div><p style="color:var(--muted);font-size:0.92rem;">' + w.desc + '</p><div class="stepping-stones">' + stonesHtml + '</div><div><button type="button" class="btn btn-outline btn-sm" data-toggle-list="' + w.id + '" aria-expanded="false">View all ' + worldLessons.length + ' lessons in ' + w.title + '</button></div><div class="world-lesson-list" id="list-world-' + w.id + '">' + fullListHtml + '</div></article>' + (idx < window.STORYPAWS_WORLDS.length - 1 ? '<div class="path-connector" aria-hidden="true">' + A.icons.arrowDown + '</div>' : "");
       }).join("");
-    }
-    function renderAll() { renderHeader(); renderTabs(); renderLessons(); }
-    const hashMatch = window.location.hash.match(/^#stage-(\d)$/); if (hashMatch) activeStage = Number(hashMatch[1]);
-    renderAll();
+      pathEl.querySelectorAll("[data-toggle-list]").forEach(function (btn) { btn.addEventListener("click", function () { var list = document.getElementById("list-world-" + btn.getAttribute("data-toggle-list")), open = list.classList.toggle("open"); btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide lesson list" : "View all lessons in this world"; }); });
+      var earned = G.getEarnedBadges(); document.getElementById("stickerCount").textContent = earned.length + " / 6 Earned";
+      document.getElementById("stickerGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) { var got = earned.indexOf(w.id) >= 0; return '<div class="sticker-card ' + (got ? "earned" : "locked") + '"><div class="sticker-avatar">' + A.mascots[w.mascotKey] + '</div><span class="sticker-name">' + w.title.split(" ")[0] + '</span><span class="sticker-state">' + (got ? A.icons.star + " Earned!" : (w.id === 1 ? "Finish L5 (Free)" : A.icons.lock + " L" + w.milestone)) + '</span></div>'; }).join("");
+      var worldModal = document.getElementById("worldModal");
+      pathEl.addEventListener("click", function (e) { var btn = e.target.closest("[data-preview-world]"); if (!btn) return; var w = window.STORYPAWS_WORLDS.filter(function (x) { return x.id === Number(btn.getAttribute("data-preview-world")); })[0]; if (!w) return; document.getElementById("worldModalMascot").innerHTML = A.mascots[w.mascotKey]; document.getElementById("worldModalRange").textContent = w.range + " • " + w.ages; document.getElementById("worldModalTitle").textContent = w.title; document.getElementById("worldModalDesc").textContent = w.desc; document.getElementById("worldModalPrice").textContent = "Unlock with All-Access Pro: " + region.price + " (or " + region.annual + ")"; worldModal.classList.add("open"); document.getElementById("closeWorldModal").focus(); });
+      document.getElementById("closeWorldModal").onclick = function () { worldModal.classList.remove("open"); }; worldModal.onclick = function (e) { if (e.target === worldModal) worldModal.classList.remove("open"); };
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && worldModal.classList.contains("open")) worldModal.classList.remove("open"); });
+    })();
   </script>
 </body>
 </html>

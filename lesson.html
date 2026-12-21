@@ -2,138 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lesson Player — NAES Reading</title><link rel="stylesheet" href="styles.css" />
+  <title>Lesson Player — StoryPaws</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="dashboard.html"><span class="seal">N</span><span>NAES Reading<small>North American English Standard</small></span></a>
-      <nav class="nav-links">
-        <button id="muteBtn" class="btn btn-outline-light btn-sm">🔊 Audio On</button>
-        <a class="btn btn-outline-light btn-sm" href="dashboard.html">← All 100 Lessons</a>
-      </nav>
-    </div>
-  </header>
-  <main class="container player-wrap"><div class="card" id="lessonContainer" style="border-top:5px solid var(--gold);"></div></main>
-  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="lessons-data.js"></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="dashboard.html"><span class="brand-mark" id="brandPaw"></span><span><span class="brand-text">StoryPaws</span><span class="brand-sub">Interactive Lesson</span></span></a><div class="header-actions"><button id="muteBtn" type="button" class="btn btn-outline btn-sm" aria-pressed="false">Audio On</button><a class="btn btn-navy btn-sm" href="dashboard.html">← Adventure Map</a></div></div></header>
+  <main id="main" class="container player-wrap"><div class="card" id="lessonContainer" style="border-top:5px solid var(--coral);"></div></main>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="lessons-data.js"></script>
   <script>
-    const G = window.NAES_GATEKEEPER;
-    const rawId = Number(new URLSearchParams(window.location.search).get("id") || "1");
-    const lesson = window.NAES_LESSONS.find(l => l.id === rawId);
-    const container = document.getElementById("lessonContainer");
-    let muted = false;
-
-    const muteBtn = document.getElementById("muteBtn");
-    muteBtn.onclick = () => {
-      muted = !muted;
-      muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Audio On";
-      if (muted && window.speechSynthesis) window.speechSynthesis.cancel();
-    };
-    function speak(text, rate = 0.88) {
-      if (muted || !window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-CA"; u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-
-    if (!lesson) {
-      container.innerHTML = `<span class="pill">Lesson Not Found</span><h1 style="margin:8px 0;">We couldn't find Lesson ${isNaN(rawId) ? "" : rawId}</h1><p style="color:var(--muted);margin-bottom:20px;">Choose any lesson from 1 to 100 on your reading dashboard.</p><a class="btn btn-gold" href="dashboard.html">← Back to Dashboard</a>`;
-    } else if (!G.canAccessLesson(lesson.id)) {
-      const region = window.NAES_CONFIG.checkout.regional[G.getRegion()] || window.NAES_CONFIG.checkout.regional.GLOBAL;
-      container.innerHTML = `<span class="pill">${lesson.strategyIcon} ${lesson.strategyName} · Pro Lesson</span><h1 style="margin:8px 0;color:var(--navy);">Lesson ${lesson.id}: ${lesson.title}</h1><p style="color:var(--muted);margin-bottom:18px;">Lessons 1–10 are free. Unlock all 100 structured literacy lessons across all 6 animal strategies starting at <strong>${region.price}</strong> (${region.methods}).</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-gold" href="index.html#pricing">View Regional Pricing &amp; Unlock →</a><a class="btn btn-outline" href="dashboard.html">← Back to Free Lessons</a></div>`;
-    } else {
-      const stage = window.NAES_STAGES.find(s => s.id === lesson.stage);
-      const alreadyDone = G.isCompleted(lesson.id);
-      container.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <span class="pill">${stage.icon} ${stage.title} · Lesson ${lesson.id} of 100</span>
-          ${alreadyDone ? `<span class="badge-free">✓ Completed</span>` : `<span style="font-size:.82rem;font-weight:700;color:var(--muted);">${stage.ages} · ~10 min</span>`}
-        </div>
-        <h1 style="font-size:1.95rem;margin:8px 0 4px;color:var(--navy);">${lesson.title}</h1>
-        <div class="tip-box"><strong>Parent Coaching Tip:</strong> ${lesson.parentTip}</div>
-
-        <div class="exercise-card">
-          <span class="exercise-tag">Exercise A · The Acoustic Anchor</span>
-          <h3>Tap Every Sound &amp; Listen</h3>
-          <p style="font-size:.9rem;color:var(--muted);">Have your child tap each card and repeat the sound out loud in clear Canadian English.</p>
-          <div class="sound-chips left" id="soundChips"></div>
-          <div class="word-grid" id="wordGrid"></div>
-        </div>
-
-        <div class="exercise-card">
-          <span class="exercise-tag">Exercise B · The Cognitive Map</span>
-          <h3>Word Chain Mapping</h3>
-          <p style="font-size:.9rem;color:var(--muted);">Tap each tile left-to-right to hear how one word connects to the next.</p>
-          <div class="word-chain" id="wordChain"></div>
-        </div>
-
-        <div class="exercise-card">
-          <span class="exercise-tag">Exercise C · The Inquiry Deep-Dive</span>
-          <h3>Read &amp; Echo Fluency Sentence</h3>
-          <div class="sentence-box">${lesson.sentence}</div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn btn-navy btn-sm" id="readSentenceBtn">🔊 Read Sentence</button>
-            <button class="btn btn-outline btn-sm" id="slowSentenceBtn">🐢 Slow Echo-Read</button>
-          </div>
-          <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px;"><strong>Family Challenge:</strong> ${lesson.challenge}</p>
-          <h4 style="margin-bottom:8px;color:var(--navy);">Mastery Check</h4>
-          <p style="font-weight:600;margin-bottom:10px;">${lesson.quiz.question}</p>
-          <div id="quizBox"></div>
-          <p id="quizFeedback" style="font-weight:700;margin-top:8px;"></p>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap;">
-          ${lesson.id > 1 ? `<a class="btn btn-outline" href="lesson.html?id=${lesson.id - 1}">← Previous</a>` : `<span></span>`}
-          <button class="btn btn-accent" id="completeBtn" ${alreadyDone ? "" : "disabled"}>
-            ${lesson.id < 100 ? "Mark Complete &amp; Next Lesson →" : "Complete Lesson 100 &amp; Graduate! 🎓"}
-          </button>
-        </div>
-      `;
-
-      const sc = document.getElementById("soundChips");
-      sc.innerHTML = lesson.sounds.map(s => `<button class="sound-chip" data-speak="${s}">${s}</button>`).join("");
-      sc.querySelectorAll("button").forEach(b => b.onclick = () => {
-        b.classList.add("tapped");
-        setTimeout(() => b.classList.remove("tapped"), 250);
-        speak(b.dataset.speak, 0.72);
-      });
-
-      const wg = document.getElementById("wordGrid");
-      wg.innerHTML = lesson.words.map(w => `<button class="word-btn" data-speak="${w}">🔊 ${w}</button>`).join("");
-      wg.querySelectorAll("button").forEach(b => b.onclick = () => speak(b.dataset.speak, 0.85));
-
-      const wc = document.getElementById("wordChain");
-      wc.innerHTML = lesson.wordChain.map((w, i) => `${i > 0 ? `<span class="chain-arrow">→</span>` : ""}<button class="chain-tile" data-speak="${w}">${w}</button>`).join("");
-      wc.querySelectorAll("button").forEach(b => b.onclick = () => speak(b.dataset.speak, 0.82));
-
-      document.getElementById("readSentenceBtn").onclick = () => speak(lesson.sentence, 0.9);
-      document.getElementById("slowSentenceBtn").onclick = () => speak(lesson.sentence, 0.65);
-
-      const qb = document.getElementById("quizBox"), fb = document.getElementById("quizFeedback"), completeBtn = document.getElementById("completeBtn");
-      qb.innerHTML = lesson.quiz.options.map(opt => `<button class="quiz-opt" data-opt="${opt}">${opt}</button>`).join("");
-      qb.querySelectorAll("button").forEach(btn => {
-        btn.onclick = () => {
-          qb.querySelectorAll("button").forEach(x => x.classList.remove("correct", "wrong"));
-          if (btn.dataset.opt === lesson.quiz.answer) {
-            btn.classList.add("correct");
-            fb.style.color = "var(--green)";
-            fb.textContent = "⭐ Fantastic reading! Tap below to unlock the next lesson.";
-            completeBtn.disabled = false;
-            speak("Fantastic reading!", 0.95);
-          } else {
-            btn.classList.add("wrong");
-            fb.style.color = "#dc2626";
-            fb.textContent = "Almost! Tap the sound cards and word chain above to listen again.";
-          }
-        };
-      });
-
-      completeBtn.onclick = () => {
-        G.markComplete(lesson.id);
-        window.location.href = lesson.id < 100 ? `lesson.html?id=${lesson.id + 1}` : "dashboard.html";
-      };
-    }
+    (function () {
+      var A = window.STORYPAWS_ASSETS, G = window.STORYPAWS_GATEKEEPER, C = window.STORYPAWS_CONFIG, regionCode = G.getRegion(), region = C.checkout.regional[regionCode] || C.checkout.regional.IN;
+      var rawId = Number(new URLSearchParams(window.location.search).get("id") || "1"), lesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === rawId; })[0], container = document.getElementById("lessonContainer"), muted = false;
+      document.getElementById("brandPaw").innerHTML = A.icons.paw;
+      var muteBtn = document.getElementById("muteBtn");
+      function updateMuteUI() { muteBtn.innerHTML = (muted ? A.icons.mute : A.icons.sound) + " <span>" + (muted ? "Muted" : "Audio On") + "</span>"; muteBtn.setAttribute("aria-pressed", String(muted)); }
+      updateMuteUI(); muteBtn.onclick = function () { muted = !muted; updateMuteUI(); if (muted && window.speechSynthesis) window.speechSynthesis.cancel(); };
+      function speak(text, rate) { if (muted) return; if (!window.speechSynthesis) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("lesson-" + rawId, "SpeechSynthesis unavailable"); return; } try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate || 0.86; u.onerror = function (err) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("lesson-" + rawId, err.error || "utterance-error"); }; window.speechSynthesis.speak(u); } catch (err) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("lesson-" + rawId, err); } }
+      if (!lesson) { container.innerHTML = '<span class="pill pill-coral">Lesson Not Found</span><h1>We could not find Lesson ' + (isNaN(rawId) ? "" : rawId) + '</h1><p style="color:var(--muted);">Choose any lesson from 1 to 100 on your 6-World Adventure Map.</p><a class="btn btn-primary" href="dashboard.html">← Back to Adventure Map</a>'; return; }
+      var world = window.STORYPAWS_WORLDS.filter(function (w) { return w.id === lesson.stage; })[0];
+      if (!G.canAccessLesson(lesson.id)) { container.innerHTML = '<div class="world-head"><div class="mascot-box">' + A.mascots[world.mascotKey] + '</div><div><span class="pill pill-gold">' + world.title + ' • Pro Lesson</span><h1 style="margin-top:4px;">Lesson ' + lesson.id + ': ' + lesson.title + '</h1></div></div><p style="color:var(--muted);">Lessons 1–10 are free. Unlock all 100 structured literacy lessons starting at <strong>' + region.price + '</strong> (' + region.paymentText + ').</p><div class="payment-badges">' + A.renderPaymentBadges(region.badges) + '</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;"><a class="btn btn-primary" href="index.html#pricing">View Regional Pricing →</a><a class="btn btn-outline" href="dashboard.html">← Back to Free Lessons</a></div>'; return; }
+      var alreadyDone = G.isCompleted(lesson.id), regionalNote = regionCode === "IN" ? lesson.tipIndia : lesson.tipOceania, regionalClass = regionCode === "IN" ? "tip-box india" : "tip-box", regionalHeading = regionCode === "IN" ? "India Parent Coaching Tip:" : "Oceania Accent & Curriculum Tip:";
+      container.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;"><div class="world-head"><div class="mascot-box">' + A.mascots[world.mascotKey] + '</div><div><span class="pill pill-coral" style="margin-bottom:4px;">' + world.title + ' • Lesson ' + lesson.id + ' of 100</span><h1 style="font-size:1.85rem;">' + lesson.title + '</h1></div></div>' + (alreadyDone ? '<span class="pill pill-emerald">' + A.icons.check + ' Completed</span>' : '<span class="pill pill-sky">' + world.ages + ' • ~10 min</span>') + '</div><div class="tip-box"><strong>Parent Coaching Tip:</strong> ' + lesson.parentTip + '</div><div class="' + regionalClass + '"><strong>' + regionalHeading + '</strong> ' + regionalNote + '</div><div class="exercise-card"><span class="exercise-tag">Exercise A • The Acoustic Anchor</span><h2 style="font-size:1.25rem;margin-bottom:4px;">Tap Every Sound &amp; Blend</h2><p style="color:var(--muted);font-size:0.92rem;">Tap each raised tile to hear the sound clearly, then practice blending all 6 words below.</p><div class="sound-chips" style="justify-content:flex-start;margin:14px 0;" id="soundChips"></div><div class="word-grid" id="wordGrid"></div></div><div class="exercise-card"><span class="exercise-tag">Exercise B • The Cognitive Map</span><h2 style="font-size:1.25rem;margin-bottom:4px;">Word Chain Mapping</h2><p style="color:var(--muted);font-size:0.92rem;">Tap each tile left-to-right to hear how one sound builds into the next word.</p><div class="word-chain" id="wordChain"></div></div><div class="exercise-card"><span class="exercise-tag">Exercise C • The Inquiry Deep-Dive</span><h2 style="font-size:1.25rem;margin-bottom:4px;">Read &amp; Echo Fluency Sentence</h2><div class="sentence-box">' + lesson.sentence + '</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><button type="button" class="btn btn-navy btn-sm" id="readSentenceBtn">' + A.icons.sound + ' Read Sentence</button><button type="button" class="btn btn-outline btn-sm" id="slowSentenceBtn">Slow Echo-Read</button></div><p style="font-size:0.92rem;color:var(--muted);margin-bottom:16px;"><strong>Family Challenge:</strong> ' + lesson.challenge + '</p><h3 style="font-size:1.1rem;margin-bottom:6px;">Mastery Quick Check</h3><p style="font-weight:700;margin-bottom:10px;">' + lesson.quiz.question + '</p><div id="quizBox"></div><p id="quizFeedback" style="font-weight:700;margin-top:8px;" aria-live="polite"></p></div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--outline);flex-wrap:wrap;">' + (lesson.id > 1 ? '<a class="btn btn-outline" href="lesson.html?id=' + (lesson.id - 1) + '">← Previous Lesson</a>' : '<span></span>') + '<button type="button" class="btn btn-emerald" id="completeBtn"' + (alreadyDone ? "" : " disabled") + '>' + (lesson.id < 100 ? "Mark Complete &amp; Next Lesson →" : "Complete Lesson 100 &amp; Graduate!") + '</button></div>';
+      var sc = document.getElementById("soundChips"); sc.innerHTML = lesson.sounds.map(function (s) { return '<button type="button" class="phoneme-tile" data-speak="' + s + '" aria-pressed="false">' + s + '<span class="tile-speaker" aria-hidden="true">' + A.icons.sound + '</span></button>'; }).join(""); sc.querySelectorAll("button").forEach(function (b) { b.onclick = function () { sc.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("active"); b.setAttribute("aria-pressed", "true"); speak(b.getAttribute("data-speak"), 0.72); }; });
+      var wg = document.getElementById("wordGrid"); wg.innerHTML = lesson.words.map(function (w) { return '<button type="button" class="word-btn" data-speak="' + w + '">' + A.icons.sound + ' <span>' + w + '</span></button>'; }).join(""); wg.querySelectorAll("button").forEach(function (b) { b.onclick = function () { speak(b.getAttribute("data-speak"), 0.85); }; });
+      var wc = document.getElementById("wordChain"); wc.innerHTML = lesson.wordChain.map(function (w, i) { return (i > 0 ? '<span class="chain-arrow" aria-hidden="true">→</span>' : "") + '<button type="button" class="chain-tile" data-speak="' + w + '">' + w + '</button>'; }).join(""); wc.querySelectorAll("button").forEach(function (b) { b.onclick = function () { speak(b.getAttribute("data-speak"), 0.82); }; });
+      document.getElementById("readSentenceBtn").onclick = function () { speak(lesson.sentence, 0.9); }; document.getElementById("slowSentenceBtn").onclick = function () { speak(lesson.sentence, 0.65); };
+      var qb = document.getElementById("quizBox"), fb = document.getElementById("quizFeedback"), completeBtn = document.getElementById("completeBtn");
+      qb.innerHTML = lesson.quiz.options.map(function (opt) { return '<button type="button" class="quiz-opt" data-opt="' + opt + '"><span>' + opt + '</span><span class="opt-mark" aria-hidden="true"></span></button>'; }).join("");
+      qb.querySelectorAll("button").forEach(function (btn) { btn.onclick = function () { qb.querySelectorAll("button").forEach(function (x) { x.classList.remove("correct", "wrong"); x.querySelector(".opt-mark").innerHTML = ""; }); if (btn.getAttribute("data-opt") === lesson.quiz.answer) { btn.classList.add("correct"); btn.querySelector(".opt-mark").innerHTML = A.icons.check; fb.style.color = "var(--on-emerald-soft)"; fb.textContent = "Awesome reading! Tap below to save your progress and continue."; completeBtn.disabled = false; speak("Awesome reading!", 0.95); } else { btn.classList.add("wrong"); fb.style.color = "#991B1B"; fb.textContent = "Nice try! Tap the sound tiles and word chain above to listen again."; } }; });
+      completeBtn.onclick = function () { G.markComplete(lesson.id); window.location.href = lesson.id < 100 ? "lesson.html?id=" + (lesson.id + 1) : "dashboard.html"; };
+    })();
   </script>
 </body>
 </html>

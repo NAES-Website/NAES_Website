@@ -1,281 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAES — North American English Standard | 100-Lesson Learn-to-Read</title>
-  <meta name="description" content="Aligned with Ontario 2023 Foundations of Language & Science of Reading. Six animal-themed decoding strategies across 100 audio lessons for kids ages 4–9." />
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryPaws — Joyful Science-of-Reading Adventures for Ages 4–9</title>
+  <meta name="description" content="100 structured literacy phonics lessons across 6 animal worlds for families in India, Australia, New Zealand, and the Pacific. Try Lessons 1–10 free." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="seal">N</span>
-        <span>NAES Reading<small>North American English Standard</small></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#strategies">6 Strategies</a>
-        <a href="#pedagogy">Our Method</a>
-        <a href="#pricing">Pricing</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a class="btn btn-gold btn-sm" href="login.html">Start Free →</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" id="brandPaw"></span><span><span class="brand-text">StoryPaws</span><span class="brand-sub">Science of Reading • Ages 4–9</span></span></a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="#worlds">6 Animal Worlds</a><a class="nav-link" href="#regions">India &amp; Oceania</a><a class="nav-link" href="#pricing">Pricing</a><a class="nav-link" href="dashboard.html">Adventure Map</a>
       </nav>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="header-actions">
+        <a class="nav-link hide-mobile" href="login.html" style="font-family:var(--font-tile);font-weight:600;padding:0 8px;min-height:48px;display:inline-flex;align-items:center;">Parent Login</a>
+        <a class="btn btn-primary btn-sm hide-mobile" href="login.html">Start Free →</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"></button>
+      </div>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#strategies">6 Animal Strategies</a>
-      <a href="#pedagogy">Our Method</a>
-      <a href="#pricing">Global Pricing</a>
-      <a href="dashboard.html">Student Dashboard</a>
-      <a class="btn btn-gold btn-sm" href="login.html">Start Lessons 1–10 Free</a>
-    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#worlds">6 Animal Worlds</a><a href="#regions">India &amp; Oceania</a><a href="#pricing">Regional Pricing</a><a href="dashboard.html">6-World Adventure Map</a><a href="login.html">Parent Login</a><a class="btn btn-primary btn-block" href="login.html">Start Lessons 1–10 Free →</a>
+    </nav>
   </header>
-
-  <main>
+  <main id="main">
     <section class="hero">
-      <div class="container">
-        <span class="pill pill-gold">Ages 4–9 · Ontario 2023 Foundations of Language &amp; SoR</span>
-        <h1>Teach Your Child to Read With Joy—In 100 Step-by-Step Lessons</h1>
-        <p class="lead">Built on proven Canadian structured literacy and six playful animal decoding strategies—<strong>Tiger Tones</strong> to <strong>Dragon Decisions</strong>. Just 10–15 minutes a day with clear North American English audio.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="login.html">Start Lessons 1–10 Free →</a>
-          <a class="btn btn-outline-light" href="#pricing">View Regional Pricing</a>
-        </div>
-        <div class="trust-row">
-          <span>★ 6 Animal Decoding Strategies</span>
-          <span>★ 100 Interactive Audio Lessons</span>
-          <span>★ Parent Coaching Tips</span>
-          <span>★ 14-Day Money-Back Guarantee</span>
-        </div>
-
-        <div class="demo-box">
-          <div class="demo-label">🐯 Try Tiger Tones Live — Exercise A: The Acoustic Anchor</div>
-          <p style="color:var(--muted);font-size:.9rem;margin-bottom:8px;">Tap each sound card, then tap <strong>Blend Word</strong> to hear how kids unlock words without guessing.</p>
-          <div class="sound-chips" id="heroDemoChips">
-            <button class="sound-chip" data-sound="s">s</button>
-            <button class="sound-chip" data-sound="a">a</button>
-            <button class="sound-chip" data-sound="t">t</button>
-          </div>
-          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
-            <button class="btn btn-accent btn-sm" id="heroBlendBtn">🔊 Blend: "sat"</button>
-            <button class="btn btn-outline btn-sm" id="heroSentenceBtn">Read: "Pat sat at a tap."</button>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill pill-gold">Science of Reading • Structured Literacy • Ages 4–9</span>
+          <h1>Joyful reading adventures built for little ears.</h1>
+          <p class="lead">100 step-by-step phonics lessons across six animal worlds. Tailored for families in <strong>India, Australia, New Zealand &amp; the Pacific</strong> to build confident, fluent readers in 10 minutes a day.</p>
+          <div class="hero-ctas"><a class="btn btn-primary" href="login.html">Start Lessons 1–10 Free →</a><a class="btn btn-outline" href="#worlds">Explore 6 Worlds</a></div>
+          <p class="hero-trust"><span>No card required for Lessons 1–10</span><span aria-hidden="true">•</span><span>Aligned with CBSE/ICSE/IB, InitiaLit &amp; BSLA</span></p>
+          <div class="phonics-widget" id="tiger-tones-widget">
+            <div class="widget-head">
+              <div class="widget-title"><span class="widget-icon" id="widgetSoundIcon"></span><span>Try Tiger Tones Live</span></div>
+              <span class="pill pill-sky" id="live-status-pill" aria-live="polite">Tap a tile to hear</span>
+            </div>
+            <div class="widget-row">
+              <div class="tile-group" role="group" aria-label="Interactive phonics sound tiles">
+                <button type="button" class="phoneme-tile" data-sound="s" data-spoken="s" aria-pressed="false" aria-label="Hear sound s">s<span class="tile-speaker" aria-hidden="true"></span></button>
+                <button type="button" class="phoneme-tile" data-sound="a" data-spoken="a" aria-pressed="false" aria-label="Hear sound a">a<span class="tile-speaker" aria-hidden="true"></span></button>
+                <button type="button" class="phoneme-tile" data-sound="t" data-spoken="t" aria-pressed="false" aria-label="Hear sound t">t<span class="tile-speaker" aria-hidden="true"></span></button>
+              </div>
+              <div class="wave-visualizer" id="wave-visualizer" aria-hidden="true"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>
+              <div class="widget-actions"><button type="button" class="btn btn-sky btn-sm" id="blend-btn">Blend Word</button></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="strategies">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill">100 Structured Lessons · 6 Animal Adventures</span>
-          <h2>The 6 NAES Animal Decoding Strategies</h2>
-          <p>Kids remember strategies when they're playful—and parents love that every stage follows rigorous Science of Reading progression.</p>
-        </div>
-        <div class="grid grid-3" id="stageGrid"></div>
-      </div>
-    </section>
-
-    <section id="pedagogy" class="section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="pill">Clean-Room Synthesis · Est. 2026</span>
-          <h2>3 Signature Exercises Inside Every Lesson</h2>
-          <p>Combining Ontario's 2023 systematic phonics mandate with deep comprehension rigor—never three-cueing or picture guessing.</p>
-        </div>
-        <div class="grid grid-3">
-          <div class="card">
-            <span class="exercise-tag">Exercise A</span>
-            <h3>The Acoustic Anchor</h3>
-            <p>Kids isolate and tap crisp target sounds using clear Canadian English (<code>en-CA</code>) audio before blending them into real words.</p>
-          </div>
-          <div class="card">
-            <span class="exercise-tag">Exercise B</span>
-            <h3>The Cognitive Map</h3>
-            <p>Visual word chains (e.g., <em>sat → pat → tap</em>) build rapid orthographic mapping so kids recognize words automatically.</p>
-          </div>
-          <div class="card">
-            <span class="exercise-tag">Exercise C</span>
-            <h3>The Inquiry Deep-Dive</h3>
-            <p>Decodable fluency sentences (normal &amp; slow echo-read speeds), a family challenge, and a real phonics mastery check.</p>
+        <div class="hero-art-card">
+          <div class="hero-art-stage" id="heroArtStage"></div>
+          <div class="hero-art-caption">
+            <div class="scene-switch" role="group" aria-label="Switch family reading scene">
+              <button type="button" class="scene-btn active" data-scene="heroIndia" aria-pressed="true">India Family</button>
+              <button type="button" class="scene-btn" data-scene="heroOceania" aria-pressed="false">Oceania Family</button>
+            </div>
+            <span class="pill pill-emerald">First 10 Lessons Free</span>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="pricing">
+    <section id="worlds" class="section section-apricot">
       <div class="container">
-        <div class="section-head">
-          <h2>Simple Global Pricing (With Fair Local Rates)</h2>
-          <p>Choose your region below to see local pricing and supported payment options.</p>
-        </div>
-
-        <div class="region-bar" id="regionBar">
-          <button class="region-btn" data-region="GLOBAL"><span class="cc">GL</span> Global (USD)</button>
-          <button class="region-btn" data-region="IN"><span class="cc">IN</span> India (INR)</button>
-          <button class="region-btn" data-region="ID"><span class="cc">ID</span> Indonesia (IDR)</button>
-          <button class="region-btn" data-region="CN"><span class="cc">CN</span> China (CNY)</button>
-          <button class="region-btn" data-region="TR"><span class="cc">TR</span> Turkey (TRY)</button>
-          <button class="region-btn" data-region="EG"><span class="cc">EG</span> Egypt (EGP)</button>
-        </div>
-
-        <div class="grid grid-2" style="max-width:860px;margin:0 auto;">
-          <div class="card price-card">
-            <h3>Starter Free Trial</h3>
-            <div class="price-tag">$0</div>
-            <div class="price-sub">No credit card required</div>
-            <ul class="feature-list">
-              <li>Lessons 1–10 (Tiger Tones Short Vowels)</li>
-              <li>All 3 NAES exercises &amp; parent coaching tips</li>
-              <li>Clear Canadian English audio player</li>
-              <li>Reading streak &amp; progress dashboard</li>
-            </ul>
-            <a class="btn btn-outline btn-block" href="login.html">Start Free Account</a>
-          </div>
-
-          <div class="card price-card featured">
-            <span class="pill pill-gold" style="align-self:flex-start;color:var(--navy);background:var(--gold-soft);">All 100 Lessons · 6 Strategies</span>
-            <h3 id="proTitle">All-Access Reading Pass</h3>
-            <div class="price-tag" id="proPrice">$19/mo</div>
-            <div class="price-sub" id="proSub">Or $99/yr · Cancel anytime</div>
-            <ul class="feature-list">
-              <li>All 100 Lessons (Tiger Tones → Dragon Decisions)</li>
-              <li>Word chains, audio blending &amp; slow echo-reading</li>
-              <li>Decodable sentences &amp; mastery checks</li>
-              <li>Progress tracker across all 6 strategies</li>
-              <li id="proMethods">Visa, Mastercard, Apple Pay, Google Pay, PayPal</li>
-            </ul>
-            <button id="proCheckoutBtn" class="btn btn-gold btn-block" type="button">Unlock All 100 Lessons →</button>
-          </div>
-        </div>
-        <p class="guarantee">🛡️ Protected by our <strong>14-Day Money-Back Guarantee</strong> · Zero ads for kids · Cancel anytime</p>
+        <div class="section-head"><div><h2>Six Animal Decoding Worlds</h2><p>Every child progresses from single sound tapping to joyful, independent chapter-book fluency—zero native emojis, custom 2D storybook mascots.</p></div><a class="btn btn-outline btn-sm" href="dashboard.html">Open Adventure Map →</a></div>
+        <div class="grid grid-3" id="worldsGrid"></div>
       </div>
     </section>
-
-    <section id="payments" class="section-alt">
+    <section id="regions" class="section">
+      <div class="container">
+        <div class="section-head"><div><h2>Tailored for Families in India &amp; Oceania</h2><p>Warm parent coaching notes written for real classrooms and everyday accents—not generic overseas templates.</p></div><span class="pill pill-navy" id="naesSeal"></span></div>
+        <div class="grid grid-2">
+          <article class="card"><span class="pill pill-gold" style="align-self:flex-start;">India • CBSE, ICSE &amp; IB Early Years</span><h3>Phonics Mastery &amp; Everyday Confidence</h3><p>Builds effortless decoding and speaking fluency instead of rote memorization. Every lesson includes practical parent tips for common sound transfers including <strong>/v/ vs /w/</strong>, soft vs dental <strong>/th/</strong>, and crisp short vowels.</p><div class="payment-badges" id="indiaTrustBadges"></div></article>
+          <article class="card"><span class="pill pill-sky" style="align-self:flex-start;">Australia, New Zealand &amp; the Pacific</span><h3>InitiaLit &amp; BSLA Structured Literacy Aligned</h3><p>Complements Australian <strong>InitiaLit</strong> and New Zealand’s <strong>Better Start Literacy Approach (BSLA)</strong>. Includes gentle parent guidance on accent differences (rhotic <em>r</em> and short-vowel shifts) so audio practice feels natural at home.</p><div class="payment-badges" id="oceaniaTrustBadges"></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="section section-apricot">
       <div class="container">
         <div class="section-head">
-          <h2>Local Payment Options Worldwide</h2>
-          <p>Simple, encrypted checkout tailored for families in Canada, the US, and around the world.</p>
+          <div><h2>Simple Regional Pricing</h2><p>Switch your country below—both free trial and full pass display in your exact local currency.</p></div>
+          <div class="region-tablist" role="tablist" aria-label="Choose pricing region" id="regionTabs">
+            <button type="button" role="tab" class="region-tab" data-region="IN" aria-selected="true">India (₹)</button>
+            <button type="button" role="tab" class="region-tab" data-region="AU" aria-selected="false">Australia (A$)</button>
+            <button type="button" role="tab" class="region-tab" data-region="NZ" aria-selected="false">New Zealand (NZ$)</button>
+            <button type="button" role="tab" class="region-tab" data-region="GLOBAL" aria-selected="false">Global ($)</button>
+          </div>
         </div>
-        <div class="grid grid-3">
-          <div class="card"><h3>US, Canada &amp; Global</h3><p>Visa, Mastercard, Apple Pay, Google Pay &amp; PayPal with instant access.</p></div>
-          <div class="card"><h3>India</h3><p>Local INR pricing supporting UPI, Paytm, RuPay &amp; major cards.</p></div>
-          <div class="card"><h3>Indonesia</h3><p>Local IDR pricing supporting QRIS, GoPay, OVO, DANA &amp; cards.</p></div>
-          <div class="card"><h3>China</h3><p>CNY-friendly options supporting Alipay, WeChat Pay &amp; UnionPay.</p></div>
-          <div class="card"><h3>Turkey</h3><p>Local TRY pricing supporting Visa, Mastercard &amp; Troy cards.</p></div>
-          <div class="card"><h3>Egypt</h3><p>Accessible EGP pricing supporting Visa, Mastercard, Meeza &amp; Fawry.</p></div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div><div class="price-header"><h3>Starter Free Trial</h3><span class="pill pill-emerald">No card required</span></div><div class="price-amount"><span class="price-num" id="freePriceNum">₹0</span><span class="price-period">/ forever</span></div><p class="price-annual" id="freeFramework" style="color:var(--muted);">CBSE, ICSE &amp; IB Early Years</p><ul class="feature-list"><li><span class="check-ico"></span><span>Full access to Lessons 1–10 (Tiger Tones)</span></li><li><span class="check-ico"></span><span>Interactive sound tapping &amp; word chains</span></li><li><span class="check-ico"></span><span>Earn your first Tiger Cub collectible sticker</span></li><li><span class="check-ico"></span><span>Zero ads for children</span></li></ul></div>
+            <a class="btn btn-outline btn-block" id="freeTrialBtn" href="login.html">Start ₹0 Free Trial →</a>
+          </article>
+          <article class="pricing-card featured">
+            <div><div class="price-header"><h3 id="proTitle">All-Access Pass — India</h3><span class="pill pill-coral" id="proSavings">Save 50%</span></div><div class="price-amount"><span class="price-num" id="proPriceNum">₹499</span><span class="price-period">/ month</span></div><p class="price-annual" id="proAnnualLine">Or ₹2,999/yr • Cancel anytime</p><p id="proCoaching" style="color:var(--muted);font-size:0.9rem;margin-top:8px;"></p><ul class="feature-list"><li><span class="check-ico"></span><span>All 100 lessons across all 6 Animal Worlds</span></li><li><span class="check-ico"></span><span>6 earnable animal stickers &amp; adventure map</span></li><li><span class="check-ico"></span><span>Audio blending + slow echo-reading mode</span></li><li><span class="check-ico"></span><span>Parent coaching tips &amp; mastery checks</span></li></ul><div class="payment-badges" id="proPaymentBadges"></div></div>
+            <button class="btn btn-primary btn-block" id="proCheckoutBtn" type="button">Unlock All 100 Lessons →</button>
+          </article>
         </div>
+        <p class="guarantee-bar" id="guaranteeBar"><span>14-day money-back guarantee • Cancel anytime in one click • Encrypted local checkout</span></p>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p style="color:#fff;font-weight:700;">NAES Reading — North American English Standard · Est. 2026</p>
-      <div class="footer-links">
-        <a href="#strategies">6 Strategies</a>
-        <a href="#pedagogy">Our Method</a>
-        <a href="#pricing">Pricing</a>
-        <a href="login.html">Student Login</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="mailto:support@naesreading.com">support@naesreading.com</a>
-      </div>
-      <p style="margin-top:8px;">Independent educational program aligned with the Ontario Curriculum (2023) &amp; Science of Reading. Not officially endorsed by or affiliated with the Ontario Ministry of Education.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-text" style="font-size:1.15rem;">StoryPaws</span><span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span></div>
+      <div class="footer-links"><a href="dashboard.html">Adventure Map</a><a href="login.html">Parent Login</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a></div>
     </div>
   </footer>
-
-  <div class="modal-backdrop" id="upgradeModal">
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
-      <button class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
-      <span class="pill" style="margin-bottom:8px;">All-Access Reading Pass</span>
-      <h2 id="modalTitle" style="font-size:1.45rem;margin-bottom:6px;color:var(--navy);">Unlock All 100 Lessons</h2>
-      <p id="modalDesc" style="color:var(--muted);font-size:.93rem;margin-bottom:16px;"></p>
-      <form id="waitlistForm">
-        <div class="form-group">
-          <label for="waitlistEmail">Parent Email (Receive Direct Checkout Link)</label>
-          <input id="waitlistEmail" type="email" placeholder="parent@example.com" required />
-        </div>
-        <button class="btn btn-gold btn-block" type="submit">Send My Upgrade Link →</button>
-      </form>
-      <p id="waitlistMsg" style="display:none;color:var(--green);font-weight:700;margin-top:12px;font-size:.92rem;"></p>
-      <p style="text-align:center;margin-top:14px;font-size:.84rem;color:var(--muted);">
-        Want to try first? <a href="login.html" style="color:var(--accent-blue);font-weight:700;">Start Lessons 1–10 Free</a>
-      </p>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">×</button>
+      <span class="pill pill-coral" style="margin-bottom:8px;">All-Access Pass</span>
+      <h2 id="modalTitle" style="font-size:1.45rem;margin-bottom:6px;">Unlock All 100 Lessons</h2>
+      <p id="modalDesc" style="color:var(--muted);font-size:0.93rem;margin-bottom:14px;"></p>
+      <div class="payment-badges" id="modalBadges" style="margin-bottom:16px;"></div>
+      <form id="waitlistForm"><div class="form-group"><label for="waitlistEmail">Parent Email (Receive Direct Checkout Link)</label><input id="waitlistEmail" type="email" placeholder="you@example.com" required /></div><button class="btn btn-primary btn-block" type="submit">Send My Upgrade Link →</button></form>
+      <p id="waitlistMsg" style="display:none;color:var(--on-emerald-soft);font-weight:700;margin-top:12px;font-size:0.92rem;" aria-live="polite"></p>
     </div>
   </div>
-
-  <script src="config.js"></script>
-  <script src="gatekeeper.js"></script>
-  <script src="lessons-data.js"></script>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="lessons-data.js"></script>
   <script>
-    document.getElementById("menuBtn").onclick = () => document.getElementById("mobileMenu").classList.toggle("open");
-    function speak(text, rate = 0.85) {
-      if (!window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = "en-CA"; u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-    document.querySelectorAll("#heroDemoChips .sound-chip").forEach(btn => {
-      btn.onclick = () => {
-        btn.classList.add("tapped");
-        setTimeout(() => btn.classList.remove("tapped"), 250);
-        speak(btn.dataset.sound, 0.72);
-      };
-    });
-    document.getElementById("heroBlendBtn").onclick = () => speak("sat", 0.85);
-    document.getElementById("heroSentenceBtn").onclick = () => speak("Pat sat at a tap.", 0.88);
-
-    document.getElementById("stageGrid").innerHTML = (window.NAES_STAGES || []).map(s => `
-      <div class="card strategy-card ${s.cls}">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="animal-icon">${s.icon}</span>
-          <span class="pill" style="margin:0;">${s.range}</span>
-        </div>
-        <h3>${s.title}</h3>
-        <p>${s.desc}</p>
-        <div style="margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:.78rem;font-weight:700;color:var(--muted);">${s.ages}</span>
-          <a class="btn btn-outline btn-sm" href="dashboard.html#stage-${s.id}">Explore →</a>
-        </div>
-      </div>
-    `).join("");
-
-    let currentRegionCfg = window.NAES_CONFIG.checkout.regional.GLOBAL;
-    function applyRegion(code) {
-      const cfg = window.NAES_CONFIG.checkout.regional[code] || window.NAES_CONFIG.checkout.regional.GLOBAL;
-      currentRegionCfg = cfg;
-      window.NAES_GATEKEEPER.setRegion(code);
-      document.querySelectorAll(".region-btn").forEach(b => b.classList.toggle("active", b.dataset.region === code));
-      document.getElementById("proTitle").textContent = "All-Access Pass — " + cfg.label;
-      document.getElementById("proPrice").textContent = cfg.price;
-      document.getElementById("proSub").textContent = "Or " + cfg.annual + " · Instant access";
-      document.getElementById("proMethods").textContent = cfg.methods;
-    }
-    document.querySelectorAll(".region-btn").forEach(btn => btn.addEventListener("click", () => applyRegion(btn.dataset.region)));
-    applyRegion(window.NAES_GATEKEEPER.getRegion());
-
-    const modal = document.getElementById("upgradeModal");
-    document.getElementById("proCheckoutBtn").onclick = () => {
-      if (currentRegionCfg.url && !currentRegionCfg.url.includes("YOUR-")) {
-        window.open(currentRegionCfg.url, "_blank", "noopener");
-      } else {
-        document.getElementById("modalTitle").textContent = "Unlock All 100 Lessons (" + currentRegionCfg.price + ")";
-        document.getElementById("modalDesc").textContent = "Enter your email to reserve your " + currentRegionCfg.label + " rate and receive your direct checkout link (" + currentRegionCfg.methods + ").";
-        document.getElementById("waitlistMsg").style.display = "none";
-        modal.classList.add("open");
+    (function () {
+      var A = window.STORYPAWS_ASSETS, G = window.STORYPAWS_GATEKEEPER, C = window.STORYPAWS_CONFIG;
+      document.getElementById("brandPaw").innerHTML = A.icons.paw;
+      document.getElementById("widgetSoundIcon").innerHTML = A.icons.sound;
+      document.getElementById("menuBtn").innerHTML = A.icons.menu;
+      document.getElementById("naesSeal").innerHTML = A.icons.shield + " <span>" + C.standardBadge + "</span>";
+      document.querySelectorAll(".check-ico").forEach(function (el) { el.innerHTML = A.icons.check; });
+      document.querySelectorAll(".tile-speaker").forEach(function (el) { el.innerHTML = A.icons.sound; });
+      document.getElementById("guaranteeBar").insertAdjacentHTML("afterbegin", A.icons.shield);
+      document.getElementById("indiaTrustBadges").innerHTML = A.renderPaymentBadges(["upi", "gpay", "phonepe", "paytm", "rupay"]);
+      document.getElementById("oceaniaTrustBadges").innerHTML = A.renderPaymentBadges(["payid", "applePay", "googlePay", "afterpay", "zip"]);
+      var menuBtn = document.getElementById("menuBtn"), mobileMenu = document.getElementById("mobileMenu");
+      function setMenuOpen(isOpen) { mobileMenu.classList.toggle("open", isOpen); menuBtn.setAttribute("aria-expanded", String(isOpen)); menuBtn.innerHTML = isOpen ? A.icons.close : A.icons.menu; menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }
+      menuBtn.addEventListener("click", function () { setMenuOpen(!mobileMenu.classList.contains("open")); });
+      mobileMenu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenuOpen(false); }); });
+      window.addEventListener("resize", function () { if (window.innerWidth > 820 && mobileMenu.classList.contains("open")) setMenuOpen(false); });
+      function speak(text, rate) {
+        if (!window.speechSynthesis) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", "SpeechSynthesis not supported"); return; }
+        try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate || 0.86; u.onerror = function (err) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", err.error || "utterance-error"); }; window.speechSynthesis.speak(u); } catch (err) { if (window.STORYPAWS_MONITOR) window.STORYPAWS_MONITOR.trackAudioError("hero-demo", err); }
       }
-    };
-    document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
-    document.getElementById("waitlistForm").onsubmit = (e) => {
-      e.preventDefault();
-      window.NAES_GATEKEEPER.saveWaitlist(document.getElementById("waitlistEmail").value, window.NAES_GATEKEEPER.getRegion());
-      const msg = document.getElementById("waitlistMsg");
-      msg.textContent = "✓ Saved! Start Lessons 1–10 free right now while we send your checkout link.";
-      msg.style.display = "block";
-    };
+      var tiles = Array.prototype.slice.call(document.querySelectorAll(".phoneme-tile")), wave = document.getElementById("wave-visualizer"), statusPill = document.getElementById("live-status-pill"), blendBtn = document.getElementById("blend-btn"), waveTimer = null;
+      function activateTile(btn, label) { tiles.forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-pressed", "false"); }); btn.classList.add("active"); btn.setAttribute("aria-pressed", "true"); wave.classList.add("is-playing"); statusPill.textContent = "Playing /" + label + "/"; clearTimeout(waveTimer); waveTimer = setTimeout(function () { wave.classList.remove("is-playing"); }, 900); }
+      tiles.forEach(function (btn) { btn.addEventListener("click", function () { activateTile(btn, btn.getAttribute("data-sound")); speak(btn.getAttribute("data-spoken"), 0.72); }); });
+      blendBtn.addEventListener("click", function () { var idx = 0; function step() { if (idx < tiles.length) { var t = tiles[idx++]; activateTile(t, t.getAttribute("data-sound")); speak(t.getAttribute("data-spoken"), 0.75); setTimeout(step, 420); } else { wave.classList.add("is-playing"); statusPill.textContent = 'Blended: "sat"!'; speak("sat", 0.85); clearTimeout(waveTimer); waveTimer = setTimeout(function () { wave.classList.remove("is-playing"); }, 950); } } step(); });
+      var badgeClasses = { coral: "pill-coral", sky: "pill-sky", emerald: "pill-emerald", gold: "pill-gold" };
+      document.getElementById("worldsGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) { return '<article class="card world-card"><div class="world-head"><div class="mascot-box">' + A.mascots[w.mascotKey] + '</div><div><span class="pill ' + badgeClasses[w.badgeBg] + '" style="margin-bottom:6px;">' + w.range + ' • ' + w.ages + '</span><h3>' + w.title + '</h3></div></div><p>' + w.desc + '</p><div style="margin-top:auto;padding-top:6px;"><a class="btn btn-outline btn-sm" href="dashboard.html#world-' + w.id + '">Preview World →</a></div></article>'; }).join("");
+      var heroStage = document.getElementById("heroArtStage"), sceneBtns = document.querySelectorAll(".scene-btn");
+      function setHeroScene(key) { heroStage.innerHTML = A.heroes[key] || A.heroes.heroIndia; sceneBtns.forEach(function (b) { var active = b.getAttribute("data-scene") === key; b.classList.toggle("active", active); b.setAttribute("aria-pressed", String(active)); }); }
+      sceneBtns.forEach(function (b) { b.addEventListener("click", function () { setHeroScene(b.getAttribute("data-scene")); }); });
+      var currentCfg = C.checkout.regional.IN, regionTabs = document.querySelectorAll(".region-tab");
+      function applyRegion(code) {
+        var cfg = C.checkout.regional[code] || C.checkout.regional.IN; currentCfg = cfg; G.setRegion(cfg.code);
+        regionTabs.forEach(function (t) { var active = t.getAttribute("data-region") === cfg.code; t.classList.toggle("active", active); t.setAttribute("aria-selected", String(active)); });
+        document.getElementById("freePriceNum").textContent = cfg.freePrice; document.getElementById("freeFramework").textContent = cfg.framework; document.getElementById("freeTrialBtn").textContent = "Start " + cfg.freePrice + " Free Trial →";
+        document.getElementById("proTitle").textContent = "All-Access Pass — " + cfg.name; document.getElementById("proSavings").textContent = cfg.savings; document.getElementById("proPriceNum").textContent = cfg.monthlyAmount; document.getElementById("proAnnualLine").textContent = "Or " + cfg.annual + " • Cancel anytime"; document.getElementById("proCoaching").textContent = cfg.coachingNote; document.getElementById("proPaymentBadges").innerHTML = A.renderPaymentBadges(cfg.badges);
+        setHeroScene(cfg.heroKey);
+      }
+      regionTabs.forEach(function (t) { t.addEventListener("click", function () { applyRegion(t.getAttribute("data-region")); }); });
+      applyRegion(G.getRegion());
+      var modal = document.getElementById("upgradeModal"), closeModalBtn = document.getElementById("closeModalBtn"), lastFocused = null;
+      function closeModal() { modal.classList.remove("open"); if (lastFocused) lastFocused.focus(); }
+      document.getElementById("proCheckoutBtn").addEventListener("click", function () {
+        if (currentCfg.url && currentCfg.url.indexOf("YOUR-") === -1) { window.open(currentCfg.url, "_blank", "noopener"); return; }
+        lastFocused = document.activeElement; document.getElementById("modalTitle").textContent = "Unlock All 100 Lessons (" + currentCfg.price + ")"; document.getElementById("modalDesc").textContent = "Enter your email to reserve your " + currentCfg.name + " rate and receive your direct checkout link (" + currentCfg.paymentText + ")."; document.getElementById("modalBadges").innerHTML = A.renderPaymentBadges(currentCfg.badges); document.getElementById("waitlistMsg").style.display = "none"; modal.classList.add("open"); document.getElementById("waitlistEmail").focus();
+      });
+      closeModalBtn.addEventListener("click", closeModal); modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+      document.getElementById("waitlistForm").addEventListener("submit", function (e) { e.preventDefault(); G.saveWaitlist(document.getElementById("waitlistEmail").value, currentCfg.code); var msg = document.getElementById("waitlistMsg"); msg.textContent = "Saved! Start Lessons 1–10 free right now while we send your checkout link."; msg.style.display = "block"; });
+    })();
   </script>
 </body>
 </html>

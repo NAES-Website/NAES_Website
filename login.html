@@ -2,65 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Login — NAES Reading</title><link rel="stylesheet" href="styles.css" />
+  <title>Parent Login — StoryPaws</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html"><span class="seal">N</span><span>NAES Reading<small>North American English Standard</small></span></a>
-      <nav class="nav-links"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a></nav>
-    </div>
-  </header>
-  <main class="container">
-    <div class="card form-card" style="border-top:4px solid var(--gold);">
-      <span class="pill" style="margin-bottom:10px;">🐯 Lessons 1–10 Free · No Card Needed</span>
-      <h1 style="font-size:1.55rem;margin-bottom:6px;color:var(--navy);">Start Your Child's Reading Adventure</h1>
-      <p style="color:var(--muted);font-size:.93rem;margin-bottom:20px;">Enter a student first name and parent email to open all 6 animal decoding adventures and track daily reading streaks.</p>
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="studentName">Student First Name</label>
-          <input id="studentName" type="text" placeholder="e.g., Maya" required />
-        </div>
-        <div class="form-group">
-          <label for="parentEmail">Parent / Guardian Email</label>
-          <input id="parentEmail" type="email" placeholder="parent@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="regionSelect">Country / Currency Region</label>
-          <select id="regionSelect">
-            <option value="GLOBAL">Global (USD — Visa, MC, Apple Pay, PayPal)</option>
-            <option value="IN">India (INR — UPI, Paytm, RuPay, Card)</option>
-            <option value="ID">Indonesia (IDR — QRIS, GoPay, OVO, DANA)</option>
-            <option value="CN">China (CNY — Alipay, WeChat Pay, UnionPay)</option>
-            <option value="TR">Turkey (TRY — Visa, MC, Troy)</option>
-            <option value="EG">Egypt (EGP — Visa, MC, Meeza, Fawry)</option>
-          </select>
-        </div>
-        <button class="btn btn-gold btn-block" type="submit">Open My Reading Dashboard →</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark" id="brandPaw"></span><span><span class="brand-text">StoryPaws</span><span class="brand-sub">Science of Reading • Ages 4–9</span></span></a><div class="header-actions"><a class="btn btn-outline btn-sm" href="index.html">← Back Home</a></div></div></header>
+  <main id="main" class="container">
+    <div class="card form-card">
+      <span class="pill pill-emerald" style="align-self:flex-start;">Lessons 1–10 Free • No Card Required</span>
+      <h1 style="font-size:1.75rem;color:var(--navy);">Start Your Child's Reading Adventure</h1>
+      <p style="color:var(--muted);font-size:0.95rem;">Enter a student first name and parent email to open the 6-World Adventure Map and save stickers and reading streaks.</p>
+      <form id="loginForm" autocomplete="on">
+        <div class="form-group"><label for="studentName">Student First Name</label><input id="studentName" name="studentName" type="text" placeholder="Enter student's first name" required /></div>
+        <div class="form-group"><label for="parentEmail">Parent or Guardian Email</label><input id="parentEmail" name="parentEmail" type="email" placeholder="you@example.com" required /></div>
+        <div class="form-group"><label for="regionSelect">Country &amp; Curriculum Region</label><select id="regionSelect" name="region"><option value="IN">India (INR — CBSE/ICSE/IB • UPI, GPay, PhonePe, Paytm, RuPay)</option><option value="AU">Australia (AUD — InitiaLit • PayID, Apple Pay, Afterpay, Zip)</option><option value="NZ">New Zealand (NZD — BSLA • PayID, Apple Pay, Afterpay, Zip)</option><option value="GLOBAL">Global (USD — Visa, Mastercard, Apple Pay, Google Pay, PayPal)</option></select></div>
+        <button class="btn btn-primary btn-block" type="submit">Open 6-World Adventure Map →</button>
       </form>
-      <p style="text-align:center;font-size:.82rem;color:var(--muted);margin-top:16px;">Zero ads for kids · Protected by our <a href="privacy.html" style="color:var(--accent-blue);font-weight:700;">Privacy Policy</a>.</p>
+      <p style="text-align:center;font-size:0.84rem;color:var(--muted);">Zero ads for kids • Protected by our <a href="privacy.html" style="color:var(--sky);font-weight:700;text-decoration:underline;">Privacy Policy</a></p>
     </div>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@naesreading.com">support@naesreading.com</a></div>
-      <p>© 2026 NAES Reading</p>
-    </div>
-  </footer>
-  <script src="config.js"></script><script src="gatekeeper.js"></script>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="brand-text" style="font-size:1.1rem;">StoryPaws</span><span class="pill pill-navy">Backed by the NAES Structured Literacy Standard</span></div><div class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a></div></div></footer>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script>
   <script>
-    const existing = window.NAES_GATEKEEPER.getUser();
-    if (existing) {
-      document.getElementById("studentName").value = existing.name || "";
-      document.getElementById("parentEmail").value = existing.email || "";
-    }
-    document.getElementById("regionSelect").value = window.NAES_GATEKEEPER.getRegion();
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      window.NAES_GATEKEEPER.setRegion(document.getElementById("regionSelect").value);
-      window.NAES_GATEKEEPER.login(document.getElementById("studentName").value, document.getElementById("parentEmail").value);
-      window.location.href = "dashboard.html";
-    });
+    (function () {
+      var G = window.STORYPAWS_GATEKEEPER; document.getElementById("brandPaw").innerHTML = window.STORYPAWS_ASSETS.icons.paw;
+      var existing = G.getUser(); if (existing) { document.getElementById("studentName").value = existing.name || ""; document.getElementById("parentEmail").value = existing.email || ""; }
+      document.getElementById("regionSelect").value = G.getRegion();
+      document.getElementById("loginForm").addEventListener("submit", function (e) { e.preventDefault(); var name = document.getElementById("studentName").value.trim(), email = document.getElementById("parentEmail").value.trim(); if (!name || !email) return; G.setRegion(document.getElementById("regionSelect").value); G.login(name, email); window.location.href = "dashboard.html"; });
+    })();
   </script>
 </body>
 </html>

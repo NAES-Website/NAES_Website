@@ -1,28 +1,21 @@
-// =========================================================================
-// NAES Complete 100-Lesson Curriculum (v3)
-// Built from NAES_Methodology_Guide.md, TVDSB 2025 Literacy Block Framework,
-// PRIM Strategy Progression, and NAES 6 Animal Decoding Strategies.
-// =========================================================================
-window.NAES_STAGES = [
-  { id: 1, icon: "🐯", title: "Tiger Tones", range: "Lessons 1–20", ages: "Ages 4–6", cls: "s1", desc: "Sound tapping, short vowels & CVC blending (The Acoustic Anchor)." },
-  { id: 2, icon: "🐘", title: "Elephant Echoes", range: "Lessons 21–35", ages: "Ages 5–6", cls: "s2", desc: "Rhyming word families & rapid onset-rime echo reading." },
-  { id: 3, icon: "🐒", title: "Monkey Morphs", range: "Lessons 36–55", ages: "Ages 5–8", cls: "s3", desc: "Peeling off prefixes & suffixes (-ing, -ed, un-, re-, dis-)." },
-  { id: 4, icon: "🦚", title: "Peacock Pitches", range: "Lessons 56–75", ages: "Ages 6–8", cls: "s4", desc: "Vowel Alert, Silent-e, vowel teams, Pushy R & soft c/g." },
-  { id: 5, icon: "🐼", title: "Panda Puzzles", range: "Lessons 76–90", ages: "Ages 6–9", cls: "s5", desc: "I SPY compound words, embedded chunks & syllable breaks." },
-  { id: 6, icon: "🐉", title: "Dragon Decisions", range: "Lessons 91–100", ages: "Ages 7–9", cls: "s6", desc: "Select & Defend strategies across fluent passages & mastery." }
+window.STORYPAWS_WORLDS = [
+  { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", ages: "Ages 4–6", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Sound tapping, short vowels, digraphs & blends (The Acoustic Anchor)." },
+  { id: 2, mascotKey: "elephant", title: "Elephant Echoes", range: "Lessons 21–35", ages: "Ages 5–6", cls: "w2", badgeBg: "sky", milestone: 35, desc: "Rhyming word families & rapid onset-rime echo reading." },
+  { id: 3, mascotKey: "monkey", title: "Monkey Morphs", range: "Lessons 36–55", ages: "Ages 5–8", cls: "w3", badgeBg: "emerald", milestone: 55, desc: "Peeling off prefixes & suffixes (-ing, -ed, un-, re-, dis-)." },
+  { id: 4, mascotKey: "peacock", title: "Peacock Pitches", range: "Lessons 56–75", ages: "Ages 6–8", cls: "w4", badgeBg: "gold", milestone: 75, desc: "Silent-e, vowel teams, Pushy R, Lagging L & soft c/g rules." },
+  { id: 5, mascotKey: "panda", title: "Panda Puzzles", range: "Lessons 76–90", ages: "Ages 6–9", cls: "w5", badgeBg: "emerald", milestone: 90, desc: "I SPY compound words, embedded chunks & multi-syllable splits." },
+  { id: 6, mascotKey: "dragon", title: "Dragon Decisions", range: "Lessons 91–100", ages: "Ages 7–9", cls: "w6", badgeBg: "coral", milestone: 100, desc: "Select & defend decoding strategies for independent fluency." }
 ];
-
-const STRATEGY_TIPS = {
-  1: "🐯 Tiger Tones: Tap one finger on the desk for each crisp sound, then slide your finger smoothly to blend the word. Never add 'uh' after consonants!",
-  2: "🐘 Elephant Echoes: Chant the rhyming ending together like an echo, then swap only the first sound so your child builds automatic speed.",
-  3: "🐒 Monkey Morphs: Ask your child to 'peel off' the prefix or suffix first, read the root word, and snap the pieces back together.",
-  4: "🦚 Peacock Pitches: Spot the tricky vowel or letter team BEFORE reading. Ask: 'Is this vowel short, long, or controlled by a Pushy R?'",
-  5: "🐼 Panda Puzzles: Play 'I SPY' — cover part of a big word to spy a smaller word hiding inside, then put both chunks together.",
-  6: "🐉 Dragon Decisions: Let your child choose WHICH animal strategy solves the hardest word, then ask them to explain why it worked!"
+window.NAES_STAGES = window.STORYPAWS_WORLDS;
+var STRATEGY_TIPS = {
+  1: { base: "Tiger Tones: Tap one finger for each crisp sound, then slide smoothly to blend. Avoid adding 'uh' after consonants (say /t/, not 'tuh').", IN: "India tip: Watch for crisp short vowels (/æ/ in sat vs /e/ in set) and keep /v/ (top teeth on lip) distinct from /w/ (rounded lips).", OCEANIA: "AU/NZ tip: The audio model uses North American English. Chat briefly about gentle short-vowel shifts (e.g., pin/pen in NZ English) while keeping the phoneme sequence the same." },
+  2: { base: "Elephant Echoes: Chant the rhyming ending together like an echo, then swap just the starting sound for faster word decoding.", IN: "India tip: Clap the rhythm of each rhyming word family so children build smooth English cadence instead of memorizing spellings by rote.", OCEANIA: "AU/NZ tip: Pairs seamlessly with InitiaLit and BSLA onset-rime warmups—have your child echo two extra rhyming words from home!" },
+  3: { base: "Monkey Morphs: Ask your child to peel off the prefix or suffix first, read the root word, and snap the pieces back together.", IN: "India tip: Great boost for CBSE/ICSE/IB spelling confidence—knowing prefixes like un-/re- helps kids decode unfamiliar textbook words.", OCEANIA: "AU/NZ tip: Connect affixes to everyday speech (e.g., unpacked, joyful) to strengthen both reading accuracy and writing vocabulary." },
+  4: { base: "Peacock Pitches: Spot the vowel team or silent-e BEFORE reading. Ask: 'Is this vowel short, long, or changed by a Pushy R?'", IN: "India tip: Notice how /th/ gently touches the tongue tip between the teeth (as in this/thin), rather than a hard dental /t/ or /d/.", OCEANIA: "AU/NZ tip: North American audio pronounces the 'r' in ar/or/er/ir/ur (rhotic r). Remind AU/NZ kids both accents are valid—the letters stay the same!" },
+  5: { base: "Panda Puzzles: Play 'I SPY'—cover half of a long word to spy a smaller familiar word hiding inside, then blend both chunks.", IN: "India tip: Splitting longer words into chunks removes overwhelm during Grade 2–3 school reading checks.", OCEANIA: "AU/NZ tip: Matches Structured Literacy syllable division routines taught across Australian and Kiwi early-years classrooms." },
+  6: { base: "Dragon Decisions: Let your child pick WHICH animal strategy unlocks a tricky word, then ask them to explain why it worked!", IN: "India tip: Celebrate fluent, expressive reading—read each passage twice: once for accuracy, once like a storyteller.", OCEANIA: "AU/NZ tip: Praise self-correction and strategy choice—the hallmark of an independent reader." }
 };
-
-const RAW_LESSONS = [
-  // Stage 1: Tiger Tones (1-20) — Sound Tapping & CVC
+var RAW_LESSONS = [
   [1,1,"Short /a/ Sound Tapping",["s","a","t","p"],["sat","pat","tap","sap","at","as"],"Pat sat at a tap."],
   [2,1,"Building with /m/ & /n/",["m","n","a","t"],["mat","man","pan","nap","tan","am"],"Sam taps a pan on a mat."],
   [3,1,"Short /i/ Introduction",["i","p","t","s"],["sit","pit","tip","sip","pin","tin"],"Tim sits at a tin pit."],
@@ -43,8 +36,6 @@ const RAW_LESSONS = [
   [18,1,"Final Blends: -nd, -nt, -st",["-nd","-nt","-st"],["hand","land","tent","mint","best","fast"],"The best tent stands on land."],
   [19,1,"Glued Sounds -ng & -nk",["-ng","-nk"],["ring","sing","song","bank","pink","sink"],"Sing a song by the pink tank."],
   [20,1,"Tiger Tones Mastery Check",["CVC","blends"],["cat","bed","ship","frog","lamp","ring"],"The frog jumped near the red lamp."],
-
-  // Stage 2: Elephant Echoes (21-35) — Rhyming Word Families
   [21,2,"-at Echo Family",["-at","c","h","m","r"],["cat","hat","mat","rat","bat","sat"],"The fat cat sat on a flat mat."],
   [22,2,"-an Echo Family",["-an","c","f","m","p"],["can","fan","man","pan","ran","van"],"Dan ran to the man in the van."],
   [23,2,"-ap & -ag Families",["-ap","-ag"],["cap","map","nap","bag","tag","wag"],"Tap the map and grab the bag."],
@@ -60,8 +51,6 @@ const RAW_LESSONS = [
   [33,2,"-ut & -ub Families",["-ut","-ub"],["cut","hut","nut","cub","rub","tub"],"The cub sits in the warm tub."],
   [34,2,"-all & -ell Echoes",["-all","-ell"],["ball","call","tall","bell","sell","well"],"Call Jill to ring the tall bell."],
   [35,2,"Elephant Echoes Fluency",["rhyme","echo"],["hat","pen","pig","mop","bug","bell"],"The big pig rang the red bell."],
-
-  // Stage 3: Monkey Morphs (36-55) — Peeling Off Affixes & Morphology
   [36,3,"Peel Off: -s & -es Plurals",["-s","-es"],["cats","dogs","boxes","dishes","wishes","buses"],"Three boxes held six red dishes."],
   [37,3,"Peel Off: -ing Action",["-ing"],["jumping","helping","singing","playing","reading","cooking"],"She is jumping and singing outside."],
   [38,3,"Peel Off: -ed Past Tense",["-ed"],["jumped","helped","painted","played","walked","cleaned"],"We painted and cleaned the room."],
@@ -82,8 +71,6 @@ const RAW_LESSONS = [
   [53,3,"Peel Off: Change y to i",["y->i","-es"],["babies","cities","stories","happiest","tries","cried"],"We read three happy stories today."],
   [54,3,"Double Affix Challenge",["un-","-ing"],["unhelpful","replaying","unkindly","resetting","disliking","rebuilt"],"They were replaying the game happily."],
   [55,3,"Monkey Morphs Mastery Check",["affix","root"],["unpacked","thankful","rebuilding","slowly","careless","cities"],"She slowly unpacked the thankful note."],
-
-  // Stage 4: Peacock Pitches (56-75) — Vowel Alert, Pushy R & Soft C/G
   [56,4,"Silent-e: a_e (Long a)",["a_e"],["cake","make","lake","name","game","tape"],"Kate baked a cake by the lake."],
   [57,4,"Silent-e: i_e (Long i)",["i_e"],["bike","hike","kite","time","five","line"],"Mike likes to ride his bike."],
   [58,4,"Silent-e: o_e & u_e",["o_e","u_e"],["home","bone","hope","cute","cube","tune"],"June hummed a cute tune home."],
@@ -104,8 +91,6 @@ const RAW_LESSONS = [
   [73,4,"Soft C Alert (ce, ci, cy)",["ce","ci"],["city","face","rice","nice","circle","pencil"],"Draw a nice circle with a pencil."],
   [74,4,"Soft G Alert (ge, gi, gy)",["ge","gi"],["page","cage","giant","magic","gentle","giraffe"],"Turn the page to see the giraffe."],
   [75,4,"Peacock Pitches Mastery Check",["vowel","alert"],["shine","train","storm","circle","giant","school"],"The giant train shined after the storm."],
-
-  // Stage 5: Panda Puzzles (76-90) — I SPY Compound & Embedded Words
   [76,5,"I SPY: Simple Compounds",["sun+shine"],["sunshine","football","cupcake","mailbox","raindrop","bedtime"],"The sunshine lit up the mailbox."],
   [77,5,"I SPY: School Compounds",["class+room"],["classroom","notebook","backpack","homework","bookmark","playground"],"My notebook is inside my backpack."],
   [78,5,"I SPY: Nature Compounds",["camp+fire"],["campfire","waterfall","starlight","seashore","sunflower","snowflake"],"We watched snowflakes in the starlight."],
@@ -117,59 +102,39 @@ const RAW_LESSONS = [
   [84,5,"Final Stable -ble, -dle, -tle",["-ble","-dle"],["bubble","puzzle","turtle","bottle","little","middle"],"The little turtle swam in the middle."],
   [85,5,"Silent Letters: kn, wr, mb",["kn","wr","mb"],["knee","know","wrap","write","lamb","comb"],"Write a note before you wrap it."],
   [86,5,"Contractions (-n't, -'s, -'ll)",["contraction"],["can't","don't","it's","we'll","she's","didn't"],"We'll read today so we don't forget."],
-  [87,5,"Possessives & Tricky Plurals",["'s"],["Maya's","dog's","children","people","women","teeth"],"The children read Maya's new story."],
+  [87,5,"Possessives & Tricky Plurals",["'s"],["Aarav's","dog's","children","people","women","teeth"],"The children read Aarav's new story."],
   [88,5,"Homophones (Sound-Alikes)",["pair/pear"],["see","sea","to","two","right","write"],"Write two sentences by the blue sea."],
   [89,5,"3-Syllable Word Detective",["3-syll"],["butterfly","elephant","tomorrow","remember","umbrella","calendar"],"Tomorrow the elephant sees a butterfly."],
   [90,5,"Panda Puzzles Mastery Check",["I SPY"],["backpack","butterfly","wonderful","remember","sunshine","classroom"],"Remember to bring your wonderful notebook."],
-
-  // Stage 6: Dragon Decisions (91-100) — Select & Defend + Fluency Mastery
   [91,6,"Select & Defend: Animal Mix 1",["tiger","morph"],["unplugged","jumping","starlight","gentle","teacher","cricket"],"The teacher smiled at the gentle cricket."],
   [92,6,"Select & Defend: Animal Mix 2",["echo","alert"],["preview","brighter","snowstorm","pancake","careful","giraffe"],"A careful giraffe watched the snowstorm."],
   [93,6,"Academic Vocab: Predict & Compare",["inquiry"],["predict","compare","explain","measure","observe","discover"],"Observe the leaves and compare their shapes."],
   [94,6,"Academic Vocab: Science Words",["morph","syll"],["energy","habitat","planet","weather","balance","climate"],"Each planet has a unique climate and weather."],
   [95,6,"Fluency: Smooth Expression",["prosody"],["whisper","excited","curious","suddenly","quietly","proudly"],"She whispered quietly, then smiled proudly."],
-  [96,6,"Fluency Passage: Maple Forest",["Canada","fluency"],["Canada","maple","forest","autumn","golden","breeze"],"Golden maple leaves danced in the crisp autumn breeze across Canada."],
-  [97,6,"Fluency Passage: Northern Lights",["fluency","alert"],["northern","lights","shimmer","emerald","horizon","wonder"],"Emerald lights shimmered high above the quiet northern horizon."],
+  [96,6,"Fluency Passage: Coastal Journey",["fluency","ocean"],["ocean","harbour","island","autumn","golden","breeze"],"Golden waves shimmered in the warm breeze across the island harbour."],
+  [97,6,"Fluency Passage: Night Sky",["fluency","alert"],["southern","lights","shimmer","emerald","horizon","wonder"],"Emerald lights shimmered high above the quiet southern horizon."],
   [98,6,"Fluency Passage: Young Inventor",["inquiry","morph"],["inventor","creative","problem","solution","rebuild","achieve"],"Every creative inventor tests an idea, learns, and rebuilds."],
-  [99,6,"Comprehensive Strategy Review",["all 6"],["Tiger","Elephant","Monkey","Peacock","Panda","Dragon"],"You now command all six NAES strategies to decode any word!"],
-  [100,6,"Graduation: Master Reader! 🎓",["100%","mastery"],["confident","fluent","curious","reader","scholar","leader"],"Congratulations! You completed all 100 NAES lessons and are a confident reader!"]
+  [99,6,"Comprehensive Strategy Review",["all 6"],["Tiger","Elephant","Monkey","Peacock","Panda","Dragon"],"You now command all six StoryPaws strategies to decode any word!"],
+  [100,6,"Graduation: Master Reader!",["100%","mastery"],["confident","fluent","curious","reader","scholar","leader"],"Congratulations! You completed all 100 StoryPaws lessons and are a confident reader!"]
 ];
-
 function getDistractors(idx, answerWord, targetSounds) {
-  const candidates = [];
-  for (let step = 1; step <= 24; step++) {
-    const neighbor = RAW_LESSONS[(idx + step * 3) % RAW_LESSONS.length];
-    const w = neighbor[4][step % neighbor[4].length];
-    const low = w.toLowerCase();
-    const cleaned = (targetSounds[0] || "").replace(/[^a-z]/gi, "").toLowerCase();
-    const sharesPrimary = cleaned.length >= 1 && cleaned.length <= 3 && low.includes(cleaned);
-    if (low !== answerWord.toLowerCase() && !sharesPrimary && !candidates.includes(w)) {
-      candidates.push(w);
-    }
+  var candidates = [];
+  for (var step = 1; step <= 24; step++) {
+    var neighbor = RAW_LESSONS[(idx + step * 3) % RAW_LESSONS.length];
+    var w = neighbor[4][step % neighbor[4].length];
+    var low = w.toLowerCase();
+    var cleaned = (targetSounds[0] || "").replace(/[^a-z]/gi, "").toLowerCase();
+    var sharesPrimary = cleaned.length >= 1 && cleaned.length <= 3 && low.indexOf(cleaned) >= 0;
+    if (low !== answerWord.toLowerCase() && !sharesPrimary && candidates.indexOf(w) < 0) candidates.push(w);
     if (candidates.length === 3) break;
   }
   return candidates;
 }
-
-window.NAES_LESSONS = RAW_LESSONS.map(([id, stage, title, sounds, words, sentence], idx) => {
-  const answer = words[0];
-  const distractors = getDistractors(idx, answer, sounds);
-  const options = [answer, ...distractors];
-  for (let i = options.length - 1; i > 0; i--) {
-    const j = (id * 13 + i * 7) % (i + 1);
-    const tmp = options[i]; options[i] = options[j]; options[j] = tmp;
-  }
-  const st = window.NAES_STAGES.find(s => s.id === stage);
-  return {
-    id, stage, strategyName: st.title, strategyIcon: st.icon,
-    title, sounds, words, sentence,
-    wordChain: words.slice(0, 3),
-    parentTip: STRATEGY_TIPS[stage],
-    challenge: `Read "${words.slice(0, 3).join(", ")}" together, then ask your child to point out which word in the sentence uses the ${st.title} pattern ("${sounds[0]}").`,
-    quiz: {
-      question: `Which word uses today's ${st.title} pattern (${sounds[0]})?`,
-      options,
-      answer
-    }
-  };
+window.STORYPAWS_LESSONS = RAW_LESSONS.map(function (row, idx) {
+  var id = row[0], stage = row[1], title = row[2], sounds = row[3], words = row[4], sentence = row[5], answer = words[0];
+  var options = [answer].concat(getDistractors(idx, answer, sounds));
+  for (var i = options.length - 1; i > 0; i--) { var j = (id * 13 + i * 7) % (i + 1), tmp = options[i]; options[i] = options[j]; options[j] = tmp; }
+  var world = window.STORYPAWS_WORLDS.filter(function (s) { return s.id === stage; })[0], tips = STRATEGY_TIPS[stage];
+  return { id: id, stage: stage, strategyName: world.title, mascotKey: world.mascotKey, title: title, sounds: sounds, words: words, sentence: sentence, wordChain: words.slice(0, 3), parentTip: tips.base, tipIndia: tips.IN, tipOceania: tips.OCEANIA, challenge: 'Read "' + words.slice(0, 3).join(", ") + '" together, then ask your child to spot which word in the sentence uses today\'s ' + world.title + ' pattern ("' + sounds[0] + '").', quiz: { question: "Which word uses today's " + world.title + " pattern (" + sounds[0] + ")?", options: options, answer: answer } };
 });
+window.NAES_LESSONS = window.STORYPAWS_LESSONS;
