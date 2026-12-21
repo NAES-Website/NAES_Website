@@ -32,7 +32,11 @@
       streakDays: 0,
       lastStudyDate: null,
       lastLessonId: 1,
-      totalMinutes: 0
+      totalMinutes: 0,
+      weeklyGoalMinutes: 40,
+      weeklyMinutes: 0,
+      weeklyLessons: 0,
+      weeklyKey: null
     };
   }
 
@@ -65,6 +69,10 @@
     base.lastStudyDate = c.lastStudyDate || null;
     base.lastLessonId = Number(c.lastLessonId || 1);
     base.totalMinutes = Number(c.totalMinutes || 0);
+    base.weeklyGoalMinutes = Number(c.weeklyGoalMinutes || 40);
+    base.weeklyMinutes = Number(c.weeklyMinutes || 0);
+    base.weeklyLessons = Number(c.weeklyLessons || 0);
+    base.weeklyKey = c.weeklyKey || null;
     return base;
   }
 
@@ -408,7 +416,7 @@
           }
           return { ok: true, mode: "confirm", message: "Account created! Check your email to confirm cloud sync—meanwhile you can jump right into Lesson 1!" };
         })
-        .catch(function (err) {
+        .catch(function () {
           self.login(childName, email, true);
           return { ok: true, mode: "local", message: "Saved locally (offline fallback)." };
         });
@@ -515,7 +523,17 @@
       }
       var prevStars = Number(child.lessonStars[String(id)] || 0);
       if (stars > prevStars) child.lessonStars[String(id)] = stars;
-      child.totalMinutes = (child.totalMinutes || 0) + Math.max(3, Number(minutesSpent || 8));
+      var mins = Math.max(3, Number(minutesSpent || 8));
+      child.totalMinutes = (child.totalMinutes || 0) + mins;
+
+      var todayWk = weekKey(new Date().toISOString().slice(0, 10));
+      if (child.weeklyKey !== todayWk) {
+        child.weeklyKey = todayWk;
+        child.weeklyMinutes = 0;
+        child.weeklyLessons = 0;
+      }
+      child.weeklyMinutes = (child.weeklyMinutes || 0) + mins;
+      child.weeklyLessons = (child.weeklyLessons || 0) + 1;
 
       if (window.STORYPAWS_LESSONS) {
         var les = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === id; })[0];
@@ -586,10 +604,27 @@
         totalMinutes: child.totalMinutes || 0
       };
     },
+    getWeeklyStats: function () {
+      var child = getActiveChildFrom(loadState());
+      var todayWk = weekKey(new Date().toISOString().slice(0, 10));
+      var mins = child.weeklyKey === todayWk ? Number(child.weeklyMinutes || 0) : 0;
+      var lessons = child.weeklyKey === todayWk ? Number(child.weeklyLessons || 0) : 0;
+      var goal = Number(child.weeklyGoalMinutes || 40);
+      var p = this.getProgress();
+      return {
+        minutes: mins,
+        goal: goal,
+        remaining: Math.max(0, goal - mins),
+        pct: Math.min(100, Math.round((mins / Math.max(1, goal)) * 100)),
+        lessons: lessons,
+        totalStars: p.totalStars
+      };
+    },
     getFamilyReport: function () {
       var state = loadState();
       var child = getActiveChildFrom(state);
       var p = this.getProgress();
+      var wk = this.getWeeklyStats();
       var worlds = (window.STORYPAWS_WORLDS || []).map(function (w) {
         var ls = (window.STORYPAWS_LESSONS || []).filter(function (l) { return l.stage === w.id; });
         var done = ls.filter(function (l) { return child.completedLessons.indexOf(l.id) >= 0; }).length;
@@ -603,6 +638,9 @@
         masteredSounds: p.masteredSounds,
         trickyWords: p.trickyWords,
         totalMinutes: p.totalMinutes,
+        weeklyMinutes: wk.minutes,
+        weeklyGoalMinutes: wk.goal,
+        weeklyLessons: wk.lessons,
         streakDays: p.streakDays,
         streakFreezes: state.streakFreezes || 0,
         earnedMilestones: p.earnedMilestones,
