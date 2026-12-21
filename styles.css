@@ -275,15 +275,19 @@ img,svg{max-width:100%}
 
 /* Regional Pricing */
 .region-tablist{
-  display:flex;flex-wrap:wrap;gap:8px;padding:6px;border-radius:20px;
-  background:var(--surface);border:1.5px solid var(--outline);
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border-radius:20px;
+  background:var(--surface);border:1.5px solid var(--outline);max-width:920px;margin:0 auto;
 }
 .region-tab{
-  min-height:48px;padding:10px 16px;border-radius:999px;border:none;
-  background:transparent;color:var(--muted);font-weight:700;font-size:0.88rem;cursor:pointer;
+  min-height:48px;padding:10px 12px;border-radius:999px;border:none;
+  background:transparent;color:var(--muted);font-weight:700;font-size:0.86rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;
 }
 .region-tab:hover{color:var(--navy);background:var(--bg)}
 .region-tab.active{background:var(--coral);color:#FFFFFF}
+@media (max-width: 820px){
+  .region-tablist{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:920px;margin:0 auto;align-items:stretch}
 .pricing-card{

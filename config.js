@@ -1,7 +1,7 @@
 // =========================================================================
-// StoryPaws v8.3 Configuration — Top 10 Most Populous Stripe-Supported Countries
+// StoryPaws v8 Configuration
 // Linked Gmail Support: rleasa@gmail.com
-// Webhook Endpoint: Supabase Edge Function (Stripe v3 HMAC-SHA256)
+// Webhook Endpoint: Supabase Edge Function (Stripe + Razorpay)
 // =========================================================================
 window.STORYPAWS_CONFIG = {
   brandName: "StoryPaws",
@@ -9,7 +9,7 @@ window.STORYPAWS_CONFIG = {
   standardBadge: "Backed by the NAES Structured Literacy Standard",
   supportEmail: "rleasa@gmail.com",
   webhookUrl: "https://jfoujcqbvfkpuzpdvqxe.supabase.co/functions/v1/storypaws-webhook-ops",
-  release: "storypaws@8.3.0",
+  release: "storypaws@8.3.1",
   freeLessonsCount: 10,
 
   // Top 10 Most Populous Stripe-Supported Countries (~4.7B people)
@@ -191,11 +191,11 @@ window.STORYPAWS_CONFIG = {
     }
   },
 
-  // Sentry Production Monitoring (paste your DSN to activate live reporting)
+  // Sentry Production Monitoring (live project: education-yir/storypaws-web)
   sentry: {
-    dsn: "",
+    dsn: "https://740bbcb19ca503be5c3e22637927b974@o4512640440860672.ingest.us.sentry.io/4512640447741952",
     environment: "production",
-    release: "storypaws@8.3.0",
+    release: "storypaws@8.3.1",
     tracesSampleRate: 0.25
   },
 
