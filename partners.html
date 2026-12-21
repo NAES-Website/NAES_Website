@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partners, Schools &amp; China Distribution Kit — StoryPaws</title>
+  <meta name="description" content="Earn 25%–30% recurring commission referring families to StoryPaws. Self-serve affiliate portal for tutors, preschools, speech pathologists, and China distribution partners." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2313294B'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='700' fill='%23FFD166'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" id="headerBrand" href="index.html">StoryPaws</a><div class="header-actions"><a class="btn btn-outline btn-sm" href="#china-kit">China Kit</a><a class="btn btn-primary btn-sm" href="#apply">Get Partner Link →</a></div></div></header>
+
+  <main class="container" style="padding:44px 20px 64px;max-width:1040px;">
+    <section class="hero-copy" style="margin-bottom:36px;">
+      <span class="pill pill-emerald">Self-Serve Partner &amp; Affiliate Portal</span>
+      <h1 style="font-size:clamp(2rem,4vw,2.9rem);">Earn 25%–30% Recurring Commission Sharing StoryPaws.</h1>
+      <p class="lead">Built for tutors, preschools, speech pathologists, homeschool leaders, and parenting creators across India, Australia, New Zealand, Indonesia, Turkey, and China. Generate your live tracking link in 15 seconds.</p>
+    </section>
+
+    <!-- Commission Calculator -->
+    <section class="card" style="margin-bottom:32px;background:var(--apricot);border:2px solid var(--coral);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+        <div>
+          <span class="pill pill-coral" style="margin-bottom:6px;">Interactive Calculator</span>
+          <h2 style="font-size:1.45rem;">Estimate Your Monthly Recurring Earnings</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="calcPresets">
+          <button type="button" class="btn btn-outline btn-sm" data-fam="10">10 Families</button>
+          <button type="button" class="btn btn-navy btn-sm" data-fam="50">50 Families</button>
+          <button type="button" class="btn btn-outline btn-sm" data-fam="200">200 Families</button>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:16px;">
+        <div class="stat-tile"><div class="stat-num" id="calcRate">25%</div><div class="stat-lbl">Commission Tier</div></div>
+        <div class="stat-tile"><div class="stat-num" id="calcUsd">$237/mo</div><div class="stat-lbl">Global / AU Avg ($19/mo)</div></div>
+        <div class="stat-tile"><div class="stat-num" id="calcYear">$2,850/yr</div><div class="stat-lbl">Annual Recurring</div></div>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:8px;">Tiers automatically upgrade from <strong>25%</strong> to <strong>30% recurring</strong> at 100+ active families. Payouts managed monthly via <strong>rleasa@gmail.com</strong>.</p>
+    </section>
+
+    <!-- Self-Serve Partner Form -->
+    <section class="grid grid-2" id="apply" style="margin-bottom:44px;align-items:start;">
+      <div class="card">
+        <h2>Get Your Instant Partner Link</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">No approval delay for your tracking code. Your application saves straight into Supabase and our partner inbox at <strong>rleasa@gmail.com</strong>.</p>
+        <form id="partnerForm" style="margin-top:8px;">
+          <div class="form-group"><label for="pName">Full Name / Organization</label><input id="pName" type="text" required placeholder="e.g., BrightKids Preschool" /></div>
+          <div class="form-group"><label for="pEmail">Email Address</label><input id="pEmail" type="email" required placeholder="you@example.com" /></div>
+          <div class="form-group"><label for="pRole">Role</label>
+            <select id="pRole">
+              <option>Reading Tutor / Coach</option>
+              <option>Preschool / School</option>
+              <option>Speech Pathologist</option>
+              <option>Parenting Creator / Community</option>
+              <option>China Distribution Partner</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="pCountry">Primary Market</label>
+            <select id="pCountry">
+              <option>India</option><option>Australia</option><option>New Zealand</option>
+              <option>Indonesia</option><option>Turkey</option><option>China</option><option>Global</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="pSize">Estimated Families / Audience</label>
+            <select id="pSize">
+              <option>10–50 families (25% tier)</option>
+              <option>50–99 families (25% tier)</option>
+              <option>100–500+ families (30% tier)</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="pUrl">Website / WhatsApp / Social Channel (Optional)</label><input id="pUrl" type="text" placeholder="https://…" /></div>
+          <label class="consent-row" for="pChina"><input id="pChina" type="checkbox" /><span>Request the <strong>China Distribution Kit</strong> (WeChat Channels + Alipay/WeChat Pay partner onboarding)</span></label>
+          <button type="submit" class="btn btn-primary btn-block">Generate My Partner Link →</button>
+        </form>
+        <div id="partnerResult" style="display:none;margin-top:14px;background:var(--emerald-soft);border:2px solid var(--emerald-dark);border-radius:14px;padding:14px;" aria-live="polite"></div>
+      </div>
+
+      <!-- China Distribution Track -->
+      <div class="card" id="china-kit" style="border-top:5px solid var(--navy);">
+        <span class="pill pill-navy" style="align-self:flex-start;">China Distribution Track (中国合作方案)</span>
+        <h2>WeChat, Alipay &amp; Institutional Partner Kit</h2>
+        <p style="color:var(--muted);font-size:0.92rem;">Mainland China families and bilingual kindergartens prefer native mobile checkout and WeChat distribution. StoryPaws supports direct institutional &amp; channel partnerships:</p>
+        <ul class="feature-list">
+          <li><span class="check-ico">✓</span><span><strong>WeChat Channels &amp; Mini-Program Ready:</strong> Clean HTML5 Structured Literacy lessons with zero blocked ad networks.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Alipay &amp; WeChat Pay Bulk Licensing:</strong> Seat bundles for 25, 100, or 500+ students (¥79–¥119/seat/year wholesale tier).</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Localized Onboarding Assets:</strong> Bilingual parent flyers, 30-second phonics demo scripts, and classroom teacher guides.</span></li>
+          <li><span class="check-ico">✓</span><span><strong>Direct Desk:</strong> Check the China Kit box on the left or email <a href="mailto:rleasa@gmail.com" style="color:var(--sky);font-weight:700;">rleasa@gmail.com</a>.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script>
+  <script>
+    document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Partners & Schools");
+    document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+
+    function updateCalc(fams) {
+      var rate = fams >= 100 ? 0.30 : 0.25;
+      var monthly = Math.round(fams * 19 * rate);
+      document.getElementById("calcRate").textContent = Math.round(rate * 100) + "%";
+      document.getElementById("calcUsd").textContent = "$" + monthly.toLocaleString() + "/mo";
+      document.getElementById("calcYear").textContent = "$" + (monthly * 12).toLocaleString() + "/yr";
+    }
+    document.querySelectorAll("#calcPresets button").forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll("#calcPresets button").forEach(function (x) { x.classList.remove("btn-navy"); x.classList.add("btn-outline"); });
+        b.classList.remove("btn-outline"); b.classList.add("btn-navy");
+        updateCalc(Number(b.getAttribute("data-fam")));
+      };
+    });
+    updateCalc(50);
+
+    document.getElementById("partnerForm").onsubmit = function (e) {
+      e.preventDefault();
+      var resEl = document.getElementById("partnerResult");
+      resEl.style.display = "block";
+      resEl.innerHTML = "Creating your partner code…";
+      window.STORYPAWS_GATEKEEPER.submitPartnerApplication({
+        name: document.getElementById("pName").value,
+        email: document.getElementById("pEmail").value,
+        role: document.getElementById("pRole").value,
+        country: document.getElementById("pCountry").value,
+        audienceSize: document.getElementById("pSize").value,
+        channelUrl: document.getElementById("pUrl").value,
+        chinaTrack: document.getElementById("pChina").checked
+      }).then(function (res) {
+        if (!res.ok) { resEl.innerHTML = '<strong style="color:#991B1B;">' + (res.message || "Error submitting") + '</strong>'; return; }
+        var link = "https://urchin-app-z7wev.ondigitalocean.app/?ref=" + encodeURIComponent(res.partnerCode);
+        resEl.innerHTML = '<strong>🎉 Partner Code Active (' + res.tier + ' recurring)!</strong><br/>' +
+          '<span style="font-size:0.86rem;">Share this link:</span><br/>' +
+          '<code style="display:block;background:#FFFFFF;padding:8px;border-radius:8px;margin-top:6px;word-break:break-all;">' + link + '</code>';
+      });
+    };
+  </script>
+</body>
+</html>

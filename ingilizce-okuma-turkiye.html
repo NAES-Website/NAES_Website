@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çocuklar İçin İngilizce Okuma ve Phonics — StoryPaws Türkiye</title>
+  <meta name="description" content="Türkiye'deki aileler için 100 adımlı İngilizce phonics ve okuma programı. İlk 10 ders ücretsiz, tüm dersler ₺199/ay (özel derslere göre çok ekonomik)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F5B700'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='700' fill='%2313294B'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "StoryPaws İngilizce Okuma & Phonics Türkiye",
+    "description": "Science of Reading temelli 100 İngilizce phonics dersi. İlk 10 ders ücretsiz.",
+    "provider": { "@type": "Organization", "name": "StoryPaws", "url": "https://urchin-app-z7wev.ondigitalocean.app/" },
+    "offers": { "@type": "Offer", "price": "199", "priceCurrency": "TRY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" id="headerBrand" href="index.html">StoryPaws</a><div class="header-actions"><a class="btn btn-outline btn-sm" href="partners.html">İş Ortaklığı</a><a class="btn btn-primary btn-sm" href="lesson.html?id=1">Ücretsiz Başla →</a></div></div></header>
+  <main class="container" style="padding:44px 20px 64px;max-width:980px;">
+    <section class="hero-grid" style="margin-bottom:44px;">
+      <div class="hero-copy">
+        <span class="pill pill-coral">Türkiye • MEB &amp; Cambridge Young Learners</span>
+        <h1>Günde 10 Dakikada İngilizce Okumayı Özgüvenle Öğrenin.</h1>
+        <p class="lead">6 hayvanat bahçesi habitatında 100 interaktif phonics görevi. <strong>₺199/ay vs ₺2.500–₺5.000/ay özel İngilizce dersleri.</strong></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="lesson.html?id=1">1. Dersi Ücretsiz Dene →</a>
+          <a class="btn btn-outline" href="login.html">Ücretsiz Hesap Oluştur</a>
+        </div>
+      </div>
+      <div class="phonics-widget">
+        <div class="widget-head"><strong class="widget-title">30 Saniyelik Ses Birleştirme</strong><span class="pill pill-sky" id="demoStatus">Harflere dokun</span></div>
+        <div class="tile-group phonics-ltr" style="justify-content:center;margin:10px 0;">
+          <button type="button" class="phoneme-tile" data-s="s">s</button>
+          <button type="button" class="phoneme-tile" data-s="a">a</button>
+          <button type="button" class="phoneme-tile" data-s="t">t</button>
+        </div>
+        <button type="button" class="btn btn-sky btn-block" id="demoBlendBtn">"sat" Kelimesini Birleştir →</button>
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-bottom:36px;">
+      <article class="card"><span class="pill pill-sky" style="align-self:flex-start;">Ses Uyumu</span><h3>/th/ &amp; /w/–/v/ Desteği</h3><p style="color:var(--muted);">Türkçe konuşan öğrenciler için özel hazırlanmış kısa/uzun ünlü ve telaffuz ipuçları ile ezbersiz okuma.</p></article>
+      <article class="card"><span class="pill pill-emerald" style="align-self:flex-start;">Uygun Fiyat</span><h3>₺199 / ay</h3><p style="color:var(--muted);">İlk 10 ders tamamen ücretsiz. Tüm 100 ders ₺199/ay veya ₺1.199/yıl (Troy, Visa, Mastercard, Apple Pay, Google Pay).</p></article>
+      <article class="card"><span class="pill pill-gold" style="align-self:flex-start;">Güvenli</span><h3>Reklamsız &amp; Aile Dostu</h3><p style="color:var(--muted);">Veli kilidi (Parent Gate), bulut senkronizasyonu ve her ders sonunda kazanılan ödül kartları.</p></article>
+    </section>
+  </main>
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="audio-engine.js"></script>
+  <script>
+    document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Türkiye • English Phonics");
+    document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+    window.STORYPAWS_GATEKEEPER.setRegion("TR");
+    window.STORYPAWS_GATEKEEPER.trackEvent("seo_landing_view", { market: "TR" });
+    var st = document.getElementById("demoStatus");
+    document.querySelectorAll("[data-s]").forEach(function (b) {
+      b.onclick = function () { var s = b.getAttribute("data-s"); st.textContent = "Ses /" + s + "/"; window.STORYPAWS_AUDIO.speakPhoneme(s); };
+    });
+    document.getElementById("demoBlendBtn").onclick = function () {
+      st.textContent = 'Kelime: "sat"!';
+      window.STORYPAWS_AUDIO.speakWord("sat", 0.82);
+    };
+  </script>
+</body>
+</html>
