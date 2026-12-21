@@ -214,15 +214,18 @@ img,svg{max-width:100%}
   background:var(--apricot);border:2px solid var(--outline);border-radius:26px;
   padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
 }
-.hero-art-stage{border-radius:18px;overflow:hidden;background:#FFFFFF;aspect-ratio:640 / 420}
-.hero-art-stage svg{width:100%;height:100%;display:block}
-.hero-art-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 4px}
-.scene-switch{display:inline-flex;gap:6px;flex-wrap:wrap}
-.scene-btn{
-  min-height:48px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--outline);
-  background:var(--surface);color:var(--navy);font-family:var(--font-tile);font-weight:700;font-size:0.8rem;cursor:pointer;
+.hero-mascot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-mascot-tile{
+  background:var(--surface);border:1.5px solid var(--outline);border-radius:18px;
+  padding:12px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+  min-height:48px;transition:transform .14s ease,border-color .15s ease;
 }
-.scene-btn.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.hero-mascot-tile:hover{transform:translateY(-2px);border-color:var(--sky)}
+.hero-mascot-img{width:76px;height:76px;border-radius:16px;overflow:hidden}
+.hero-mascot-img svg{width:100%;height:100%;display:block}
+.hero-mascot-name{font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--navy);line-height:1.15}
+.hero-mascot-sub{font-size:0.74rem;font-weight:600;color:var(--muted)}
+.hero-art-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 4px}
 
 /* Sections & Grids */
 .section{padding:64px 0}
@@ -451,6 +454,7 @@ img,svg{max-width:100%}
   .container{padding:0 16px}
   .grid-2,.grid-3,.pricing-grid{grid-template-columns:1fr}
   .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-mascot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{padding:28px 0 44px}
   .brand-sub{display:none}
   .brand-text{font-size:1.18rem}

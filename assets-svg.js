@@ -1,16 +1,118 @@
+// =========================================================================
+// StoryPaws v4 Cohesive 2D Vector Asset Library (Instant Load, Zero Emojis)
+// - 6 custom 2D storybook animal mascots
+// - 13 crisp SVG payment badges (UPI, GPay, PhonePe, Paytm, RuPay, PayID,
+//   Apple Pay, Google Pay, Afterpay, Zip, Visa, Mastercard, PayPal)
+// - Accessible UI icons
+// =========================================================================
 (function () {
   var mascots = {
-    tiger: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiger Tones mascot"><rect width="120" height="120" rx="24" fill="#FFF0EC"/><circle cx="29" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/><circle cx="29" cy="34" r="7" fill="#FFD1BD"/><circle cx="91" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/><circle cx="91" cy="34" r="7" fill="#FFD1BD"/><ellipse cx="60" cy="68" rx="34" ry="30" fill="#FF7F50" stroke="#13294B" stroke-width="3"/><path d="M52 40l4 10 4-10 4 10 4-10" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round"/><path d="M28 66h10M82 66h10M30 74h9M81 74h9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="77" rx="18" ry="13" fill="#FFF9F0"/><circle cx="46" cy="61" r="4.5" fill="#13294B"/><circle cx="47.5" cy="59.5" r="1.5" fill="#FFFFFF"/><circle cx="74" cy="61" r="4.5" fill="#13294B"/><circle cx="75.5" cy="59.5" r="1.5" fill="#FFFFFF"/><path d="M55 71c0-3 10-3 10 0 0 3-5 6-5 6s-5-3-5-6z" fill="#13294B"/><path d="M52 80q8 7 16 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/><path d="M35 92q25 14 50 0l-6 14q-19 8-38 0z" fill="#38BDF8" stroke="#13294B" stroke-width="2.5"/><circle cx="22" cy="92" r="6" fill="#FF6B4A"/><circle cx="38" cy="106" r="5" fill="#38BDF8"/><circle cx="96" cy="92" r="6" fill="#F5B700"/><circle cx="92" cy="18" r="2.5" fill="#F5B700"/><circle cx="102" cy="24" r="2" fill="#FF6B4A"/></svg>',
-    elephant: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elephant Echoes mascot"><rect width="120" height="120" rx="24" fill="#E0F4FD"/><ellipse cx="26" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/><ellipse cx="28" cy="60" rx="11" ry="16" fill="#FFC0B2"/><ellipse cx="94" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/><ellipse cx="92" cy="60" rx="11" ry="16" fill="#FFC0B2"/><circle cx="60" cy="60" r="29" fill="#5ECBF9" stroke="#13294B" stroke-width="3"/><circle cx="48" cy="54" r="4.2" fill="#13294B"/><circle cx="49.5" cy="52.5" r="1.4" fill="#FFFFFF"/><circle cx="72" cy="54" r="4.2" fill="#13294B"/><circle cx="73.5" cy="52.5" r="1.4" fill="#FFFFFF"/><ellipse cx="42" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/><ellipse cx="78" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/><path d="M53 68c-2 15-1 28 11 28 7 0 9-6 6-10" fill="#5ECBF9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/><path d="M98 22q10 10 0 20M105 16q16 16 0 32" fill="none" stroke="#F5B700" stroke-width="3.2" stroke-linecap="round"/><path d="M56 31q4-8 8 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/></svg>',
-    monkey: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monkey Morphs mascot"><rect width="120" height="120" rx="24" fill="#E7F9F1"/><circle cx="25" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/><circle cx="25" cy="56" r="7" fill="#F2CFA8"/><circle cx="95" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/><circle cx="95" cy="56" r="7" fill="#F2CFA8"/><circle cx="60" cy="54" r="30" fill="#9C6644" stroke="#13294B" stroke-width="3"/><path d="M40 50c0-11 20-12 20-2 0-10 20-9 20 2 0 15-9 26-20 26s-20-11-20-26z" fill="#F2CFA8"/><circle cx="49" cy="50" r="4" fill="#13294B"/><circle cx="50.5" cy="48.5" r="1.4" fill="#FFFFFF"/><circle cx="71" cy="50" r="4" fill="#13294B"/><circle cx="72.5" cy="48.5" r="1.4" fill="#FFFFFF"/><path d="M51 64q9 8 18 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/><rect x="28" y="84" width="32" height="22" rx="6" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/><rect x="60" y="84" width="32" height="22" rx="6" fill="#10B981" stroke="#13294B" stroke-width="2.5"/><circle cx="60" cy="95" r="5" fill="#FF6B4A"/><path d="M56 24q6-9 10 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/></svg>',
-    peacock: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peacock Pitches mascot"><rect width="120" height="120" rx="24" fill="#FFF7DB"/><g stroke="#13294B" stroke-width="2"><ellipse cx="60" cy="36" rx="11" ry="21" fill="#10B981"/><ellipse cx="38" cy="46" rx="11" ry="20" transform="rotate(-32 38 46)" fill="#0D9488"/><ellipse cx="82" cy="46" rx="11" ry="20" transform="rotate(32 82 46)" fill="#0D9488"/><ellipse cx="26" cy="68" rx="10" ry="18" transform="rotate(-62 26 68)" fill="#10B981"/><ellipse cx="94" cy="68" rx="10" ry="18" transform="rotate(62 94 68)" fill="#10B981"/></g><circle cx="60" cy="25" r="5" fill="#F5B700"/><circle cx="32" cy="36" r="4.5" fill="#F5B700"/><circle cx="88" cy="36" r="4.5" fill="#F5B700"/><circle cx="18" cy="62" r="4" fill="#38BDF8"/><circle cx="102" cy="62" r="4" fill="#38BDF8"/><ellipse cx="60" cy="84" rx="21" ry="22" fill="#0284C7" stroke="#13294B" stroke-width="3"/><circle cx="60" cy="59" r="17" fill="#0EA5E9" stroke="#13294B" stroke-width="3"/><circle cx="53" cy="56" r="3.4" fill="#13294B"/><circle cx="54" cy="55" r="1.2" fill="#FFFFFF"/><circle cx="67" cy="56" r="3.4" fill="#13294B"/><circle cx="68" cy="55" r="1.2" fill="#FFFFFF"/><polygon points="55,62 65,62 60,70" fill="#F5B700" stroke="#13294B" stroke-width="2"/><path d="M54 43l-3-8M60 42v-9M66 43l3-8" stroke="#13294B" stroke-width="2" stroke-linecap="round"/><circle cx="51" cy="34" r="2.2" fill="#F5B700"/><circle cx="60" cy="32" r="2.2" fill="#FF6B4A"/><circle cx="69" cy="34" r="2.2" fill="#F5B700"/></svg>',
-    panda: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda Puzzles mascot"><rect width="120" height="120" rx="24" fill="#E7F9F1"/><circle cx="32" cy="34" r="13" fill="#13294B"/><circle cx="88" cy="34" r="13" fill="#13294B"/><ellipse cx="60" cy="64" rx="34" ry="31" fill="#FFFFFF" stroke="#13294B" stroke-width="3"/><ellipse cx="44" cy="58" rx="9" ry="11" transform="rotate(-12 44 58)" fill="#13294B"/><ellipse cx="76" cy="58" rx="9" ry="11" transform="rotate(12 76 58)" fill="#13294B"/><circle cx="45" cy="58" r="3.5" fill="#FFFFFF"/><circle cx="46" cy="57" r="1.4" fill="#13294B"/><path d="M71 58q5-5 10 0" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#13294B"/><path d="M53 77q7 6 14 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/><path d="M35 89q25 13 50 0l-5 13q-20 8-40 0z" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/><circle cx="42" cy="58" r="15" fill="rgba(56,189,248,0.18)" stroke="#B45309" stroke-width="3.5"/><line x1="30" y1="69" x2="18" y2="82" stroke="#B45309" stroke-width="5" stroke-linecap="round"/></svg>',
-    dragon: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dragon Decisions mascot"><rect width="120" height="120" rx="24" fill="#FFF0EC"/><path d="M22 66L10 54l16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/><path d="M98 66l12-12-16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/><path d="M40 32l-4-14 14 8zM80 32l4-14-14 8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/><ellipse cx="60" cy="58" rx="30" ry="27" fill="#34D399" stroke="#13294B" stroke-width="3"/><circle cx="47" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/><circle cx="73" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/><line x1="56.5" y1="54" x2="63.5" y2="54" stroke="#13294B" stroke-width="2.8"/><circle cx="47" cy="54" r="3.4" fill="#13294B"/><circle cx="73" cy="54" r="3.4" fill="#13294B"/><path d="M51 70q9 7 18 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/><path d="M32 82l28 8 28-8v22l-28 8-28-8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/><line x1="60" y1="90" x2="60" y2="112" stroke="#13294B" stroke-width="2.2"/><circle cx="60" cy="18" r="3" fill="#F5B700"/><circle cx="24" cy="24" r="2.4" fill="#FF6B4A"/><circle cx="96" cy="24" r="2.4" fill="#38BDF8"/></svg>'
+    tiger: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiger Tones mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#FFF0EC"/>' +
+      '<circle cx="29" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="29" cy="34" r="7" fill="#FFD1BD"/>' +
+      '<circle cx="91" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="91" cy="34" r="7" fill="#FFD1BD"/>' +
+      '<ellipse cx="60" cy="68" rx="34" ry="30" fill="#FF7F50" stroke="#13294B" stroke-width="3"/>' +
+      '<path d="M52 40l4 10 4-10 4 10 4-10" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M28 66h10M82 66h10M30 74h9M81 74h9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="60" cy="77" rx="18" ry="13" fill="#FFF9F0"/>' +
+      '<circle cx="46" cy="61" r="4.5" fill="#13294B"/><circle cx="47.5" cy="59.5" r="1.5" fill="#FFFFFF"/>' +
+      '<circle cx="74" cy="61" r="4.5" fill="#13294B"/><circle cx="75.5" cy="59.5" r="1.5" fill="#FFFFFF"/>' +
+      '<path d="M55 71c0-3 10-3 10 0 0 3-5 6-5 6s-5-3-5-6z" fill="#13294B"/>' +
+      '<path d="M52 80q8 7 16 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M35 92q25 14 50 0l-6 14q-19 8-38 0z" fill="#38BDF8" stroke="#13294B" stroke-width="2.5"/>' +
+      '<circle cx="22" cy="92" r="6" fill="#FF6B4A"/><circle cx="38" cy="106" r="5" fill="#38BDF8"/><circle cx="96" cy="92" r="6" fill="#F5B700"/>' +
+      '<circle cx="92" cy="18" r="2.5" fill="#F5B700"/><circle cx="102" cy="24" r="2" fill="#FF6B4A"/>' +
+      '</svg>',
+
+    elephant: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elephant Echoes mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#E0F4FD"/>' +
+      '<ellipse cx="26" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/>' +
+      '<ellipse cx="28" cy="60" rx="11" ry="16" fill="#FFC0B2"/>' +
+      '<ellipse cx="94" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/>' +
+      '<ellipse cx="92" cy="60" rx="11" ry="16" fill="#FFC0B2"/>' +
+      '<circle cx="60" cy="60" r="29" fill="#5ECBF9" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="48" cy="54" r="4.2" fill="#13294B"/><circle cx="49.5" cy="52.5" r="1.4" fill="#FFFFFF"/>' +
+      '<circle cx="72" cy="54" r="4.2" fill="#13294B"/><circle cx="73.5" cy="52.5" r="1.4" fill="#FFFFFF"/>' +
+      '<ellipse cx="42" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/>' +
+      '<ellipse cx="78" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/>' +
+      '<path d="M53 68c-2 15-1 28 11 28 7 0 9-6 6-10" fill="#5ECBF9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M98 22q10 10 0 20M105 16q16 16 0 32" fill="none" stroke="#F5B700" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M56 31q4-8 8 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>',
+
+    monkey: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monkey Morphs mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#E7F9F1"/>' +
+      '<circle cx="25" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="25" cy="56" r="7" fill="#F2CFA8"/>' +
+      '<circle cx="95" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="95" cy="56" r="7" fill="#F2CFA8"/>' +
+      '<circle cx="60" cy="54" r="30" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
+      '<path d="M40 50c0-11 20-12 20-2 0-10 20-9 20 2 0 15-9 26-20 26s-20-11-20-26z" fill="#F2CFA8"/>' +
+      '<circle cx="49" cy="50" r="4" fill="#13294B"/><circle cx="50.5" cy="48.5" r="1.4" fill="#FFFFFF"/>' +
+      '<circle cx="71" cy="50" r="4" fill="#13294B"/><circle cx="72.5" cy="48.5" r="1.4" fill="#FFFFFF"/>' +
+      '<path d="M51 64q9 8 18 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<rect x="28" y="84" width="32" height="22" rx="6" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/>' +
+      '<circle cx="60" cy="95" r="5" fill="#FF6B4A"/>' +
+      '<rect x="60" y="84" width="32" height="22" rx="6" fill="#10B981" stroke="#13294B" stroke-width="2.5"/>' +
+      '<circle cx="60" cy="95" r="5" fill="#FF6B4A"/>' +
+      '<path d="M56 24q6-9 10 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/>' +
+      '</svg>',
+
+    peacock: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peacock Pitches mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#FFF7DB"/>' +
+      '<g stroke="#13294B" stroke-width="2">' +
+      '<ellipse cx="60" cy="36" rx="11" ry="21" fill="#10B981"/>' +
+      '<ellipse cx="38" cy="46" rx="11" ry="20" transform="rotate(-32 38 46)" fill="#0D9488"/>' +
+      '<ellipse cx="82" cy="46" rx="11" ry="20" transform="rotate(32 82 46)" fill="#0D9488"/>' +
+      '<ellipse cx="26" cy="68" rx="10" ry="18" transform="rotate(-62 26 68)" fill="#10B981"/>' +
+      '<ellipse cx="94" cy="68" rx="10" ry="18" transform="rotate(62 94 68)" fill="#10B981"/>' +
+      '</g>' +
+      '<circle cx="60" cy="25" r="5" fill="#F5B700"/><circle cx="32" cy="36" r="4.5" fill="#F5B700"/><circle cx="88" cy="36" r="4.5" fill="#F5B700"/>' +
+      '<circle cx="18" cy="62" r="4" fill="#38BDF8"/><circle cx="102" cy="62" r="4" fill="#38BDF8"/>' +
+      '<ellipse cx="60" cy="84" rx="21" ry="22" fill="#0284C7" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="60" cy="59" r="17" fill="#0EA5E9" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="53" cy="56" r="3.4" fill="#13294B"/><circle cx="54" cy="55" r="1.2" fill="#FFFFFF"/>' +
+      '<circle cx="67" cy="56" r="3.4" fill="#13294B"/><circle cx="68" cy="55" r="1.2" fill="#FFFFFF"/>' +
+      '<polygon points="55,62 65,62 60,70" fill="#F5B700" stroke="#13294B" stroke-width="2"/>' +
+      '<path d="M54 43l-3-8M60 42v-9M66 43l3-8" stroke="#13294B" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="51" cy="34" r="2.2" fill="#F5B700"/><circle cx="60" cy="32" r="2.2" fill="#FF6B4A"/><circle cx="69" cy="34" r="2.2" fill="#F5B700"/>' +
+      '</svg>',
+
+    panda: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda Puzzles mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#E7F9F1"/>' +
+      '<circle cx="32" cy="34" r="13" fill="#13294B"/>' +
+      '<circle cx="88" cy="34" r="13" fill="#13294B"/>' +
+      '<ellipse cx="60" cy="64" rx="34" ry="31" fill="#FFFFFF" stroke="#13294B" stroke-width="3"/>' +
+      '<ellipse cx="44" cy="58" rx="9" ry="11" transform="rotate(-12 44 58)" fill="#13294B"/>' +
+      '<ellipse cx="76" cy="58" rx="9" ry="11" transform="rotate(12 76 58)" fill="#13294B"/>' +
+      '<circle cx="45" cy="58" r="3.5" fill="#FFFFFF"/><circle cx="46" cy="57" r="1.4" fill="#13294B"/>' +
+      '<path d="M71 58q5-5 10 0" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#13294B"/>' +
+      '<path d="M53 77q7 6 14 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M35 89q25 13 50 0l-5 13q-20 8-40 0z" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/>' +
+      '<circle cx="42" cy="58" r="15" fill="rgba(56,189,248,0.18)" stroke="#B45309" stroke-width="3.5"/>' +
+      '<line x1="30" y1="69" x2="18" y2="82" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>' +
+      '</svg>',
+
+    dragon: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dragon Decisions mascot">' +
+      '<rect width="120" height="120" rx="24" fill="#FFF0EC"/>' +
+      '<path d="M22 66L10 54l16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/>' +
+      '<path d="M98 66l12-12-16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/>' +
+      '<path d="M40 32l-4-14 14 8zM80 32l4-14-14 8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/>' +
+      '<ellipse cx="60" cy="58" rx="30" ry="27" fill="#34D399" stroke="#13294B" stroke-width="3"/>' +
+      '<circle cx="47" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/>' +
+      '<circle cx="73" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/>' +
+      '<line x1="56.5" y1="54" x2="63.5" y2="54" stroke="#13294B" stroke-width="2.8"/>' +
+      '<circle cx="47" cy="54" r="3.4" fill="#13294B"/><circle cx="73" cy="54" r="3.4" fill="#13294B"/>' +
+      '<path d="M51 70q9 7 18 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M32 82l28 8 28-8v22l-28 8-28-8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/>' +
+      '<line x1="60" y1="90" x2="60" y2="112" stroke="#13294B" stroke-width="2.2"/>' +
+      '<circle cx="60" cy="18" r="3" fill="#F5B700"/><circle cx="24" cy="24" r="2.4" fill="#FF6B4A"/><circle cx="96" cy="24" r="2.4" fill="#38BDF8"/>' +
+      '</svg>'
   };
-  var heroes = {
-    heroIndia: '<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smiling Indian mother and father reading a storybook and phonics tablet with their child on a sunlit woven rug"><rect width="640" height="420" rx="22" fill="#FFF3E2"/><rect x="0" y="305" width="640" height="115" fill="#F6DFC2"/><rect x="34" y="32" width="160" height="168" rx="14" fill="#D7F1FC" stroke="#C59B6D" stroke-width="6"/><line x1="114" y1="32" x2="114" y2="200" stroke="#C59B6D" stroke-width="5"/><line x1="34" y1="116" x2="194" y2="116" stroke="#C59B6D" stroke-width="5"/><circle cx="80" cy="74" r="18" fill="#FDE68A"/><path d="M18 28h28l-6 184H18z" fill="#F5B700" opacity="0.72"/><path d="M180 28h28v184h-22z" fill="#F5B700" opacity="0.72"/><rect x="442" y="138" width="168" height="122" rx="18" fill="#13294B" opacity="0.9"/><rect x="462" y="160" width="48" height="48" rx="10" fill="#FF6B4A"/><rect x="524" y="166" width="42" height="42" rx="10" fill="#F5B700"/><rect x="448" y="42" width="126" height="78" rx="8" fill="#FFFFFF" stroke="#C59B6D" stroke-width="4"/><circle cx="496" cy="82" r="18" fill="#FFD1BD"/><path d="M518 98q16-24 36-6" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round"/><ellipse cx="320" cy="360" rx="255" ry="38" fill="#FFFFFF" stroke="#E8C9A2" stroke-width="3"/><ellipse cx="320" cy="360" rx="220" ry="26" fill="#FF6B4A" opacity="0.16"/><ellipse cx="320" cy="360" rx="170" ry="18" fill="#38BDF8" opacity="0.18"/><g transform="translate(88 214)"><rect x="0" y="54" width="38" height="36" rx="6" fill="#D97706"/><path d="M19 54c-16-24-22-46 0-58 22 12 16 34 0 58z" fill="#10B981"/><path d="M19 56c-28-6-36-26-14-36" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/><path d="M19 56c28-6 36-26 14-36" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(172 110)"><path d="M16 144c4-40 24-62 56-62s52 22 56 62v68H16z" fill="#10B981" stroke="#13294B" stroke-width="3"/><circle cx="72" cy="54" r="30" fill="#D69E72" stroke="#13294B" stroke-width="3"/><path d="M40 50c2-24 22-34 34-34 18 0 32 10 30 34-8-14-20-16-32-12-12-4-24-2-32 12z" fill="#1E293B"/><path d="M48 64c2 14 10 21 24 21s22-7 24-21" fill="none" stroke="#1E293B" stroke-width="4" opacity="0.8"/><circle cx="62" cy="52" r="3.2" fill="#13294B"/><circle cx="84" cy="52" r="3.2" fill="#13294B"/><path d="M64 66q8 7 16 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(342 104)"><path d="M14 150c6-42 26-64 56-64s50 22 56 64v68H14z" fill="#FF6B4A" stroke="#13294B" stroke-width="3"/><path d="M36 96l34 26 34-26" fill="none" stroke="#F5B700" stroke-width="5"/><circle cx="68" cy="54" r="29" fill="#D69E72" stroke="#13294B" stroke-width="3"/><path d="M38 56c-2-28 16-42 32-42 22 0 36 16 32 42-8-18-24-22-34-18-10-4-22 2-30 18z" fill="#1E293B"/><circle cx="102" cy="82" r="11" fill="#1E293B"/><circle cx="102" cy="100" r="9" fill="#1E293B"/><circle cx="102" cy="116" r="7" fill="#1E293B"/><circle cx="68" cy="44" r="2.6" fill="#C81E1E"/><circle cx="57" cy="53" r="3.2" fill="#13294B"/><circle cx="79" cy="53" r="3.2" fill="#13294B"/><path d="M60 66q8 7 16 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(264 188)"><path d="M18 82c4-22 20-34 38-34s34 12 38 34v52H18z" fill="#F5B700" stroke="#13294B" stroke-width="3"/><circle cx="56" cy="34" r="24" fill="#E0AA7E" stroke="#13294B" stroke-width="3"/><path d="M32 30c2-18 16-24 26-24 14 0 24 8 22 24-10-10-20-10-24-8-8-2-16 0-24 8z" fill="#1E293B"/><circle cx="47" cy="34" r="3" fill="#13294B"/><circle cx="65" cy="34" r="3" fill="#13294B"/><path d="M48 44q8 8 16 0" fill="#FFFFFF" stroke="#13294B" stroke-width="2"/></g><g transform="translate(242 292)"><path d="M0 18l78-14 78 14-8 46-70-12-70 12z" fill="#38BDF8" stroke="#13294B" stroke-width="3"/><path d="M12 16l66-10v40l-66 10zM144 16l-66-10v40l66 10z" fill="#FFFFFF" stroke="#13294B" stroke-width="2"/><rect x="24" y="20" width="24" height="18" rx="3" fill="#FF6B4A" opacity="0.8"/><rect x="108" y="20" width="24" height="18" rx="3" fill="#10B981" opacity="0.8"/></g><rect x="424" y="346" width="84" height="32" rx="8" transform="rotate(-12 466 362)" fill="#13294B"/><rect x="430" y="351" width="72" height="22" rx="5" transform="rotate(-12 466 362)" fill="#E0F4FD"/><g fill="#F5B700"><circle cx="290" cy="88" r="5"/><circle cx="330" cy="64" r="6"/><circle cx="366" cy="96" r="4"/><path d="M312 96q10-20 20 0" fill="none" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round"/></g></svg>',
-    heroOceania: '<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smiling Pacific Islander and Kiwi parent reading an interactive phonics tablet with their child on a sunlit coastal verandah"><rect width="640" height="420" rx="22" fill="#E0F4FD"/><rect x="0" y="198" width="640" height="58" fill="#5ECBF9"/><path d="M0 208q160-16 320 0t320 0v48H0z" fill="#2596BE" opacity="0.45"/><rect x="0" y="256" width="640" height="164" fill="#E6C9A8"/><line x1="0" y1="226" x2="640" y2="226" stroke="#B68B5C" stroke-width="10"/><g stroke="#B68B5C" stroke-width="8"><line x1="80" y1="226" x2="80" y2="300"/><line x1="160" y1="226" x2="160" y2="300"/><line x1="240" y1="226" x2="240" y2="300"/><line x1="400" y1="226" x2="400" y2="300"/><line x1="480" y1="226" x2="480" y2="300"/><line x1="560" y1="226" x2="560" y2="300"/></g><g stroke="#0F766E" fill="#10B981" opacity="0.88"><circle cx="48" cy="48" r="24"/><circle cx="88" cy="36" r="20"/><circle cx="118" cy="58" r="18"/><circle cx="576" cy="46" r="26"/><circle cx="536" cy="36" r="20"/></g><rect x="116" y="182" width="408" height="166" rx="22" fill="#FFF9F0" stroke="#B68B5C" stroke-width="5"/><rect x="136" y="206" width="68" height="68" rx="14" fill="#FF6B4A"/><rect x="436" y="206" width="68" height="68" rx="14" fill="#F5B700"/><g transform="translate(514 236)"><rect x="0" y="64" width="46" height="44" rx="8" fill="#C27849"/><path d="M23 64c-18-26-26-50 0-62 26 12 18 36 0 62z" fill="#10B981"/><path d="M23 66c-32-6-40-26-16-36" fill="none" stroke="#047857" stroke-width="7" stroke-linecap="round"/><path d="M23 66c32-6 40-26 16-36" fill="none" stroke="#047857" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(206 106)"><path d="M12 146c6-42 28-64 60-64s54 22 60 64v66H12z" fill="#1D4ED8" stroke="#13294B" stroke-width="3"/><circle cx="72" cy="54" r="31" fill="#C6885E" stroke="#13294B" stroke-width="3"/><path d="M36 56c-6-32 16-48 38-48 24 0 42 18 36 48-8-18-24-22-36-18-12-4-26 2-38 18z" fill="#271E1A"/><circle cx="60" cy="53" r="3.4" fill="#13294B"/><circle cx="84" cy="53" r="3.4" fill="#13294B"/><path d="M62 66q10 8 20 0" fill="#FFFFFF" stroke="#13294B" stroke-width="2"/></g><g transform="translate(310 158)"><path d="M16 96c4-28 22-42 44-42s40 14 44 42v62H16z" fill="#FF6B4A" stroke="#13294B" stroke-width="3"/><path d="M20 112h80M20 128h80" stroke="#FFF0EC" stroke-width="6"/><circle cx="60" cy="36" r="25" fill="#CF9368" stroke="#13294B" stroke-width="3"/><path d="M34 32c2-20 16-28 28-28 16 0 28 10 26 28-10-12-20-12-26-10-10-2-20 0-28 10z" fill="#271E1A"/><circle cx="51" cy="36" r="3.2" fill="#13294B"/><circle cx="70" cy="36" r="3.2" fill="#13294B"/><path d="M51 47q9 8 18 0" fill="#FFFFFF" stroke="#13294B" stroke-width="2"/></g><g transform="translate(274 260)"><rect x="0" y="0" width="128" height="82" rx="12" fill="#13294B" stroke="#0B192C" stroke-width="3"/><rect x="8" y="8" width="112" height="66" rx="7" fill="#FFF9F0"/><rect x="20" y="22" width="24" height="32" rx="6" fill="#FF6B4A"/><rect x="52" y="22" width="24" height="32" rx="6" fill="#38BDF8"/><rect x="84" y="22" width="24" height="32" rx="6" fill="#10B981"/></g><g fill="#F5B700"><circle cx="292" cy="82" r="5"/><circle cx="386" cy="96" r="6"/><circle cx="424" cy="128" r="4"/></g></svg>'
-  };
+
   var payments = {
     upi: '<svg viewBox="0 0 112 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPI"><rect x="0.75" y="0.75" width="110.5" height="34.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="45" y="23.5" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="14.5" font-weight="800" font-style="italic" fill="#13294B">UPI</text><polygon points="67,10 77,18 67,26" fill="#097939"/><polygon points="73,10 83,18 73,26" fill="#FF6B00" opacity="0.92"/></svg>',
     gpay: '<svg viewBox="0 0 112 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPay"><rect x="0.75" y="0.75" width="110.5" height="34.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="30" cy="18" r="7.5" fill="none" stroke="#4285F4" stroke-width="3" stroke-dasharray="12 36" stroke-dashoffset="-2"/><circle cx="30" cy="18" r="7.5" fill="none" stroke="#EA4335" stroke-width="3" stroke-dasharray="12 36" stroke-dashoffset="10"/><circle cx="30" cy="18" r="7.5" fill="none" stroke="#FBBC05" stroke-width="3" stroke-dasharray="11 36" stroke-dashoffset="22"/><circle cx="30" cy="18" r="7.5" fill="none" stroke="#34A853" stroke-width="3" stroke-dasharray="11 36" stroke-dashoffset="33"/><rect x="30" y="16.5" width="8" height="3" rx="1" fill="#4285F4"/><text x="64" y="23" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#3C4043">GPay</text></svg>',
@@ -26,6 +128,7 @@
     mastercard: '<svg viewBox="0 0 112 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mastercard"><rect x="0.75" y="0.75" width="110.5" height="34.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="48" cy="18" r="9" fill="#EB001B"/><circle cx="64" cy="18" r="9" fill="#F79E1B" opacity="0.88"/></svg>',
     paypal: '<svg viewBox="0 0 112 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PayPal"><rect x="0.75" y="0.75" width="110.5" height="34.5" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/><text x="56" y="23" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="13.5" font-weight="800" font-style="italic"><tspan fill="#003087">Pay</tspan><tspan fill="#0079C1">Pal</tspan></text></svg>'
   };
+
   var icons = {
     paw: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="9.5" r="2.1"/><circle cx="10.2" cy="6.2" r="2.1"/><circle cx="14.4" cy="6.2" r="2.1"/><circle cx="17.8" cy="9.7" r="2.1"/><path d="M12 11.4c-3.1 0-5.8 2.4-5.8 5.1 0 1.9 1.4 3.1 3.3 3.1.9 0 1.7-.3 2.5-.3s1.6.3 2.5.3c1.9 0 3.3-1.2 3.3-3.1 0-2.7-2.7-5.1-5.8-5.1z"/></svg>',
     sound: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/></svg>',
@@ -40,5 +143,15 @@
     close: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
     arrowDown: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg>'
   };
-  window.STORYPAWS_ASSETS = { mascots: mascots, heroes: heroes, payments: payments, icons: icons, renderPaymentBadges: function (keys) { return (keys || []).map(function (k) { return '<span class="pay-badge">' + (payments[k] || "") + '</span>'; }).join(""); } };
+
+  window.STORYPAWS_ASSETS = {
+    mascots: mascots,
+    payments: payments,
+    icons: icons,
+    renderPaymentBadges: function (keys) {
+      return (keys || []).map(function (k) {
+        return '<span class="pay-badge">' + (payments[k] || "") + '</span>';
+      }).join("");
+    }
+  };
 })();

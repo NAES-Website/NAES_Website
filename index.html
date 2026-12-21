@@ -98,15 +98,16 @@
           </div>
         </div>
 
-        <!-- Culturally Authentic Family Reading Hero Illustration -->
-        <div class="hero-art-card">
-          <div class="hero-art-stage" id="heroArtStage"></div>
-          <div class="hero-art-caption">
-            <div class="scene-switch" role="group" aria-label="Switch family reading scene">
-              <button type="button" class="scene-btn active" data-scene="heroIndia" aria-pressed="true">India Family</button>
-              <button type="button" class="scene-btn" data-scene="heroOceania" aria-pressed="false">Oceania Family</button>
-            </div>
+        <!-- StoryPaws 6 Animal Guides Showcase -->
+        <div class="hero-art-card" aria-label="StoryPaws 6 Animal Reading Guides">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 4px;">
+            <span class="pill pill-coral">Meet Your 6 Reading Guides</span>
             <span class="pill pill-emerald">First 10 Lessons Free</span>
+          </div>
+          <div class="hero-mascot-grid" id="heroMascotGrid"></div>
+          <div class="hero-art-caption">
+            <span style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);">100 step-by-step phonics lessons • Zero ads</span>
+            <a class="btn btn-outline btn-sm" href="dashboard.html">Preview Map →</a>
           </div>
         </div>
       </div>
@@ -387,20 +388,14 @@
         '</article>';
       }).join("");
 
-      // Hero Family Illustration switcher
-      var heroStage = document.getElementById("heroArtStage");
-      var sceneBtns = document.querySelectorAll(".scene-btn");
-      function setHeroScene(key) {
-        heroStage.innerHTML = A.heroes[key] || A.heroes.heroIndia;
-        sceneBtns.forEach(function (b) {
-          var active = b.getAttribute("data-scene") === key;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-      }
-      sceneBtns.forEach(function (b) {
-        b.addEventListener("click", function () { setHeroScene(b.getAttribute("data-scene")); });
-      });
+      // Hero 6 Animal Reading Guides showcase
+      document.getElementById("heroMascotGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
+        return '<a class="hero-mascot-tile" href="dashboard.html#world-' + w.id + '">' +
+          '<span class="hero-mascot-img">' + A.mascots[w.mascotKey] + '</span>' +
+          '<span class="hero-mascot-name">' + w.title + '</span>' +
+          '<span class="hero-mascot-sub">' + w.range + '</span>' +
+        '</a>';
+      }).join("");
 
       // Regional Pricing Switcher (fixes INR "$0" bug + adds AUD & NZD!)
       var currentCfg = C.checkout.regional.IN;
@@ -423,7 +418,6 @@
         document.getElementById("proAnnualLine").textContent = "Or " + cfg.annual + " • Cancel anytime";
         document.getElementById("proCoaching").textContent = cfg.coachingNote;
         document.getElementById("proPaymentBadges").innerHTML = A.renderPaymentBadges(cfg.badges);
-        setHeroScene(cfg.heroKey);
       }
       regionTabs.forEach(function (t) {
         t.addEventListener("click", function () { applyRegion(t.getAttribute("data-region")); });
