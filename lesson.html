@@ -24,33 +24,42 @@
   <div class="app-stage" role="application" aria-label="StoryPaws Lesson Quest">
     <div class="stage-bg" id="habitatBg"></div>
 
-    <!-- Pinned Top-Right Exit Button (returns to the world's Habitat Activity Select) -->
-    <a class="stage-exit-btn" id="stageExitLink" href="dashboard.html" aria-label="Exit lesson back to habitat map" title="Back to Habitat">×</a>
+    <!-- Friendly StoryPaws Top Bar (replaces red X corner button) -->
+    <header class="zoo-topbar">
+      <div class="topbar-left">
+        <a class="stage-back-btn" id="stageExitLink" href="dashboard.html">← Back to Zoo</a>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-coral" id="topbarLessonBadge">Lesson Quest</span>
+      </div>
+    </header>
 
     <main class="lesson-stage-content">
-      <div class="lesson-stage-card" id="lessonContainer"></div>
+      <div class="lesson-quest-shell">
+        <!-- Left Vertical Quest Loading Bar Rail -->
+        <aside class="quest-vrail" id="questVRail" aria-label="Lesson quest vertical progress">
+          <span class="quest-vrail-title">Quest</span>
+          <div class="vbar-lg" id="questVerticalBar"></div>
+          <span class="quest-vrail-step" id="questStepText">Step 1 / 5</span>
+        </aside>
+
+        <div class="lesson-stage-card" id="lessonContainer"></div>
+      </div>
     </main>
 
-    <!-- Bottom Dark Dock with Dual Progress (Seam Bar + Centered 5-Segment Ring) & Fixed Scaffolding Buttons -->
-    <footer class="stage-dock">
-      <div class="dock-progress-seam" aria-hidden="true">
-        <div class="dock-progress-fill" id="seamProgressFill" style="width:20%;"></div>
-        <div class="dock-progress-ticks"><span></span><span></span><span></span><span></span></div>
+    <!-- Warm Light StoryPaws Bottom Toolbar -->
+    <footer class="stage-toolbar">
+      <div class="toolbar-left">
+        <button type="button" class="tool-btn" id="muteBtn" aria-pressed="false" aria-label="Toggle audio">🔊 <span class="hide-xs">Audio</span></button>
+        <div class="toolbar-lang" id="langSwitcher"></div>
+        <button type="button" class="tool-btn" id="dockGuideBtn" aria-expanded="false" aria-label="Toggle Parent Guide">📖 <span class="hide-xs">Guide</span></button>
       </div>
 
-      <div class="dock-quest-ring" id="dockQuestRing" aria-label="Lesson quest step progress"></div>
+      <div class="toolbar-status" id="dockCenterLabel"></div>
 
-      <div class="dock-left">
-        <button type="button" class="dock-icon-btn" id="muteBtn" aria-pressed="false" aria-label="Toggle audio" title="Toggle Audio">🔊</button>
-        <div class="dock-lang" id="langSwitcher"></div>
-        <button type="button" class="dock-icon-btn dark" id="dockGuideBtn" aria-expanded="false" aria-label="Toggle Parent Guide" title="Parent Guide">📖</button>
-      </div>
-
-      <div class="dock-center" id="dockCenterLabel"></div>
-
-      <div class="dock-right">
-        <button type="button" class="dock-icon-btn dark" id="rehearPromptBtn" aria-label="Rehear current prompt" title="Rehear Prompt">↻</button>
-        <button type="button" class="dock-icon-btn" id="rehearDirsBtn" aria-label="Rehear directions" title="Rehear Directions">?</button>
+      <div class="toolbar-right">
+        <button type="button" class="tool-btn" id="rehearPromptBtn" aria-label="Replay current prompt">↻ <span class="hide-xs">Replay</span></button>
+        <button type="button" class="tool-btn primary" id="rehearDirsBtn" aria-label="Hear step help">💡 <span class="hide-xs">Help</span></button>
       </div>
     </footer>
   </div>
@@ -86,7 +95,7 @@
       muteBtn.onclick = function () {
         muted = !muted;
         AU.setMuted(muted);
-        muteBtn.textContent = muted ? "🔇" : "🔊";
+        muteBtn.innerHTML = (muted ? "🔇" : "🔊") + ' <span class="hide-xs">Audio</span>';
         muteBtn.setAttribute("aria-pressed", String(muted));
       };
 
@@ -96,7 +105,8 @@
 
       if (!lesson) {
         document.getElementById("habitatBg").innerHTML = H.scenes.tiger;
-        container.innerHTML = '<span class="pill pill-coral">Lesson Not Found</span><h1>We could not find Lesson ' + (isNaN(rawId) ? "" : rawId) + '</h1><p style="color:var(--muted);">Choose any lesson from 1 to 100 on your Storybook World Map.</p><a class="btn btn-primary" href="dashboard.html">← Back to World Map</a>';
+        document.getElementById("questVerticalBar").innerHTML = H.renderVerticalBar(0, 5, "#CBD5E1", 200, "Lesson quest progress");
+        container.innerHTML = '<span class="pill pill-coral">Lesson Not Found</span><h1>We could not find Lesson ' + (isNaN(rawId) ? "" : rawId) + '</h1><p style="color:var(--muted);">Choose any lesson from 1 to 100 inside the StoryPaws Zoo.</p><a class="btn btn-primary" href="dashboard.html">← Back to Zoo Park</a>';
         return;
       }
 
@@ -104,9 +114,12 @@
       var habMeta = H.meta[world.id];
       document.getElementById("habitatBg").innerHTML = H.scenes[world.mascotKey] || H.scenes.tiger;
       document.getElementById("stageExitLink").href = "dashboard.html#world-" + world.id;
-      document.getElementById("dockCenterLabel").textContent = world.title + " • Lesson " + lesson.id;
+      document.getElementById("stageExitLink").textContent = "← Back to " + habMeta.habitat;
+      document.getElementById("topbarLessonBadge").textContent = "World " + world.id + " • Lesson " + lesson.id;
+      document.getElementById("dockCenterLabel").textContent = "World " + world.id + " • " + world.title + " • Lesson " + lesson.id;
 
       if (!G.canAccessLesson(lesson.id)) {
+        document.getElementById("questVerticalBar").innerHTML = H.renderVerticalBar(0, 5, "#CBD5E1", 200, "Locked Pro lesson");
         container.innerHTML = '<div class="world-head"><div class="mascot-box">' + A.mascots[world.mascotKey] + '</div><div>' +
           '<span class="pill pill-gold">' + esc(world.title) + ' • Pro Lesson</span>' +
           '<h1 style="margin-top:4px;">Lesson ' + lesson.id + ': ' + esc(lesson.title) + '</h1></div></div>' +
@@ -168,17 +181,17 @@
       var regionalNote = (regionCode === "IN" ? lesson.tipIndia : lesson.tipOceania).replace(/^(India tip|AU\/NZ tip):\s*/i, "");
       var regionalHeading = regionCode === "IN" ? "India Parent Coaching Tip:" : "Oceania Accent & Curriculum Tip:";
 
-      function updateDockProgress() {
+      function updateVerticalProgress() {
         var pct = Math.round((currentQuestStep / 5) * 100);
-        document.getElementById("seamProgressFill").style.width = pct + "%";
-        document.getElementById("dockQuestRing").innerHTML = H.renderRing(
-          pct, 5, savedCompletion ? "#10B981" : "#FF6B4A", 64,
-          '<span style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#FFFFFF;">' + currentQuestStep + '/5</span>',
-          "rgba(255,255,255,0.22)"
+        var color = savedCompletion || currentQuestStep === 5 ? "#10B981" : "#FF6B4A";
+        document.getElementById("questVerticalBar").innerHTML = H.renderVerticalBar(
+          pct, 5, color, 200,
+          "Lesson quest step " + currentQuestStep + " of 5"
         );
+        document.getElementById("questStepText").textContent = "Step " + currentQuestStep + " / 5";
       }
 
-      // Pinned Dock Scaffolding Buttons (Rehear Prompt + Rehear Directions)
+      // Pinned Toolbar Scaffolding Buttons (Replay Prompt + Step Help)
       document.getElementById("rehearPromptBtn").onclick = function () {
         if (currentQuestStep === 2) AU.speakWord(catchRounds[catchRoundIdx].target, 0.8);
         else if (currentQuestStep === 3) {
@@ -439,7 +452,7 @@
           gateQuizPill.className = "pill " + (quizPassed ? "pill-emerald" : "pill-sky");
           toCelebrateBtn.disabled = !(allVoiceDone && quizPassed);
           updateStepperDots();
-          updateDockProgress();
+          updateVerticalProgress();
         }
 
         function setNeedle(pct, stateCls) {
@@ -647,7 +660,7 @@
         var targetPane = document.getElementById("pane-" + currentQuestStep);
         if (targetPane) targetPane.classList.add("active");
         updateStepperDots();
-        updateDockProgress();
+        updateVerticalProgress();
         if (autoSpeak && currentQuestStep <= 4) AU.speakPrompt(I.t("step" + currentQuestStep + "Prompt"));
       }
 
@@ -677,9 +690,12 @@
           '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">' +
             '<a class="btn btn-navy" href="print.html?type=lesson&id=' + lesson.id + '">🖨️ ' + esc(I.t("printRewardBtn")) + '</a>' +
             '<a class="btn btn-primary" href="' + (lesson.id < 100 ? "lesson.html?id=" + (lesson.id + 1) : "dashboard.html") + '">' +
-              (lesson.id < 100 ? esc(I.t("nextLessonBtn")) : "Back to World Map →") + '</a>' +
+              (lesson.id < 100 ? esc(I.t("nextLessonBtn")) : "Back to Zoo Park →") + '</a>' +
           '</div>' +
-          '<div style="margin-top:14px;"><a class="btn btn-outline btn-sm" href="dashboard.html#world-' + world.id + '">← Back to ' + esc(habMeta.habitat) + '</a></div>';
+          '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">' +
+            '<a class="btn btn-outline btn-sm" href="dashboard.html#world-' + world.id + '">← Back to ' + esc(habMeta.habitat) + '</a>' +
+            '<a class="btn btn-outline btn-sm" href="dashboard.html">← Zoo Park</a>' +
+          '</div>';
       }
 
       function completeAndCelebrate() {
