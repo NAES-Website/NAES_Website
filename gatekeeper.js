@@ -418,6 +418,10 @@
         return Promise.resolve({ ok: false, message: "Parent or guardian consent is required to continue." });
       }
       this.setRegion(region);
+      if (!sb || !password) {
+        this.login(childName, email, true);
+        return Promise.resolve({ ok: true, mode: "local", message: "Profile saved on this device!" });
+      }
       return sb.auth.signUp({ email: email.trim().toLowerCase(), password: password })
         .then(function (res) {
           if (res.error) return { ok: false, message: res.error.message };
@@ -804,7 +808,7 @@
       var code = this.getOrCreateReferralCode();
       var state = loadState();
       var child = getActiveChildFrom(state);
-      var shareUrl = "https://urchin-app-z7wev.ondigitalocean.app/?ref=" + encodeURIComponent(code);
+      var shareUrl = "https://storypawsreading.com/?ref=" + encodeURIComponent(code);
       var text = (milestoneText || "My child is loving StoryPaws Structured Literacy!") +
         " Try Lessons 1–10 free + get 14 bonus Pro days with my link: " + shareUrl;
       var sb = getSupabase();

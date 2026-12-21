@@ -35,7 +35,7 @@
       </div>
       <div class="grid grid-3" style="margin-top:16px;">
         <div class="stat-tile"><div class="stat-num" id="calcRate">25%</div><div class="stat-lbl">Commission Tier</div></div>
-        <div class="stat-tile"><div class="stat-num" id="calcUsd">$237/mo</div><div class="stat-lbl">US Avg ($19/mo)</div></div>
+        <div class="stat-tile"><div class="stat-num" id="calcUsd">$237/mo</div><div class="stat-lbl">Global / AU Avg ($19/mo)</div></div>
         <div class="stat-tile"><div class="stat-num" id="calcYear">$2,850/yr</div><div class="stat-lbl">Annual Recurring</div></div>
       </div>
       <p style="font-size:0.84rem;color:var(--muted);margin-top:8px;">Tiers automatically upgrade from <strong>25%</strong> to <strong>30% recurring</strong> at 100+ active families. Payouts managed monthly via <strong>rleasa@gmail.com</strong>.</p>
@@ -131,7 +131,7 @@
         chinaTrack: document.getElementById("pChina").checked
       }).then(function (res) {
         if (!res.ok) { resEl.innerHTML = '<strong style="color:#991B1B;">' + (res.message || "Error submitting") + '</strong>'; return; }
-        var link = "https://urchin-app-z7wev.ondigitalocean.app/?ref=" + encodeURIComponent(res.partnerCode);
+        var link = "https://storypawsreading.com/?ref=" + encodeURIComponent(res.partnerCode);
         resEl.innerHTML = '<strong>🎉 Partner Code Active (' + res.tier + ' recurring)!</strong><br/>' +
           '<span style="font-size:0.86rem;">Share this link:</span><br/>' +
           '<code style="display:block;background:#FFFFFF;padding:8px;border-radius:8px;margin-top:6px;word-break:break-all;">' + link + '</code>';
