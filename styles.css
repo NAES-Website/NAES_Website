@@ -241,7 +241,8 @@ img,svg{max-width:100%}
 }
 .hero-mascot-tile:hover{transform:translateY(-2px);border-color:var(--sky)}
 .hero-mascot-img{width:76px;height:76px;border-radius:16px;overflow:hidden}
-.hero-mascot-img svg{width:100%;height:100%;display:block}
+.hero-focal-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;border:1.5px solid var(--outline)}
+.hero-mascot-img svg,.hero-mascot-img img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-mascot-name{font-family:var(--font-display);font-size:0.95rem;font-weight:700;color:var(--navy);line-height:1.15}
 .hero-mascot-sub{font-size:0.74rem;font-weight:600;color:var(--muted)}
 .hero-art-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 4px}
@@ -269,7 +270,7 @@ img,svg{max-width:100%}
   width:78px;height:78px;border-radius:18px;overflow:hidden;flex-shrink:0;
   border:1.5px solid var(--outline);background:var(--bg);
 }
-.mascot-box svg{width:100%;height:100%;display:block}
+.mascot-box svg,.mascot-box img{width:100%;height:100%;object-fit:cover;display:block}
 .world-card h3{font-size:1.25rem;color:var(--navy)}
 .world-card p{color:var(--muted);font-size:0.94rem}
 
@@ -379,7 +380,7 @@ img,svg{max-width:100%}
 }
 .sticker-card.earned{background:var(--gold-soft);border-color:var(--gold)}
 .sticker-avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;border:1.5px solid var(--outline);background:#FFFFFF}
-.sticker-avatar svg{width:100%;height:100%;display:block}
+.sticker-avatar svg,.sticker-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .sticker-card.locked .sticker-avatar{filter:grayscale(1)}
 .sticker-name{font-family:var(--font-tile);font-weight:700;font-size:0.86rem;color:var(--navy)}
 .sticker-state{font-size:0.75rem;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
@@ -868,7 +869,7 @@ body.app-body{
   border:3px solid #FFFFFF;box-shadow:0 12px 24px rgba(19,41,75,0.16);
   background:#FFF9F0;
 }
-.login-mascot-peek svg{width:100%;height:100%;display:block}
+.login-mascot-peek svg,.login-mascot-peek img{width:100%;height:100%;object-fit:cover;display:block}
 .login-card{
   background:rgba(255,255,255,0.97);border-radius:24px;padding:24px;
   box-shadow:0 20px 48px rgba(19,41,75,0.16);border-top:5px solid var(--coral);
@@ -882,7 +883,7 @@ body.app-body{
 .welcome-back-banner.open{display:flex}
 .welcome-back-info{display:flex;align-items:center;gap:10px;min-width:0}
 .welcome-back-avatar{width:46px;height:46px;border-radius:12px;overflow:hidden;border:2px solid #FFFFFF;flex-shrink:0;background:#FFFFFF}
-.welcome-back-avatar svg{width:100%;height:100%;display:block}
+.welcome-back-avatar svg,.welcome-back-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .welcome-back-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pw-wrap{position:relative;display:flex;align-items:center}
 .pw-wrap input{padding-right:68px}
@@ -909,7 +910,7 @@ body.app-body{
   width:62px;height:62px;border-radius:18px;overflow:hidden;flex-shrink:0;
   border:2.5px solid var(--coral);background:#FFF9F0;box-shadow:0 4px 12px rgba(255,107,74,0.2);
 }
-.zoo-active-avatar svg{width:100%;height:100%;display:block}
+.zoo-active-avatar svg,.zoo-active-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .zoo-greeting h1{font-size:clamp(1.25rem,2.3vw,1.65rem);color:var(--navy);margin:0 0 2px}
 .zoo-greeting p{font-size:0.86rem;color:var(--muted);font-weight:600;margin:0}
 
@@ -973,7 +974,7 @@ body.app-body{
   width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;
   border:2px solid #FFFFFF;background:#FFFFFF;box-shadow:0 4px 10px rgba(19,41,75,0.12);
 }
-.enclosure-mascot svg{width:100%;height:100%;display:block}
+.enclosure-mascot svg,.enclosure-mascot img{width:100%;height:100%;object-fit:cover;display:block}
 .enclosure-titles{min-width:0}
 .enclosure-titles h2{font-size:1.05rem;color:var(--navy);line-height:1.15;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .enclosure-titles p{font-size:0.76rem;color:var(--muted);font-weight:600;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1052,7 +1053,7 @@ body.app-body{
   border:4px solid #FFFFFF;box-shadow:0 16px 36px rgba(19,41,75,0.24);
   background:#FFF9F0;flex-shrink:0;
 }
-.habitat-mascot-large svg{width:100%;height:100%;display:block}
+.habitat-mascot-large svg,.habitat-mascot-large img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* =========================================================================
    LESSON v7 — Habitat-Immersed Quest + Vertical Quest Loading Bar Rail

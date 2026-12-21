@@ -95,13 +95,11 @@
           </div>
         </div>
 
-        <!-- StoryPaws 6 Animal Guides Showcase -->
-        <div class="hero-art-card" aria-label="StoryPaws 6 Animal Reading Guides">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 4px;">
-            <span class="pill pill-coral">6 Animal Worlds</span>
-          </div>
-          <div class="hero-mascot-grid" id="heroMascotGrid"></div>
-          <div class="hero-art-caption" style="justify-content:flex-end;">
+        <!-- StoryPaws Focal 3D Hero Illustration -->
+        <div class="hero-art-card" aria-label="StoryPaws 3D reading scene">
+          <img class="hero-focal-img" src="hero-storypaws-3d.jpg" alt="Beginning and ESL learners reading together with StoryPaws" width="640" height="480" fetchpriority="high" decoding="async" />
+          <div class="hero-art-caption">
+            <span style="font-family:var(--font-tile);font-weight:700;font-size:0.88rem;color:var(--navy);">100 lessons · 6 worlds</span>
             <a class="btn btn-outline btn-sm" href="dashboard.html">Open Zoo →</a>
           </div>
         </div>
@@ -369,14 +367,6 @@
             '<a class="btn btn-outline btn-sm" href="dashboard.html#world-' + w.id + '">Preview World →</a>' +
           '</div>' +
         '</article>';
-      }).join("");
-
-      document.getElementById("heroMascotGrid").innerHTML = window.STORYPAWS_WORLDS.map(function (w) {
-        return '<a class="hero-mascot-tile" href="dashboard.html#world-' + w.id + '">' +
-          '<span class="hero-mascot-img">' + A.mascots[w.mascotKey] + '</span>' +
-          '<span class="hero-mascot-name">' + w.title + '</span>' +
-          '<span class="hero-mascot-sub">' + w.range + '</span>' +
-        '</a>';
       }).join("");
 
       var currentCfg = C.checkout.regional.IN;

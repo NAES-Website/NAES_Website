@@ -43,6 +43,7 @@
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; background: #FFFDF9;
     }
     .trading-card svg { width: 72px; height: 72px; }
+    .trading-card img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; display: block; }
     .tracker-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
     .paw-cell {
       aspect-ratio: 1 / 1; border: 1.5px solid #CBD5E1; border-radius: 10px;
@@ -149,6 +150,7 @@
         return;
       }
 
+      // Default: Earned Lesson Reward Sheet + 2 Cut-Out Collectible Trading Cards
       var lid = Number(params.get("id") || "1");
       var lesson = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === lid; })[0];
       if (!lesson) {

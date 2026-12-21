@@ -7,110 +7,12 @@
 // =========================================================================
 (function () {
   var mascots = {
-    tiger: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiger Tones mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#FFF0EC"/>' +
-      '<circle cx="29" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="29" cy="34" r="7" fill="#FFD1BD"/>' +
-      '<circle cx="91" cy="34" r="14" fill="#FF8A5B" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="91" cy="34" r="7" fill="#FFD1BD"/>' +
-      '<ellipse cx="60" cy="68" rx="34" ry="30" fill="#FF7F50" stroke="#13294B" stroke-width="3"/>' +
-      '<path d="M52 40l4 10 4-10 4 10 4-10" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M28 66h10M82 66h10M30 74h9M81 74h9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
-      '<ellipse cx="60" cy="77" rx="18" ry="13" fill="#FFF9F0"/>' +
-      '<circle cx="46" cy="61" r="4.5" fill="#13294B"/><circle cx="47.5" cy="59.5" r="1.5" fill="#FFFFFF"/>' +
-      '<circle cx="74" cy="61" r="4.5" fill="#13294B"/><circle cx="75.5" cy="59.5" r="1.5" fill="#FFFFFF"/>' +
-      '<path d="M55 71c0-3 10-3 10 0 0 3-5 6-5 6s-5-3-5-6z" fill="#13294B"/>' +
-      '<path d="M52 80q8 7 16 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M35 92q25 14 50 0l-6 14q-19 8-38 0z" fill="#38BDF8" stroke="#13294B" stroke-width="2.5"/>' +
-      '<circle cx="22" cy="92" r="6" fill="#FF6B4A"/><circle cx="38" cy="106" r="5" fill="#38BDF8"/><circle cx="96" cy="92" r="6" fill="#F5B700"/>' +
-      '<circle cx="92" cy="18" r="2.5" fill="#F5B700"/><circle cx="102" cy="24" r="2" fill="#FF6B4A"/>' +
-      '</svg>',
-
-    elephant: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elephant Echoes mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#E0F4FD"/>' +
-      '<ellipse cx="26" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/>' +
-      '<ellipse cx="28" cy="60" rx="11" ry="16" fill="#FFC0B2"/>' +
-      '<ellipse cx="94" cy="60" rx="20" ry="26" fill="#38BDF8" stroke="#13294B" stroke-width="3"/>' +
-      '<ellipse cx="92" cy="60" rx="11" ry="16" fill="#FFC0B2"/>' +
-      '<circle cx="60" cy="60" r="29" fill="#5ECBF9" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="48" cy="54" r="4.2" fill="#13294B"/><circle cx="49.5" cy="52.5" r="1.4" fill="#FFFFFF"/>' +
-      '<circle cx="72" cy="54" r="4.2" fill="#13294B"/><circle cx="73.5" cy="52.5" r="1.4" fill="#FFFFFF"/>' +
-      '<ellipse cx="42" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/>' +
-      '<ellipse cx="78" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity="0.7"/>' +
-      '<path d="M53 68c-2 15-1 28 11 28 7 0 9-6 6-10" fill="#5ECBF9" stroke="#13294B" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M98 22q10 10 0 20M105 16q16 16 0 32" fill="none" stroke="#F5B700" stroke-width="3.2" stroke-linecap="round"/>' +
-      '<path d="M56 31q4-8 8 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
-      '</svg>',
-
-    monkey: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monkey Morphs mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#E7F9F1"/>' +
-      '<circle cx="25" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="25" cy="56" r="7" fill="#F2CFA8"/>' +
-      '<circle cx="95" cy="56" r="13" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="95" cy="56" r="7" fill="#F2CFA8"/>' +
-      '<circle cx="60" cy="54" r="30" fill="#9C6644" stroke="#13294B" stroke-width="3"/>' +
-      '<path d="M40 50c0-11 20-12 20-2 0-10 20-9 20 2 0 15-9 26-20 26s-20-11-20-26z" fill="#F2CFA8"/>' +
-      '<circle cx="49" cy="50" r="4" fill="#13294B"/><circle cx="50.5" cy="48.5" r="1.4" fill="#FFFFFF"/>' +
-      '<circle cx="71" cy="50" r="4" fill="#13294B"/><circle cx="72.5" cy="48.5" r="1.4" fill="#FFFFFF"/>' +
-      '<path d="M51 64q9 8 18 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/>' +
-      '<rect x="28" y="84" width="32" height="22" rx="6" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/>' +
-      '<circle cx="60" cy="95" r="5" fill="#FF6B4A"/>' +
-      '<rect x="60" y="84" width="32" height="22" rx="6" fill="#10B981" stroke="#13294B" stroke-width="2.5"/>' +
-      '<circle cx="60" cy="95" r="5" fill="#FF6B4A"/>' +
-      '<path d="M56 24q6-9 10 0" fill="none" stroke="#13294B" stroke-width="2.8" stroke-linecap="round"/>' +
-      '</svg>',
-
-    peacock: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peacock Pitches mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#FFF7DB"/>' +
-      '<g stroke="#13294B" stroke-width="2">' +
-      '<ellipse cx="60" cy="36" rx="11" ry="21" fill="#10B981"/>' +
-      '<ellipse cx="38" cy="46" rx="11" ry="20" transform="rotate(-32 38 46)" fill="#0D9488"/>' +
-      '<ellipse cx="82" cy="46" rx="11" ry="20" transform="rotate(32 82 46)" fill="#0D9488"/>' +
-      '<ellipse cx="26" cy="68" rx="10" ry="18" transform="rotate(-62 26 68)" fill="#10B981"/>' +
-      '<ellipse cx="94" cy="68" rx="10" ry="18" transform="rotate(62 94 68)" fill="#10B981"/>' +
-      '</g>' +
-      '<circle cx="60" cy="25" r="5" fill="#F5B700"/><circle cx="32" cy="36" r="4.5" fill="#F5B700"/><circle cx="88" cy="36" r="4.5" fill="#F5B700"/>' +
-      '<circle cx="18" cy="62" r="4" fill="#38BDF8"/><circle cx="102" cy="62" r="4" fill="#38BDF8"/>' +
-      '<ellipse cx="60" cy="84" rx="21" ry="22" fill="#0284C7" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="60" cy="59" r="17" fill="#0EA5E9" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="53" cy="56" r="3.4" fill="#13294B"/><circle cx="54" cy="55" r="1.2" fill="#FFFFFF"/>' +
-      '<circle cx="67" cy="56" r="3.4" fill="#13294B"/><circle cx="68" cy="55" r="1.2" fill="#FFFFFF"/>' +
-      '<polygon points="55,62 65,62 60,70" fill="#F5B700" stroke="#13294B" stroke-width="2"/>' +
-      '<path d="M54 43l-3-8M60 42v-9M66 43l3-8" stroke="#13294B" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="51" cy="34" r="2.2" fill="#F5B700"/><circle cx="60" cy="32" r="2.2" fill="#FF6B4A"/><circle cx="69" cy="34" r="2.2" fill="#F5B700"/>' +
-      '</svg>',
-
-    panda: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda Puzzles mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#E7F9F1"/>' +
-      '<circle cx="32" cy="34" r="13" fill="#13294B"/>' +
-      '<circle cx="88" cy="34" r="13" fill="#13294B"/>' +
-      '<ellipse cx="60" cy="64" rx="34" ry="31" fill="#FFFFFF" stroke="#13294B" stroke-width="3"/>' +
-      '<ellipse cx="44" cy="58" rx="9" ry="11" transform="rotate(-12 44 58)" fill="#13294B"/>' +
-      '<ellipse cx="76" cy="58" rx="9" ry="11" transform="rotate(12 76 58)" fill="#13294B"/>' +
-      '<circle cx="45" cy="58" r="3.5" fill="#FFFFFF"/><circle cx="46" cy="57" r="1.4" fill="#13294B"/>' +
-      '<path d="M71 58q5-5 10 0" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#13294B"/>' +
-      '<path d="M53 77q7 6 14 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M35 89q25 13 50 0l-5 13q-20 8-40 0z" fill="#FF6B4A" stroke="#13294B" stroke-width="2.5"/>' +
-      '<circle cx="42" cy="58" r="15" fill="rgba(56,189,248,0.18)" stroke="#B45309" stroke-width="3.5"/>' +
-      '<line x1="30" y1="69" x2="18" y2="82" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>' +
-      '</svg>',
-
-    dragon: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dragon Decisions mascot">' +
-      '<rect width="120" height="120" rx="24" fill="#FFF0EC"/>' +
-      '<path d="M22 66L10 54l16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/>' +
-      '<path d="M98 66l12-12-16-4z" fill="#FF8A5B" stroke="#13294B" stroke-width="2.5"/>' +
-      '<path d="M40 32l-4-14 14 8zM80 32l4-14-14 8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/>' +
-      '<ellipse cx="60" cy="58" rx="30" ry="27" fill="#34D399" stroke="#13294B" stroke-width="3"/>' +
-      '<circle cx="47" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/>' +
-      '<circle cx="73" cy="54" r="9.5" fill="rgba(255,255,255,0.6)" stroke="#13294B" stroke-width="2.8"/>' +
-      '<line x1="56.5" y1="54" x2="63.5" y2="54" stroke="#13294B" stroke-width="2.8"/>' +
-      '<circle cx="47" cy="54" r="3.4" fill="#13294B"/><circle cx="73" cy="54" r="3.4" fill="#13294B"/>' +
-      '<path d="M51 70q9 7 18 0" fill="none" stroke="#13294B" stroke-width="2.5" stroke-linecap="round"/>' +
-      '<path d="M32 82l28 8 28-8v22l-28 8-28-8z" fill="#F5B700" stroke="#13294B" stroke-width="2.5"/>' +
-      '<line x1="60" y1="90" x2="60" y2="112" stroke="#13294B" stroke-width="2.2"/>' +
-      '<circle cx="60" cy="18" r="3" fill="#F5B700"/><circle cx="24" cy="24" r="2.4" fill="#FF6B4A"/><circle cx="96" cy="24" r="2.4" fill="#38BDF8"/>' +
-      '</svg>'
+    tiger: '<img class="mascot-img" src="mascot-tiger.jpg" alt="Tiger Tones mascot" width="120" height="120" loading="lazy" decoding="async" />',
+    elephant: '<img class="mascot-img" src="mascot-elephant.jpg" alt="Elephant Echoes mascot" width="120" height="120" loading="lazy" decoding="async" />',
+    monkey: '<img class="mascot-img" src="mascot-monkey.jpg" alt="Monkey Morphs mascot" width="120" height="120" loading="lazy" decoding="async" />',
+    peacock: '<img class="mascot-img" src="mascot-peacock.jpg" alt="Peacock Pitches mascot" width="120" height="120" loading="lazy" decoding="async" />',
+    panda: '<img class="mascot-img" src="mascot-panda.jpg" alt="Panda Puzzles mascot" width="120" height="120" loading="lazy" decoding="async" />',
+    dragon: '<img class="mascot-img" src="mascot-dragon.jpg" alt="Dragon Decisions mascot" width="120" height="120" loading="lazy" decoding="async" />'
   };
 
   var payments = {
