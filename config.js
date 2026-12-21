@@ -7,7 +7,7 @@ window.STORYPAWS_CONFIG = {
   tagline: "Joyful Science-of-Reading Adventures for Ages 4–9",
   standardBadge: "Backed by the NAES Structured Literacy Standard",
   supportEmail: "support@storypawsreading.com",
-  release: "storypaws@4.0.0",
+  release: "storypaws@5.0.0",
   freeLessonsCount: 10,
 
   // Regional pricing & checkout links (India, Australia, New Zealand, Global)
@@ -81,14 +81,20 @@ window.STORYPAWS_CONFIG = {
   sentry: {
     dsn: "",
     environment: "production",
-    release: "storypaws@4.0.0",
+    release: "storypaws@5.0.0",
     tracesSampleRate: 0.25
   },
 
-  // Optional Supabase credentials for cross-device cloud accounts
+  // Pre-recorded studio MP3 pack (set studioBaseUrl when Azure/OpenAI/ElevenLabs MP3s are uploaded)
+  audio: {
+    studioBaseUrl: "",
+    preferStudioMp3: false
+  },
+
+  // Supabase cloud sync (NAES-APP — Row-Level Security enabled)
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://jfoujcqbvfkpuzpdvqxe.supabase.co",
+    anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impmb3VqY3FidmZrcHV6cGR2cXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxMjY0OTMsImV4cCI6MjA4OTcwMjQ5M30.rqKM5rB9EThys0PxFwwwr1OhLaPGd6QdCfAAaQDdi44"
   }
 };
 
