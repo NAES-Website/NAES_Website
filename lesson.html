@@ -22,8 +22,8 @@
         </span>
       </a>
       <div class="header-actions">
-        <button id="muteBtn" type="button" class="btn btn-outline btn-sm" aria-pressed="false">Audio On</button>
-        <a class="btn btn-navy btn-sm" href="dashboard.html">← Adventure Map</a>
+        <button id="muteBtn" type="button" class="btn btn-outline btn-sm" aria-pressed="false" aria-label="Toggle lesson audio">Audio On</button>
+        <a class="btn btn-navy btn-sm" href="dashboard.html" aria-label="Back to Adventure Map">← <span class="hide-xs">Adventure </span>Map</a>
       </div>
     </div>
   </header>
@@ -52,7 +52,7 @@
       document.getElementById("brandPaw").innerHTML = A.icons.paw;
       var muteBtn = document.getElementById("muteBtn");
       function updateMuteUI() {
-        muteBtn.innerHTML = (muted ? A.icons.mute : A.icons.sound) + " <span>" + (muted ? "Muted" : "Audio On") + "</span>";
+        muteBtn.innerHTML = (muted ? A.icons.mute : A.icons.sound) + ' <span class="hide-xs">' + (muted ? "Muted" : "Audio On") + '</span><span class="show-xs">' + (muted ? "Off" : "On") + '</span>';
         muteBtn.setAttribute("aria-pressed", String(muted));
       }
       updateMuteUI();

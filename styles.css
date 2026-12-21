@@ -429,6 +429,8 @@ img,svg{max-width:100%}
 .footer-links a{font-family:var(--font-tile);font-weight:600;color:var(--navy);min-height:48px;display:inline-flex;align-items:center}
 .footer-links a:hover{color:var(--coral-hover);text-decoration:underline}
 
+.show-xs{display:none}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px){
   .hero-grid,.dash-hero,.map-layout{grid-template-columns:1fr}
@@ -440,6 +442,12 @@ img,svg{max-width:100%}
   .mobile-dash-tabs{display:flex}
 }
 @media (max-width: 640px){
+  .hide-xs{display:none}
+  .show-xs{display:inline}
+  .header-inner{gap:8px}
+  .header-actions{gap:6px}
+  .brand-mark{width:36px;height:36px}
+  .btn-sm{padding:10px 12px;font-size:0.84rem}
   .container{padding:0 16px}
   .grid-2,.grid-3,.pricing-grid{grid-template-columns:1fr}
   .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
