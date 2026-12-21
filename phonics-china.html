@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英语自然拼读 Phonics 在线课程 — StoryPaws 中国</title>
+  <meta name="description" content="基于 Science of Reading（阅读科学）的 100 节系统自然拼读课程，适合零基础及英语初学者。前 10 课永久免费，完整版仅 ¥39/月。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E85535'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='700' fill='%23FFF9F0'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "StoryPaws 英语自然拼读 Phonics（中国版）",
+    "description": "100 节循序渐进的系统自然拼读课程，适合所有英语零基础与 ESL 学习者。前 10 课免费。",
+    "provider": { "@type": "Organization", "name": "StoryPaws", "url": "https://urchin-app-z7wev.ondigitalocean.app/" },
+    "offers": { "@type": "Offer", "price": "39", "priceCurrency": "CNY" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" id="headerBrand" href="index.html">StoryPaws</a><div class="header-actions"><a class="btn btn-outline btn-sm" href="partners.html#china-kit">合作方案</a><a class="btn btn-primary btn-sm" href="lesson.html?id=1">免费试学 L1 →</a></div></div></header>
+  <main class="container" style="padding:44px 20px 64px;max-width:980px;">
+    <section class="hero-grid" style="margin-bottom:44px;">
+      <div class="hero-copy">
+        <span class="pill pill-coral">中国 • Science of Reading 自然拼读</span>
+        <h1>每天 10 分钟，见词能读、听音能拼——不再死记硬背。</h1>
+        <p class="lead">6 大动物主题栖息地、100 节互动自然拼读任务，专为英语初学者与 ESL 学习者打造。<strong>仅 ¥39/月（对比 ¥800–¥2,000/月线下外教自然拼读课）。</strong></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="lesson.html?id=1">立即免费体验第 1 课 →</a>
+          <a class="btn btn-outline" href="https://buy.stripe.com/aFa7sN2XEgWTgNL9iO5kk06" target="_blank" rel="noopener">开通 ¥39/月完整版</a>
+        </div>
+      </div>
+      <div class="phonics-widget">
+        <div class="widget-head"><strong class="widget-title">30 秒拼读互动体验</strong><span class="pill pill-sky" id="demoStatus">点击字母听发音</span></div>
+        <div class="tile-group phonics-ltr" style="justify-content:center;margin:10px 0;">
+          <button type="button" class="phoneme-tile" data-s="s">s</button>
+          <button type="button" class="phoneme-tile" data-s="a">a</button>
+          <button type="button" class="phoneme-tile" data-s="t">t</button>
+        </div>
+        <button type="button" class="btn btn-sky btn-block" id="demoBlendBtn">听并拼读 "sat" →</button>
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-bottom:36px;">
+      <article class="card"><span class="pill pill-sky" style="align-self:flex-start;">发音纠偏</span><h3>针对中文母语者</h3><p style="color:var(--muted);">自带 /th/、/r/ 与 /l/、短元音及词尾辅音引导提示，结合实时麦克风跟读检测。</p></article>
+      <article class="card"><span class="pill pill-emerald" style="align-self:flex-start;">高性价比</span><h3>¥39 / 月</h3><p style="color:var(--muted);">第 1–10 课永久免费。完整 100 课仅 ¥39/月，通过 Stripe 安全结算（Visa、Mastercard、Apple Pay、Google Pay）。</p></article>
+      <article class="card"><span class="pill pill-gold" style="align-self:flex-start;">机构合作</span><h3>微信 &amp; 园所批量方案</h3><p style="color:var(--muted);">双语幼儿园、老师与达人可申请 <a href="partners.html#china-kit" style="color:var(--sky);font-weight:700;">25%–30% 持续分佣</a>及批量席位。</p></article>
+    </section>
+  </main>
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="audio-engine.js"></script>
+  <script>
+    document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("中国 • 自然拼读 Phonics");
+    document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+    window.STORYPAWS_GATEKEEPER.setRegion("CN");
+    window.STORYPAWS_GATEKEEPER.trackEvent("seo_landing_view", { market: "CN" });
+    var st = document.getElementById("demoStatus");
+    document.querySelectorAll("[data-s]").forEach(function (b) {
+      b.onclick = function () { var s = b.getAttribute("data-s"); st.textContent = "发音 /" + s + "/"; window.STORYPAWS_AUDIO.speakPhoneme(s); };
+    });
+    document.getElementById("demoBlendBtn").onclick = function () {
+      st.textContent = '拼读成功: "sat"!';
+      window.STORYPAWS_AUDIO.speakWord("sat", 0.82);
+    };
+  </script>
+</body>
+</html>

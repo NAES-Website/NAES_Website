@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprenda a Ler em Inglês (Phonics) — StoryPaws Brasil</title>
+  <meta name="description" content="100 lições passo a passo de Phonics e leitura em inglês para iniciantes e alunos ESL no Brasil. Lições 1–10 grátis, depois R$29/mês." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310B981'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' font-weight='700' fill='%23FFF9F0'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "StoryPaws Inglês & Phonics Brasil",
+    "description": "100 missões de leitura em inglês baseadas na Ciência da Leitura. Lições 1–10 gratuitas.",
+    "provider": { "@type": "Organization", "name": "StoryPaws", "url": "https://urchin-app-z7wev.ondigitalocean.app/" },
+    "offers": { "@type": "Offer", "price": "29", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="brand" id="headerBrand" href="index.html">StoryPaws</a><div class="header-actions"><a class="btn btn-outline btn-sm" href="partners.html">Parceiros</a><a class="btn btn-primary btn-sm" href="lesson.html?id=1">Começar Grátis →</a></div></div></header>
+  <main class="container" style="padding:44px 20px 64px;max-width:980px;">
+    <section class="hero-grid" style="margin-bottom:44px;">
+      <div class="hero-copy">
+        <span class="pill pill-emerald">Brasil • Ciência da Leitura &amp; Phonics</span>
+        <h1>Leia Inglês com Confiança em Apenas 10 Minutos por Dia.</h1>
+        <p class="lead">100 lições interativas em 6 habitats animais para iniciantes e estudantes de inglês (ESL) — sem decorar listas de palavras. <strong>R$29/mês vs R$250–R$600/mês em cursos particulares.</strong></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="lesson.html?id=1">Testar Lição 1 Grátis →</a>
+          <a class="btn btn-outline" href="https://buy.stripe.com/5kQ7sNfKq0XV0ON8eK5kk09" target="_blank" rel="noopener">Assinar por R$29/mês</a>
+        </div>
+      </div>
+      <div class="phonics-widget">
+        <div class="widget-head"><strong class="widget-title">Demo de 30 Segundos</strong><span class="pill pill-sky" id="demoStatus">Toque nas letras</span></div>
+        <div class="tile-group phonics-ltr" style="justify-content:center;margin:10px 0;">
+          <button type="button" class="phoneme-tile" data-s="s">s</button>
+          <button type="button" class="phoneme-tile" data-s="a">a</button>
+          <button type="button" class="phoneme-tile" data-s="t">t</button>
+        </div>
+        <button type="button" class="btn btn-sky btn-block" id="demoBlendBtn">Ouvir e Juntar "sat" →</button>
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-bottom:36px;">
+      <article class="card"><span class="pill pill-coral" style="align-self:flex-start;">Pronúncia</span><h3>Guia para Brasileiros</h3><p style="color:var(--muted);">Apoio claro para /th/, consoantes finais e vogais curtas vs longas com afinador de voz ao vivo.</p></article>
+      <article class="card"><span class="pill pill-gold" style="align-self:flex-start;">Preço Justo</span><h3>R$29 / mês</h3><p style="color:var(--muted);">Lições 1–10 grátis para sempre. Acesso completo via Stripe (Visa, Mastercard, Apple Pay e Google Pay).</p></article>
+      <article class="card"><span class="pill pill-sky" style="align-self:flex-start;">Sem Anúncios</span><h3>Seguro para Famílias</h3><p style="color:var(--muted);">Zero anúncios, Parent Gate, até 3 perfis e cartões imprimíveis desbloqueados ao concluir cada lição.</p></article>
+    </section>
+  </main>
+  <footer class="site-footer" id="siteFooter"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="monitoring.js"></script><script src="assets-svg.js"></script><script src="audio-engine.js"></script>
+  <script>
+    document.getElementById("headerBrand").innerHTML = window.STORYPAWS_ASSETS.renderBrandLogo("Brasil • English Phonics");
+    document.getElementById("siteFooter").innerHTML = window.STORYPAWS_ASSETS.renderSiteFooter();
+    window.STORYPAWS_GATEKEEPER.setRegion("BR");
+    window.STORYPAWS_GATEKEEPER.trackEvent("seo_landing_view", { market: "BR" });
+    var st = document.getElementById("demoStatus");
+    document.querySelectorAll("[data-s]").forEach(function (b) {
+      b.onclick = function () { var s = b.getAttribute("data-s"); st.textContent = "Som /" + s + "/"; window.STORYPAWS_AUDIO.speakPhoneme(s); };
+    });
+    document.getElementById("demoBlendBtn").onclick = function () {
+      st.textContent = 'Palavra: "sat"!';
+      window.STORYPAWS_AUDIO.speakWord("sat", 0.82);
+    };
+  </script>
+</body>
+</html>
