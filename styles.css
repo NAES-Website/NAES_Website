@@ -394,6 +394,7 @@ img,svg{max-width:100%}
   padding:14px 16px;font-size:0.93rem;color:var(--on-sky-soft);margin-top:14px;
 }
 .tip-box.india{background:var(--gold-soft);border-color:#f0c94a;color:var(--on-gold-soft)}
+.sound-chips{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .word-chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .chain-tile{
   min-height:52px;padding:10px 20px;border-radius:14px;
@@ -401,6 +402,93 @@ img,svg{max-width:100%}
   font-size:1.25rem;font-weight:700;cursor:pointer;
 }
 .chain-arrow{font-weight:800;color:var(--coral-hover);font-size:1.25rem}
+
+/* GuitarTuna-Style Voice Phonics Tuner */
+.tuner-card{
+  background:var(--surface);border:2px solid var(--sky);border-radius:20px;
+  padding:22px;margin-top:20px;box-shadow:var(--shadow-sm);
+  transition:border-color .2s ease;
+}
+.tuner-card.all-done{border-color:var(--emerald-dark)}
+.tuner-steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tuner-step{
+  min-height:48px;padding:10px 14px;border-radius:999px;
+  border:1.5px solid var(--outline);background:var(--bg);color:var(--navy);
+  font-family:var(--font-tile);font-weight:700;font-size:0.86rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tuner-step:hover{border-color:var(--sky)}
+.tuner-step.active{background:var(--navy);color:#FFFFFF;border-color:var(--navy)}
+.tuner-step.approved{background:var(--emerald-soft);color:var(--on-emerald-soft);border-color:var(--emerald-dark)}
+.tuner-step.active.approved{background:var(--emerald-dark);color:#FFFFFF;border-color:var(--emerald-dark)}
+
+.tuner-stage{
+  background:var(--bg);border:1.5px solid var(--outline);border-radius:18px;
+  padding:22px 18px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.tuner-target-label{font-family:var(--font-tile);font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)}
+.tuner-target-word{
+  font-family:var(--font-display);font-size:clamp(1.75rem,4.5vw,2.65rem);
+  font-weight:700;color:var(--navy);line-height:1.18;max-width:600px;
+}
+.tuner-hint{font-size:0.88rem;color:var(--muted);max-width:520px}
+
+.tuner-meter{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.tuner-track{
+  position:relative;width:100%;height:18px;border-radius:999px;
+  background:linear-gradient(90deg,#FEE2E2 0%,#FEF3C7 26%,#D1FAE5 38%,#A7F3D0 50%,#D1FAE5 62%,#FEF3C7 74%,#FEE2E2 100%);
+  border:1.5px solid var(--outline);overflow:visible;
+}
+.tuner-sweetspot{
+  position:absolute;left:38%;width:24%;top:-2px;bottom:-2px;
+  border:2px solid var(--emerald-dark);border-radius:999px;pointer-events:none;
+}
+.tuner-needle{
+  position:absolute;top:50%;left:var(--pos,14%);width:14px;height:28px;
+  transform:translate(-50%,-50%);border-radius:999px;
+  background:var(--navy);border:2.5px solid #FFFFFF;
+  box-shadow:0 3px 10px rgba(19,41,75,0.32);
+  transition:left .32s cubic-bezier(0.22,1,0.36,1),background .2s ease;
+}
+.tuner-needle.ok{background:var(--emerald-dark)}
+.tuner-needle.warn{background:var(--coral-hover)}
+.tuner-scale-labels{
+  width:100%;display:flex;justify-content:space-between;
+  font-family:var(--font-tile);font-size:0.72rem;font-weight:700;color:var(--muted);
+}
+.tuner-bars{display:inline-flex;align-items:flex-end;justify-content:center;gap:5px;height:36px}
+.tuner-bar{
+  width:6px;height:8px;border-radius:999px;background:var(--sky);
+  transition:height 80ms linear,background 120ms ease;
+}
+.tuner-bars.active .tuner-bar{background:var(--coral)}
+.tuner-bars.approved .tuner-bar{background:var(--emerald-dark)}
+
+@keyframes micPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,107,74,0.48)}
+  70%{box-shadow:0 0 0 12px rgba(255,107,74,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,107,74,0)}
+}
+.tuner-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.tuner-mic-btn{min-height:54px;padding:12px 26px;font-size:1rem}
+.tuner-mic-btn.listening{animation:micPulse 1.3s ease-out infinite}
+.tuner-feedback{font-weight:700;min-height:24px;font-size:0.94rem;color:var(--navy);max-width:540px}
+.tuner-feedback.ok{color:var(--on-emerald-soft)}
+.tuner-feedback.warn{color:#9A2C16}
+.tuner-feedback.info{color:var(--on-sky-soft)}
+.tuner-locale-note{font-size:0.78rem;color:var(--muted)}
+
+.gate-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin-top:20px;padding:12px 14px;border-radius:14px;
+  background:var(--apricot);border:1px solid var(--outline);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tuner-mic-btn.listening{animation:none !important;box-shadow:0 0 0 4px rgba(255,107,74,0.35)}
+  .tuner-needle{transition:none !important}
+}
 .word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .word-btn{
   min-height:52px;padding:10px 14px;border-radius:14px;

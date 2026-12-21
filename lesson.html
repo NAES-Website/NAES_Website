@@ -34,6 +34,7 @@
   <script src="monitoring.js"></script>
   <script src="assets-svg.js"></script>
   <script src="lessons-data.js"></script>
+  <script src="voice-coach.js"></script>
   <script>
     (function () {
       var A = window.STORYPAWS_ASSETS;
@@ -95,6 +96,21 @@
       }
 
       var alreadyDone = G.isCompleted(lesson.id);
+      var V = window.STORYPAWS_VOICE;
+      var voiceLocale = V.getLocale(regionCode);
+      var voiceTargets = [
+        { label: lesson.wordChain[0], target: lesson.wordChain[0], mode: "word", hint: "Target sounds: " + lesson.sounds.join(" · ") },
+        { label: lesson.wordChain[1], target: lesson.wordChain[1], mode: "word", hint: "Apply " + world.title + " strategy aloud" },
+        { label: lesson.wordChain[2], target: lesson.wordChain[2], mode: "word", hint: "Blend cleanly without guessing" },
+        { label: "Sentence", target: lesson.sentence, mode: "sentence", hint: "Read the full sentence smoothly" }
+      ];
+      var approvedSteps = voiceTargets.map(function () { return alreadyDone; });
+      var activeStepIdx = 0;
+      var quizPassed = alreadyDone;
+      var micController = null;
+      var isListening = false;
+      var advanceTimer = null;
+
       var regionalNote = (regionCode === "IN" ? lesson.tipIndia : lesson.tipOceania).replace(/^(India tip|AU\/NZ tip):\s*/i, "");
       var parentNote = lesson.parentTip.replace(/^(Tiger Tones|Elephant Echoes|Monkey Morphs|Peacock Pitches|Panda Puzzles|Dragon Decisions):\s*/i, "");
       var regionalClass = regionCode === "IN" ? "tip-box india" : "tip-box";
@@ -130,8 +146,42 @@
           '<div class="word-chain" id="wordChain"></div>' +
         '</div>' +
 
+        '<div class="tuner-card' + (alreadyDone ? ' all-done' : '') + '" id="tunerCard">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+            '<span class="exercise-tag" style="margin-bottom:0;background:var(--sky);">Exercise C • Phonics Tuner (Say It Out Loud)</span>' +
+            '<span class="pill ' + (alreadyDone ? 'pill-emerald' : 'pill-sky') + '" id="tunerProgressPill"></span>' +
+          '</div>' +
+          '<h2 style="font-size:1.3rem;margin-top:10px;margin-bottom:4px;">Say Each Sound &amp; Word to Unlock</h2>' +
+          '<p style="color:var(--muted);font-size:0.92rem;">' + V.getStrategyCue(world.id) + '</p>' +
+          '<div class="tuner-steps" id="tunerSteps" role="tablist" aria-label="Voice check targets"></div>' +
+          '<div class="tuner-stage">' +
+            '<span class="tuner-target-label" id="tunerTargetLabel">Target 1 of 4</span>' +
+            '<div class="tuner-target-word" id="tunerTargetWord"></div>' +
+            '<p class="tuner-hint" id="tunerHint"></p>' +
+            '<div class="tuner-meter" aria-hidden="true">' +
+              '<div class="tuner-track">' +
+                '<div class="tuner-sweetspot"></div>' +
+                '<div class="tuner-needle" id="tunerNeedle" style="--pos:14%;"></div>' +
+              '</div>' +
+              '<div class="tuner-scale-labels"><span>Keep trying</span><span>Approved zone</span><span>Try crisp</span></div>' +
+              '<div class="tuner-bars" id="tunerBars">' +
+                '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
+                '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
+                '<span class="tuner-bar"></span><span class="tuner-bar"></span><span class="tuner-bar"></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tuner-controls">' +
+              '<button type="button" class="btn btn-primary tuner-mic-btn" id="tunerMicBtn">' + A.icons.mic + ' <span>Tap &amp; Speak</span></button>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="tunerModelBtn">' + A.icons.sound + ' Hear Model</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="tunerParentBtn">' + A.icons.check + ' Parent Verified (No Mic)</button>' +
+            '</div>' +
+            '<p class="tuner-feedback info" id="tunerFeedback" aria-live="polite"></p>' +
+            '<p class="tuner-locale-note" id="tunerLocaleNote"></p>' +
+          '</div>' +
+        '</div>' +
+
         '<div class="exercise-card">' +
-          '<span class="exercise-tag">Exercise C • The Inquiry Deep-Dive</span>' +
+          '<span class="exercise-tag">Exercise D • Read &amp; Mastery Check</span>' +
           '<h2 style="font-size:1.25rem;margin-bottom:4px;">Read &amp; Echo Fluency Sentence</h2>' +
           '<div class="sentence-box">' + lesson.sentence + '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">' +
@@ -145,7 +195,13 @@
           '<p id="quizFeedback" style="font-weight:700;margin-top:8px;" aria-live="polite"></p>' +
         '</div>' +
 
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--outline);flex-wrap:wrap;">' +
+        '<div class="gate-bar" id="gateBar" aria-live="polite">' +
+          '<span style="font-family:var(--font-tile);font-weight:700;font-size:0.84rem;color:var(--navy);">To unlock next lesson:</span>' +
+          '<span class="pill pill-sky" id="gateVoicePill">Voice Check: 0 / 4 Approved</span>' +
+          '<span class="pill pill-sky" id="gateQuizPill">Mastery Quiz: Waiting</span>' +
+        '</div>' +
+
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:18px;border-top:1px solid var(--outline);flex-wrap:wrap;">' +
           (lesson.id > 1 ? '<a class="btn btn-outline" href="lesson.html?id=' + (lesson.id - 1) + '">← Previous Lesson</a>' : '<span></span>') +
           '<button type="button" class="btn btn-emerald" id="completeBtn"' + (alreadyDone ? "" : " disabled") + '>' +
             (lesson.id < 100 ? "Mark Complete &amp; Next Lesson →" : "Complete Lesson 100 &amp; Graduate!") +
@@ -187,6 +243,185 @@
       var qb = document.getElementById("quizBox");
       var fb = document.getElementById("quizFeedback");
       var completeBtn = document.getElementById("completeBtn");
+      var tunerCard = document.getElementById("tunerCard");
+      var tunerStepsEl = document.getElementById("tunerSteps");
+      var tunerProgressPill = document.getElementById("tunerProgressPill");
+      var tunerTargetLabel = document.getElementById("tunerTargetLabel");
+      var tunerTargetWord = document.getElementById("tunerTargetWord");
+      var tunerHint = document.getElementById("tunerHint");
+      var tunerNeedle = document.getElementById("tunerNeedle");
+      var tunerBarsEl = document.getElementById("tunerBars");
+      var tunerBars = Array.prototype.slice.call(tunerBarsEl.querySelectorAll(".tuner-bar"));
+      var tunerMicBtn = document.getElementById("tunerMicBtn");
+      var tunerModelBtn = document.getElementById("tunerModelBtn");
+      var tunerParentBtn = document.getElementById("tunerParentBtn");
+      var tunerFeedback = document.getElementById("tunerFeedback");
+      var tunerLocaleNote = document.getElementById("tunerLocaleNote");
+      var gateVoicePill = document.getElementById("gateVoicePill");
+      var gateQuizPill = document.getElementById("gateQuizPill");
+
+      function updateGateUI() {
+        var doneCount = approvedSteps.filter(Boolean).length;
+        var allVoiceDone = doneCount === voiceTargets.length;
+        tunerProgressPill.textContent = doneCount + " / " + voiceTargets.length + " Approved";
+        tunerProgressPill.className = "pill " + (allVoiceDone ? "pill-emerald" : "pill-sky");
+        tunerCard.classList.toggle("all-done", allVoiceDone);
+
+        gateVoicePill.textContent = "Voice Check: " + doneCount + " / " + voiceTargets.length + (allVoiceDone ? " Approved ✓" : " Approved");
+        gateVoicePill.className = "pill " + (allVoiceDone ? "pill-emerald" : "pill-sky");
+
+        gateQuizPill.textContent = quizPassed ? "Mastery Quiz: Passed ✓" : "Mastery Quiz: Waiting";
+        gateQuizPill.className = "pill " + (quizPassed ? "pill-emerald" : "pill-sky");
+
+        completeBtn.disabled = !(allVoiceDone && quizPassed);
+      }
+
+      function stopMic() {
+        if (micController) {
+          micController.stop();
+          micController = null;
+        }
+        isListening = false;
+        tunerMicBtn.classList.remove("listening");
+        tunerMicBtn.innerHTML = A.icons.mic + " <span>Tap &amp; Speak</span>";
+        tunerBarsEl.classList.remove("active");
+        tunerBars.forEach(function (bar) { bar.style.height = "8px"; });
+      }
+
+      function setNeedle(pct, stateCls) {
+        var clamped = Math.max(10, Math.min(90, pct));
+        tunerNeedle.style.setProperty("--pos", clamped + "%");
+        tunerNeedle.className = "tuner-needle" + (stateCls ? " " + stateCls : "");
+      }
+
+      function renderTunerSteps() {
+        tunerStepsEl.innerHTML = voiceTargets.map(function (item, idx) {
+          var cls = "tuner-step" + (idx === activeStepIdx ? " active" : "") + (approvedSteps[idx] ? " approved" : "");
+          return '<button type="button" role="tab" class="' + cls + '" data-step-idx="' + idx + '" aria-selected="' + String(idx === activeStepIdx) + '">' +
+            (approvedSteps[idx] ? A.icons.check + " " : "") + (idx + 1) + ". " + item.label +
+          '</button>';
+        }).join("");
+        tunerStepsEl.querySelectorAll("button").forEach(function (b) {
+          b.onclick = function () {
+            clearTimeout(advanceTimer);
+            stopMic();
+            activeStepIdx = Number(b.getAttribute("data-step-idx"));
+            renderActiveTunerStep();
+          };
+        });
+      }
+
+      function renderActiveTunerStep() {
+        var cur = voiceTargets[activeStepIdx];
+        renderTunerSteps();
+        tunerTargetLabel.textContent = "Target " + (activeStepIdx + 1) + " of " + voiceTargets.length + (cur.mode === "sentence" ? " • Fluency Sentence" : " • Blend Word");
+        tunerTargetWord.textContent = cur.target;
+        tunerHint.textContent = cur.hint;
+        tunerBarsEl.classList.toggle("approved", approvedSteps[activeStepIdx]);
+        if (approvedSteps[activeStepIdx]) {
+          setNeedle(50, "ok");
+          tunerFeedback.className = "tuner-feedback ok";
+          tunerFeedback.textContent = "Approved! Tap any other pill to practice again.";
+        } else {
+          setNeedle(14, "");
+          tunerFeedback.className = "tuner-feedback info";
+          tunerFeedback.textContent = V.isSupported()
+            ? 'Tap "Tap & Speak" and say "' + (cur.mode === "sentence" ? "the sentence" : cur.target) + '" aloud!'
+            : "This browser doesn’t support built-in mic recognition—practice aloud with a parent and tap Parent Verified.";
+        }
+        updateGateUI();
+      }
+
+      function approveCurrentStep(msg) {
+        approvedSteps[activeStepIdx] = true;
+        setNeedle(50, "ok");
+        tunerBarsEl.classList.add("approved");
+        tunerFeedback.className = "tuner-feedback ok";
+        tunerFeedback.textContent = msg;
+        renderTunerSteps();
+        updateGateUI();
+        V.playSuccessChime();
+        clearTimeout(advanceTimer);
+        var nextPending = approvedSteps.indexOf(false);
+        if (nextPending >= 0) {
+          advanceTimer = setTimeout(function () {
+            activeStepIdx = nextPending;
+            renderActiveTunerStep();
+          }, 900);
+        } else {
+          tunerFeedback.textContent = msg + " All 4 spoken checks approved!";
+        }
+      }
+
+      tunerMicBtn.onclick = function () {
+        if (isListening) {
+          stopMic();
+          tunerFeedback.className = "tuner-feedback info";
+          tunerFeedback.textContent = "Paused listening. Tap Speak whenever you’re ready!";
+          return;
+        }
+        clearTimeout(advanceTimer);
+        var cur = voiceTargets[activeStepIdx];
+        isListening = true;
+        tunerMicBtn.classList.add("listening");
+        tunerMicBtn.innerHTML = A.icons.mic + " <span>Listening…</span>";
+        tunerBarsEl.classList.add("active");
+        tunerBarsEl.classList.remove("approved");
+        tunerFeedback.className = "tuner-feedback info";
+        tunerFeedback.textContent = "Listening (" + voiceLocale + ")… say \"" + (cur.mode === "sentence" ? "the sentence" : cur.target) + "\" now!";
+
+        micController = V.startListening({
+          lang: voiceLocale,
+          onLevel: function (level) {
+            var weights = [0.35, 0.6, 0.85, 1.0, 0.92, 1.0, 0.82, 0.58, 0.32];
+            tunerBars.forEach(function (bar, idx) {
+              var h = 8 + Math.round(level * 26 * weights[idx]);
+              bar.style.height = h + "px";
+            });
+          },
+          onInterim: function (txt) {
+            tunerFeedback.className = "tuner-feedback info";
+            tunerFeedback.textContent = 'Hearing: "' + txt + '"…';
+          },
+          onResult: function (alts) {
+            stopMic();
+            var check = V.evaluate(alts, cur.target, cur.mode);
+            if (check.ok) {
+              approveCurrentStep(check.reason);
+            } else {
+              var needlePos = 12 + Math.round((check.score / 100) * 26);
+              setNeedle(needlePos, "warn");
+              tunerFeedback.className = "tuner-feedback warn";
+              tunerFeedback.textContent = check.reason;
+              V.playTryAgainTone();
+            }
+          },
+          onError: function (err) {
+            stopMic();
+            setNeedle(14, "warn");
+            tunerFeedback.className = "tuner-feedback warn";
+            tunerFeedback.textContent = err.message;
+          },
+          onEnd: function () {
+            if (isListening) stopMic();
+          }
+        });
+      };
+
+      tunerModelBtn.onclick = function () {
+        var cur = voiceTargets[activeStepIdx];
+        speak(cur.target, cur.mode === "sentence" ? 0.82 : 0.72);
+      };
+
+      tunerParentBtn.onclick = function () {
+        stopMic();
+        var cur = voiceTargets[activeStepIdx];
+        approveCurrentStep('Parent verified "' + (cur.mode === "sentence" ? "sentence" : cur.target) + '" aloud!');
+      };
+
+      tunerLocaleNote.textContent = "Listening accent: " + voiceLocale + " • Audio stays private in your browser (never stored by StoryPaws).";
+      renderActiveTunerStep();
+
       qb.innerHTML = lesson.quiz.options.map(function (opt) {
         return '<button type="button" class="quiz-opt" data-opt="' + opt + '"><span>' + opt + '</span><span class="opt-mark" aria-hidden="true"></span></button>';
       }).join("");
@@ -199,9 +434,13 @@
           if (btn.getAttribute("data-opt") === lesson.quiz.answer) {
             btn.classList.add("correct");
             btn.querySelector(".opt-mark").innerHTML = A.icons.check;
+            quizPassed = true;
             fb.style.color = "var(--on-emerald-soft)";
-            fb.textContent = "Awesome reading! Tap below to save your progress and continue.";
-            completeBtn.disabled = false;
+            var voiceLeft = approvedSteps.filter(function (v) { return !v; }).length;
+            fb.textContent = voiceLeft > 0
+              ? "Quiz passed! Complete " + voiceLeft + " remaining Phonics Tuner check(s) above to unlock the next lesson."
+              : "Awesome reading! Both checks passed—tap below to save your progress and continue.";
+            updateGateUI();
             speak("Awesome reading!", 0.95);
           } else {
             btn.classList.add("wrong");
@@ -212,6 +451,7 @@
       });
 
       completeBtn.onclick = function () {
+        if (!approvedSteps.every(Boolean) || !quizPassed) return;
         G.markComplete(lesson.id);
         window.location.href = lesson.id < 100 ? "lesson.html?id=" + (lesson.id + 1) : "dashboard.html";
       };
