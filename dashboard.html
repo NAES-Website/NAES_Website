@@ -5,58 +5,88 @@
   <title>100-Lesson Dashboard — NAES Reading</title><link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a><nav class="nav-links"><a href="index.html">Home</a><span id="userGreeting" style="font-weight:600;color:var(--ink);"></span><button id="authBtn" class="btn btn-outline btn-sm">Sign Out</button></nav></div></header>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pricing">Pricing</a>
+        <span id="userGreeting" style="font-weight:700;color:var(--ink);"></span>
+        <button id="authBtn" class="btn btn-outline btn-sm">Sign Out</button>
+      </nav>
+    </div>
+  </header>
   <main class="container" style="padding:32px 20px 64px;">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
-        <div><h1 style="font-size:1.6rem;">My 100-Lesson Reading Journey</h1><p id="planStatusText" style="color:var(--muted);font-size:0.95rem;"></p></div>
+        <div>
+          <h1 style="font-size:1.6rem;">My 100-Lesson Reading Journey</h1>
+          <p id="planStatusText" style="color:var(--muted);font-size:.94rem;"></p>
+        </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <a id="resumeBtn" class="btn btn-primary" href="lesson.html?id=1">Continue Next Lesson →</a>
-          <button id="demoToggleBtn" class="btn btn-outline btn-sm">Unlock Pro (Demo Test)</button>
         </div>
       </div>
       <div style="margin-top:18px;">
-        <div style="display:flex;justify-content:space-between;font-size:0.9rem;font-weight:700;"><span id="progressLabel">0 / 100 lessons completed (0%)</span><span id="streakLabel">🔥 0 day streak</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;">
+          <span id="progressLabel">0 / 100 lessons completed (0%)</span>
+          <span id="streakLabel">🔥 0 day streak</span>
+        </div>
         <div class="progress-bar-wrap"><div id="progressFill" class="progress-bar-fill" style="width:0%;"></div></div>
       </div>
       <div id="upgradeBanner" class="notice" style="display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span><strong>Lessons 11–100 are locked.</strong> Upgrade for full access using your local payment method (<span id="bannerRegion"></span>).</span>
-        <a id="bannerUpgradeLink" class="btn btn-primary btn-sm" href="index.html#pricing">See Pricing &amp; Unlock →</a>
+        <span><strong>Lessons 11–100 are part of All-Access Pro.</strong> Unlock all 5 stages (<span id="bannerRegion"></span>).</span>
+        <a class="btn btn-primary btn-sm" href="index.html#pricing">Upgrade Now →</a>
       </div>
     </div>
     <div class="stage-tabs" id="stageTabs"></div>
     <div class="lesson-grid" id="lessonGrid"></div>
   </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:support@naesreading.com">support@naesreading.com</a></div>
+      <p>© 2026 NAES Reading</p>
+    </div>
+  </footer>
   <script src="config.js"></script><script src="gatekeeper.js"></script><script src="lessons-data.js"></script>
   <script>
     const G = window.NAES_GATEKEEPER, user = G.getUser(); let activeStage = 0;
     const greeting = document.getElementById("userGreeting"), authBtn = document.getElementById("authBtn");
-    if (user) { greeting.textContent = "Hi, " + user.name; authBtn.textContent = "Sign Out"; authBtn.onclick = () => { G.logout(); window.location.href = "index.html"; }; }
-    else { greeting.textContent = "Guest Mode"; authBtn.textContent = "Sign In"; authBtn.onclick = () => { window.location.href = "login.html"; }; }
+    if (user) {
+      greeting.textContent = "Hi, " + user.name;
+      authBtn.textContent = "Sign Out";
+      authBtn.onclick = () => { G.logout(); window.location.href = "index.html"; };
+    } else {
+      greeting.textContent = "Guest Mode";
+      authBtn.textContent = "Sign In";
+      authBtn.onclick = () => { window.location.href = "login.html"; };
+    }
     function renderHeader() {
-      const p = G.getProgress(), isPro = G.isPro(), region = window.NAES_CONFIG.checkout.regional[G.getRegion()] || window.NAES_CONFIG.checkout.regional.GLOBAL;
-      document.getElementById("planStatusText").textContent = isPro ? "Plan: All-Access Pro (Lessons 1–100 Unlocked)" : "Plan: Free Starter (Lessons 1–10 Unlocked)";
+      const p = G.getProgress(), isPro = G.isPro();
+      const region = window.NAES_CONFIG.checkout.regional[G.getRegion()] || window.NAES_CONFIG.checkout.regional.GLOBAL;
+      document.getElementById("planStatusText").textContent = isPro
+        ? "Plan: All-Access Pro (Lessons 1–100 Unlocked)"
+        : "Plan: Starter Free Trial (Lessons 1–10 Unlocked)";
       document.getElementById("progressLabel").textContent = `${p.completed} / 100 lessons completed (${p.percent}%)`;
       document.getElementById("streakLabel").textContent = `🔥 ${p.streakDays} day streak`;
       document.getElementById("progressFill").style.width = `${p.percent}%`;
-      document.getElementById("resumeBtn").href = `lesson.html?id=${p.nextLessonId}`;
-      document.getElementById("resumeBtn").textContent = `Continue Lesson ${p.nextLessonId} →`;
-      const demoBtn = document.getElementById("demoToggleBtn");
-      demoBtn.textContent = isPro ? "Switch to Free (Demo)" : "Unlock All 100 (Demo Test)";
-      demoBtn.onclick = () => { if (isPro) G.resetToFreeDemo(); else G.activateProDemo(); renderAll(); };
+      const nextId = (!isPro && p.nextLessonId > 10) ? 10 : p.nextLessonId;
+      document.getElementById("resumeBtn").href = `lesson.html?id=${nextId}`;
+      document.getElementById("resumeBtn").textContent = `Continue Lesson ${nextId} →`;
       document.getElementById("upgradeBanner").style.display = isPro ? "none" : "flex";
       document.getElementById("bannerRegion").textContent = `${region.label} · ${region.price}`;
     }
     function renderTabs() {
       const tabs = document.getElementById("stageTabs");
-      tabs.innerHTML = [{ id: 0, title: "All 100 Lessons" }, ...window.NAES_STAGES].map(t => `<button class="stage-tab ${activeStage === t.id ? "active" : ""}" data-stage="${t.id}">${t.title}</button>`).join("");
+      const labels = [{ id: 0, title: "All (100)" }, ...window.NAES_STAGES.map(s => ({ id: s.id, title: s.title.replace("Stage ", "S") }))];
+      tabs.innerHTML = labels.map(t => `<button class="stage-tab ${activeStage === t.id ? "active" : ""}" data-stage="${t.id}">${t.title}</button>`).join("");
       tabs.querySelectorAll(".stage-tab").forEach(btn => btn.addEventListener("click", () => { activeStage = Number(btn.dataset.stage); renderTabs(); renderLessons(); }));
     }
     function renderLessons() {
       const list = activeStage === 0 ? window.NAES_LESSONS : window.NAES_LESSONS.filter(l => l.stage === activeStage);
       document.getElementById("lessonGrid").innerHTML = list.map(l => {
         const done = G.isCompleted(l.id), unlocked = G.canAccessLesson(l.id);
-        const badge = done ? `<span class="badge-free">✓ Completed</span>` : unlocked ? `<span class="badge-free">${l.id <= 10 ? "Free" : "Unlocked"}</span>` : `<span class="badge-lock">🔒 Pro Plan</span>`;
+        const badge = done ? `<span class="badge-free">✓ Done</span>` : unlocked ? `<span class="badge-free">${l.id <= 10 ? "Free" : "Unlocked"}</span>` : `<span class="badge-lock">🔒 Pro</span>`;
         return `<a class="lesson-tile ${done ? "completed" : ""} ${!unlocked ? "locked" : ""}" href="${unlocked ? `lesson.html?id=${l.id}` : "index.html#pricing"}"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="lesson-num">Lesson ${l.id}</span>${badge}</div><div class="lesson-title">${l.title}</div><div class="lesson-meta">Focus: ${l.sounds.slice(0, 4).join(", ")}</div></a>`;
       }).join("");
     }

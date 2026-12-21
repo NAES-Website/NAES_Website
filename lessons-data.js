@@ -1,20 +1,29 @@
 // =========================================================================
-// NAES Complete 100-Lesson Structured Literacy Curriculum
-// Aligned with the Ontario Curriculum & Science of Reading progression
+// NAES Complete 100-Lesson Structured Literacy Curriculum (v2)
+// Aligned with the Ontario Curriculum & Science of Reading progression.
+// Includes real phonics distractors, parent coaching tips & challenge prompts.
 // =========================================================================
 window.NAES_STAGES = [
-  { id: 1, title: "Stage 1: Sound Tapping", range: "Lessons 1–20", desc: "Phonemic awareness, short vowels & CVC decoding" },
-  { id: 2, title: "Stage 2: Rhyme Echoes", range: "Lessons 21–40", desc: "Word families, onset-rime & automatic blending" },
-  { id: 3, title: "Stage 3: Digraphs & Blends", range: "Lessons 41–60", desc: "Consonant digraphs (sh, ch, th, wh, ck) & initial/final blends" },
-  { id: 4, title: "Stage 4: Long Vowels & Teams", range: "Lessons 61–80", desc: "Silent-e (VCe) & high-frequency vowel teams" },
-  { id: 5, title: "Stage 5: Fluency & Mastery", range: "Lessons 81–100", desc: "R-controlled vowels, diphthongs, syllables & fluent reading" }
+  { id: 1, title: "Stage 1: Sound Tapping", range: "Lessons 1–20", ages: "Ages 4–6", desc: "Phonemic awareness, short vowels & CVC decoding" },
+  { id: 2, title: "Stage 2: Rhyme Echoes", range: "Lessons 21–40", ages: "Ages 5–6", desc: "Word families, onset-rime & automatic blending" },
+  { id: 3, title: "Stage 3: Digraphs & Blends", range: "Lessons 41–60", ages: "Ages 5–7", desc: "Consonant digraphs (sh, ch, th, wh, ck) & blends" },
+  { id: 4, title: "Stage 4: Long Vowels & Teams", range: "Lessons 61–80", ages: "Ages 6–8", desc: "Silent-e (VCe), vowel teams & soft c/g rules" },
+  { id: 5, title: "Stage 5: Fluency & Mastery", range: "Lessons 81–100", ages: "Ages 7–9", desc: "R-controlled vowels, diphthongs, syllables & fluency" }
 ];
+
+const STAGE_TIPS = {
+  1: "Tap one finger on the table for each sound (e.g., /s/ – /a/ – /t/), then slide your finger across to blend the whole word. Keep vowel sounds short and crisp.",
+  2: "Say the word family ending together (e.g., -at) so your child hears the rhyme, then swap just the starting sound to read new words faster.",
+  3: "Remind your child that two-letter digraphs (sh, ch, th, ck) make ONE single sound. For blends (bl, st, fr), listen for BOTH consonant sounds.",
+  4: "Point to the magic silent-e or vowel team together before reading. Ask: 'Does this vowel say its short sound or its name (long sound)?'",
+  5: "Break longer words into chunks (syllables) or spot prefixes/suffixes first. Have your child read the sentence twice—once for accuracy, once with smooth expression."
+};
 
 const RAW_LESSONS = [
   [1,1,"Short /a/ Sound Tapping",["s","a","t","p"],["sat","pat","tap","sap","at","as"],"Pat sat at a tap."],
-  [2,1,"Building with /m/ & /n/",["m","n","a","t"],["mat","man","pan","nap","tan","am"],"Sam and Nat tap a pan."],
-  [3,1,"Short /i/ Introduction",["i","p","t","s"],["sit","pit","tip","sip","pin","tin"],"Tim can sit at the pit."],
-  [4,1,"Blending /i/ with /n/ & /m/",["i","n","m","d"],["dim","rim","din","fin","kid","did"],"The kid did a big spin."],
+  [2,1,"Building with /m/ & /n/",["m","n","a","t"],["mat","man","pan","nap","tan","am"],"Sam taps a pan on a mat."],
+  [3,1,"Short /i/ Introduction",["i","p","t","s"],["sit","pit","tip","sip","pin","tin"],"Tim sits at a tin pit."],
+  [4,1,"Blending /i/ with /n/ & /d/",["i","n","m","d"],["dim","rim","din","fin","kid","did"],"The kid did a dip in."],
   [5,1,"Short /o/ Sound Tapping",["o","t","p","g"],["pot","top","got","log","dog","hot"],"The dog got a hot pot."],
   [6,1,"Short /o/ with /b/ & /c/",["o","b","c","m"],["cob","mob","bob","cot","dot","not"],"Bob got on the cot."],
   [7,1,"Short /u/ Sound Tapping",["u","b","g","n"],["bug","rug","hug","sun","run","fun"],"A bug can run on the rug."],
@@ -113,11 +122,38 @@ const RAW_LESSONS = [
   [100,5,"Graduation: Master Reader!",["100%","fluency","celebrate"],["confident","fluent","curious","achieve","leader","reader"],"Congratulations! You completed all 100 NAES Structured Literacy lessons and are a confident reader!"]
 ];
 
-window.NAES_LESSONS = RAW_LESSONS.map(([id, stage, title, sounds, words, sentence]) => ({
-  id, stage, title, sounds, words, sentence,
-  quiz: {
-    question: `Which word matches Lesson ${id}'s focus (${sounds.slice(0, 2).join(", ")})?`,
-    options: [words[0], "xylophone", "quantum", "orchestra"].sort(() => ((id * 7) % 3) - 1),
-    answer: words[0]
+function getDistractors(idx, answerWord, targetSounds) {
+  const candidates = [];
+  for (let step = 1; step <= 18; step++) {
+    const neighbor = RAW_LESSONS[(idx + step * 3) % RAW_LESSONS.length];
+    const w = neighbor[4][step % neighbor[4].length];
+    const low = w.toLowerCase();
+    const sharesPrimary = targetSounds[0] && targetSounds[0].length <= 3 && low.includes(targetSounds[0].replace(/[^a-z]/gi, "").toLowerCase());
+    if (low !== answerWord.toLowerCase() && !sharesPrimary && !candidates.includes(w)) {
+      candidates.push(w);
+    }
+    if (candidates.length === 3) break;
   }
-}));
+  return candidates;
+}
+
+window.NAES_LESSONS = RAW_LESSONS.map(([id, stage, title, sounds, words, sentence], idx) => {
+  const answer = words[0];
+  const distractors = getDistractors(idx, answer, sounds);
+  const options = [answer, ...distractors];
+  // Deterministic shuffle per lesson ID so the right answer isn't always first
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (id * 13 + i * 7) % (i + 1);
+    const tmp = options[i]; options[i] = options[j]; options[j] = tmp;
+  }
+  return {
+    id, stage, title, sounds, words, sentence,
+    parentTip: STAGE_TIPS[stage],
+    challenge: `Ask your child to read "${words.slice(0, 3).join(", ")}" out loud, then point to a word in the sentence that uses "${sounds[0]}".`,
+    quiz: {
+      question: `Tap the word that matches Lesson ${id}'s target sound (${sounds[0]}):`,
+      options,
+      answer
+    }
+  };
+});

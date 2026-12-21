@@ -3,63 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAES — Learn to Read in 100 Structured Lessons</title>
+  <title>NAES Reading — Learn to Read in 100 Structured Lessons (Ages 4–9)</title>
+  <meta name="description" content="Self-paced structured literacy reading program aligned with the Ontario Curriculum & Science of Reading. Try Lessons 1–10 free with audio pronunciation." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a class="brand" href="index.html"><span class="brand-badge">N</span><span>NAES Reading</span></a>
+      <a class="brand" href="index.html">
+        <span class="brand-badge">N</span>
+        <span>NAES Reading</span>
+      </a>
       <nav class="nav-links">
-        <a class="hide-mobile" href="#curriculum">100 Lessons</a>
-        <a class="hide-mobile" href="#pricing">Pricing</a>
-        <a class="hide-mobile" href="#payments">Global Payments</a>
+        <a href="#curriculum">100 Lessons</a>
+        <a href="#how-it-works">Why It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#payments">Global Payments</a>
         <a href="dashboard.html">Dashboard</a>
         <a class="btn btn-primary btn-sm" href="login.html">Student Login</a>
       </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#curriculum">100 Lessons</a>
+      <a href="#how-it-works">Why It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#payments">Global Payments</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a class="btn btn-primary btn-sm" href="login.html">Start Free / Student Login</a>
     </div>
   </header>
+
   <main>
     <section class="hero">
       <div class="container">
-        <span class="pill">Aligned with the Ontario Curriculum &amp; Science of Reading</span>
+        <span class="pill">Ages 4–9 · Aligned with the Ontario Curriculum &amp; Science of Reading</span>
         <h1>Help Your Child Read Confidently in 100 Step-by-Step Lessons</h1>
-        <p>A complete, self-paced structured literacy platform with interactive sound tapping, built-in audio pronunciation, decodable sentences, and mastery checks. Start Lessons 1–10 completely free.</p>
+        <p class="lead">No guessing words. No expensive tutors. Just 10–15 minutes a day of structured phonics, interactive Canadian English audio, decodable sentences, and mastery checks.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="login.html">Start Lessons 1–10 Free →</a>
-          <a class="btn btn-outline" href="#pricing">View Global Pricing</a>
+          <a class="btn btn-outline" href="#pricing">View Regional Pricing</a>
         </div>
         <div class="trust-row">
-          <span>✓ 100 Interactive Audio Lessons</span>
-          <span>✓ Instant Account Access</span>
-          <span>✓ Works on Phone, Tablet &amp; Desktop</span>
-          <span>✓ Local Pricing for India, Indonesia, China, Turkey &amp; Egypt</span>
+          <span>✓ 100 Audio Lessons</span>
+          <span>✓ Parent Coaching Tips Included</span>
+          <span>✓ Phone, Tablet &amp; Desktop</span>
+          <span>✓ 14-Day Money-Back Guarantee</span>
+        </div>
+
+        <div class="demo-box">
+          <div class="demo-label">Try Sound Tapping Live (Lesson 1 Preview)</div>
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px;">Tap each sound below, then tap <strong>Blend Word</strong> to hear how kids learn to decode.</p>
+          <div class="sound-chips" id="heroDemoChips">
+            <button class="sound-chip" data-sound="s">s</button>
+            <button class="sound-chip" data-sound="a">a</button>
+            <button class="sound-chip" data-sound="t">t</button>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-accent btn-sm" id="heroBlendBtn">🔊 Blend: "sat"</button>
+            <button class="btn btn-outline btn-sm" id="heroSentenceBtn">Read Sentence: "Pat sat at a tap."</button>
+          </div>
         </div>
       </div>
     </section>
+
     <section id="curriculum">
       <div class="container">
         <div class="section-head">
           <h2>The Complete 5-Stage Reading Roadmap</h2>
-          <p>Every lesson takes 10–15 minutes and builds cleanly from basic letter sounds to fluent multi-syllable reading.</p>
+          <p>Every lesson builds logically on the one before it—taking beginners from first letter sounds to fluent multi-syllable reading.</p>
         </div>
-        <div class="grid grid-3" id="stageGrid"></div>
+        <div class="stages-grid" id="stageGrid"></div>
       </div>
     </section>
-    <section id="pricing" style="background:#f1f5f9;">
+
+    <section id="how-it-works" style="background:#f1f5f9;">
       <div class="container">
         <div class="section-head">
-          <h2>Simple Global Pricing (With Regional Rates)</h2>
-          <p>Select your country/region to see local pricing and supported payment methods.</p>
+          <h2>Built for Busy Parents &amp; Real Reading Growth</h2>
+          <p>Every lesson follows a proven 5-step Science of Reading flow so you never have to wonder what to teach next.</p>
         </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="pill">Step 1–2</span>
+            <h3>Hear It &amp; Tap It</h3>
+            <p>Each lesson includes a plain-English Parent Coaching Tip plus clickable target sounds in clear Canadian English (<code>en-CA</code>).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Step 3–4</span>
+            <h3>Blend Words &amp; Sentences</h3>
+            <p>Children practice 6 decodable words and a matching fluency sentence at both normal and slow listening speeds.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill-green">Step 5</span>
+            <h3>Mastery Check Before Moving On</h3>
+            <p>Every lesson ends with a real phonics check so kids actually read the target sound before unlocking the next lesson.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple Global Pricing (With Fair Local Rates)</h2>
+          <p>Choose your region below to see local pricing and supported payment options.</p>
+        </div>
+
         <div class="region-bar" id="regionBar">
-          <button class="region-btn" data-region="GLOBAL">🌍 Global (USD)</button>
-          <button class="region-btn" data-region="IN">🇮🇳 India (UPI)</button>
-          <button class="region-btn" data-region="ID">🇮🇩 Indonesia (QRIS)</button>
-          <button class="region-btn" data-region="CN">🇨🇳 China (Alipay/WeChat)</button>
-          <button class="region-btn" data-region="TR">🇹🇷 Turkey (TRY)</button>
-          <button class="region-btn" data-region="EG">🇪🇬 Egypt (EGP)</button>
+          <button class="region-btn" data-region="GLOBAL"><span class="cc">GL</span> Global (USD)</button>
+          <button class="region-btn" data-region="IN"><span class="cc">IN</span> India (INR)</button>
+          <button class="region-btn" data-region="ID"><span class="cc">ID</span> Indonesia (IDR)</button>
+          <button class="region-btn" data-region="CN"><span class="cc">CN</span> China (CNY)</button>
+          <button class="region-btn" data-region="TR"><span class="cc">TR</span> Turkey (TRY)</button>
+          <button class="region-btn" data-region="EG"><span class="cc">EG</span> Egypt (EGP)</button>
         </div>
+
         <div class="grid grid-2" style="max-width:860px;margin:0 auto;">
           <div class="card price-card">
             <h3>Starter Free Trial</h3>
@@ -67,69 +126,171 @@
             <div class="price-sub">No credit card required</div>
             <ul class="feature-list">
               <li>Full access to Lessons 1–10 (Short Vowels &amp; Sound Tapping)</li>
-              <li>Interactive audio pronunciation player</li>
-              <li>Progress &amp; streak tracking dashboard</li>
-              <li>Quick mastery checks included</li>
+              <li>Parent Coaching Tip for every lesson</li>
+              <li>Interactive Canadian English audio player</li>
+              <li>Mastery checks &amp; progress streak tracker</li>
             </ul>
             <a class="btn btn-outline btn-block" href="login.html">Start Free Account</a>
           </div>
+
           <div class="card price-card featured">
-            <span class="pill" style="align-self:flex-start;margin-bottom:8px;">Full 100-Lesson Access</span>
+            <span class="pill" style="align-self:flex-start;margin-bottom:8px;">Best Value · All 100 Lessons</span>
             <h3 id="proTitle">All-Access Reading Pass</h3>
             <div class="price-tag" id="proPrice">$19/mo</div>
             <div class="price-sub" id="proSub">Or $99/yr · Cancel anytime</div>
             <ul class="feature-list">
               <li>All 100 Structured Literacy Lessons (Stages 1–5)</li>
-              <li>Audio word blending &amp; slow-speed listening</li>
-              <li>Decodable sentences &amp; fluency passages</li>
-              <li>Parent/student progress tracker across all stages</li>
+              <li>Audio word blending &amp; slow-speed listening mode</li>
+              <li>100 decodable sentences &amp; mini-challenges</li>
+              <li>Parent progress tracker across all 5 stages</li>
               <li id="proMethods">Visa, Mastercard, Apple Pay, Google Pay, PayPal</li>
             </ul>
-            <a id="proCheckoutBtn" class="btn btn-primary btn-block" href="login.html">Unlock All 100 Lessons →</a>
+            <button id="proCheckoutBtn" class="btn btn-primary btn-block" type="button">Unlock All 100 Lessons →</button>
           </div>
         </div>
+        <p class="guarantee">🛡️ Protected by our <strong>14-Day Money-Back Guarantee</strong> · Cancel anytime · Zero ads for kids</p>
       </div>
     </section>
-    <section id="payments">
+
+    <section id="payments" style="background:#f1f5f9;">
       <div class="container">
         <div class="section-head">
-          <h2>How Payments Work Worldwide</h2>
-          <p>Built to accept cards and local payment methods seamlessly through Stripe, Lemon Squeezy, Paddle, or Razorpay.</p>
+          <h2>Local Payment Options Worldwide</h2>
+          <p>Simple, encrypted checkout designed for families around the globe.</p>
         </div>
         <div class="grid grid-3">
-          <div class="card"><h3>🇮🇳 India</h3><p><strong>UPI, Paytm, RuPay, Visa/MC</strong> via Razorpay or Stripe India (INR).</p></div>
-          <div class="card"><h3>🇮🇩 Indonesia</h3><p><strong>QRIS, GoPay, OVO, DANA</strong> &amp; bank transfers via Xendit / Midtrans / Paddle.</p></div>
-          <div class="card"><h3>🇨🇳 China</h3><p><strong>Alipay, WeChat Pay &amp; UnionPay</strong> via Stripe (international checkout).</p></div>
-          <div class="card"><h3>🇹🇷 Turkey</h3><p><strong>Visa, Mastercard, Troy</strong> &amp; local wallets via Lemon Squeezy / Paddle / PayTR.</p></div>
-          <div class="card"><h3>🇪🇬 Egypt</h3><p><strong>Visa/MC, Meeza &amp; Fawry</strong> via Paymob or Paddle/Lemon Squeezy cards.</p></div>
-          <div class="card"><h3>🌎 US, Canada &amp; Global</h3><p><strong>Stripe, Apple Pay, Google Pay &amp; PayPal</strong> with instant automated access.</p></div>
+          <div class="card"><h3>US, Canada &amp; Global</h3><p>Visa, Mastercard, Apple Pay, Google Pay &amp; PayPal with instant account access.</p></div>
+          <div class="card"><h3>India</h3><p>Convenient local pricing in INR with UPI, Paytm, RuPay &amp; major cards.</p></div>
+          <div class="card"><h3>Indonesia</h3><p>Affordable IDR pricing supporting QRIS, GoPay, OVO, DANA &amp; cards.</p></div>
+          <div class="card"><h3>China</h3><p>CNY-friendly options supporting Alipay, WeChat Pay &amp; UnionPay.</p></div>
+          <div class="card"><h3>Turkey</h3><p>Local TRY pricing supporting Visa, Mastercard &amp; Troy cards.</p></div>
+          <div class="card"><h3>Egypt</h3><p>Accessible EGP pricing supporting Visa, Mastercard, Meeza &amp; Fawry.</p></div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container">
-      <p><strong>NAES — The North American English Standard</strong> · Aligned with the Ontario Curriculum &amp; Science of Reading.</p>
-      <p style="margin-top:6px;">Disclaimer: Independent educational program; not officially endorsed by or affiliated with the Ontario Ministry of Education.</p>
+      <p><strong>NAES Reading</strong> — The North American English Standard</p>
+      <div class="footer-links">
+        <a href="#curriculum">100 Lessons</a>
+        <a href="#pricing">Pricing</a>
+        <a href="login.html">Student Login</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:support@naesreading.com">support@naesreading.com</a>
+      </div>
+      <p style="margin-top:6px;">Independent educational program aligned with the Ontario Curriculum &amp; Science of Reading. Not officially endorsed by or affiliated with the Ontario Ministry of Education.</p>
     </div>
   </footer>
-  <script src="config.js"></script><script src="gatekeeper.js"></script><script src="lessons-data.js"></script>
+
+  <!-- Clean Upgrade / Reserve Modal (used until live checkout URLs are configured) -->
+  <div class="modal-backdrop" id="upgradeModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      <span class="pill" style="margin-bottom:8px;">All-Access Pass</span>
+      <h2 id="modalTitle" style="font-size:1.45rem;margin-bottom:6px;">Unlock All 100 Lessons</h2>
+      <p id="modalDesc" style="color:var(--muted);font-size:.93rem;margin-bottom:16px;"></p>
+      <form id="waitlistForm">
+        <div class="form-group">
+          <label for="waitlistEmail">Parent Email (Get Instant Upgrade Link)</label>
+          <input id="waitlistEmail" type="email" placeholder="parent@example.com" required />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send My Upgrade Link →</button>
+      </form>
+      <p id="waitlistMsg" style="display:none;color:var(--accent);font-weight:700;margin-top:12px;font-size:.92rem;"></p>
+      <p style="text-align:center;margin-top:14px;font-size:.84rem;color:var(--muted);">
+        Want to try first? <a href="login.html" style="color:var(--primary);font-weight:700;">Start Lessons 1–10 Free</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="gatekeeper.js"></script>
+  <script src="lessons-data.js"></script>
   <script>
-    document.getElementById("stageGrid").innerHTML = (window.NAES_STAGES || []).map(s => `<div class="card"><span class="pill" style="margin-bottom:10px;">${s.range}</span><h3>${s.title}</h3><p>${s.desc}</p><div style="margin-top:14px;"><a class="btn btn-outline btn-sm" href="dashboard.html#stage-${s.id}">Preview Stage →</a></div></div>`).join("");
+    // Mobile nav toggle
+    document.getElementById("menuBtn").onclick = () => {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    };
+
+    // Audio helper
+    function speak(text, rate = 0.85) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-CA";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Hero live sound-tapping widget
+    document.querySelectorAll("#heroDemoChips .sound-chip").forEach(btn => {
+      btn.onclick = () => {
+        btn.classList.add("pulse");
+        setTimeout(() => btn.classList.remove("pulse"), 250);
+        speak(btn.dataset.sound, 0.72);
+      };
+    });
+    document.getElementById("heroBlendBtn").onclick = () => speak("sat", 0.85);
+    document.getElementById("heroSentenceBtn").onclick = () => speak("Pat sat at a tap.", 0.88);
+
+    // 5-Stage Roadmap (balanced 3 + 2 desktop grid)
+    document.getElementById("stageGrid").innerHTML = (window.NAES_STAGES || []).map(s => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="pill" style="margin-bottom:0;">${s.range}</span>
+          <span style="font-size:.78rem;font-weight:700;color:var(--muted);">${s.ages}</span>
+        </div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <div style="margin-top:14px;">
+          <a class="btn btn-outline btn-sm" href="dashboard.html#stage-${s.id}">Preview Stage →</a>
+        </div>
+      </div>
+    `).join("");
+
+    // Regional pricing switcher
+    let currentRegionCfg = window.NAES_CONFIG.checkout.regional.GLOBAL;
     function applyRegion(code) {
       const cfg = window.NAES_CONFIG.checkout.regional[code] || window.NAES_CONFIG.checkout.regional.GLOBAL;
+      currentRegionCfg = cfg;
       window.NAES_GATEKEEPER.setRegion(code);
       document.querySelectorAll(".region-btn").forEach(b => b.classList.toggle("active", b.dataset.region === code));
       document.getElementById("proTitle").textContent = "All-Access Pass — " + cfg.label;
       document.getElementById("proPrice").textContent = cfg.price;
-      document.getElementById("proSub").textContent = "Or " + cfg.annual + " · Instant automated access";
+      document.getElementById("proSub").textContent = "Or " + cfg.annual + " · Instant access";
       document.getElementById("proMethods").textContent = cfg.methods;
-      const btn = document.getElementById("proCheckoutBtn");
-      if (cfg.url && !cfg.url.includes("YOUR-")) { btn.href = cfg.url; btn.target = "_blank"; btn.rel = "noopener"; }
-      else { btn.href = "dashboard.html?upgrade=1"; }
     }
-    document.querySelectorAll(".region-btn").forEach(btn => btn.addEventListener("click", () => applyRegion(btn.dataset.region)));
+
+    document.querySelectorAll(".region-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyRegion(btn.dataset.region));
+    });
     applyRegion(window.NAES_GATEKEEPER.getRegion());
+
+    // Checkout button -> live link if configured, otherwise clean Upgrade Modal (no dead-end loop!)
+    const modal = document.getElementById("upgradeModal");
+    document.getElementById("proCheckoutBtn").onclick = () => {
+      if (currentRegionCfg.url && !currentRegionCfg.url.includes("YOUR-")) {
+        window.open(currentRegionCfg.url, "_blank", "noopener");
+      } else {
+        document.getElementById("modalTitle").textContent = "Unlock All 100 Lessons (" + currentRegionCfg.price + ")";
+        document.getElementById("modalDesc").textContent = "Enter your email to reserve your " + currentRegionCfg.label + " rate and receive your direct checkout link (" + currentRegionCfg.methods + ").";
+        document.getElementById("waitlistMsg").style.display = "none";
+        modal.classList.add("open");
+      }
+    };
+    document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    document.getElementById("waitlistForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = document.getElementById("waitlistEmail").value;
+      window.NAES_GATEKEEPER.saveWaitlist(email, window.NAES_GATEKEEPER.getRegion());
+      const msg = document.getElementById("waitlistMsg");
+      msg.textContent = "✓ Saved! You can start Lessons 1–10 free right now while we send your checkout link.";
+      msg.style.display = "block";
+    };
   </script>
 </body>
 </html>
