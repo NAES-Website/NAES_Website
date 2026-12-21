@@ -1,7 +1,7 @@
 // =========================================================================
-// StoryPaws v5 Gatekeeper — Cloud Sync (Supabase), Multi-Child Profiles,
-// Retention Rewards (20 Milestones, Stars, Streak Freeze), Family Insights,
-// Anti-Churn Printable Gates & Child-Safe Parent Gate Modal.
+// StoryPaws v8 Gatekeeper — Cloud Sync (Supabase), Auto-Region, Multi-Child,
+// Funnel Events, Micro-Feedback, Support Messages, WhatsApp Referral Loop,
+// Self-Serve Partner Signups & Child-Safe Parent Gate Modal.
 // =========================================================================
 (function () {
   var STORAGE_KEY = "storypaws_state_v5";
@@ -13,9 +13,23 @@
   var MILESTONES = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100];
   var WORLD_MILESTONES = { 1: 20, 2: 35, 3: 55, 4: 75, 5: 90, 6: 100 };
   var AVATARS = ["tiger", "elephant", "monkey", "peacock", "panda", "dragon"];
+  var VALID_REGIONS = ["IN", "AU", "NZ", "ID", "TR", "GLOBAL"];
+
+  function detectRegion() {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      var langs = (navigator.languages || [navigator.language || ""]).join(",").toLowerCase();
+      if (/kolkata|calcutta/.test(tz) || /\b(en-in|hi)\b/.test(langs)) return "IN";
+      if (tz.indexOf("australia/") === 0 || /\ben-au\b/.test(langs)) return "AU";
+      if (/auckland|chatham/.test(tz) || /\ben-nz\b/.test(langs)) return "NZ";
+      if (/jakarta|makassar|jayapura|pontianak/.test(tz) || /\bid(-id)?\b/.test(langs)) return "ID";
+      if (/istanbul/.test(tz) || /\btr(-tr)?\b/.test(langs)) return "TR";
+    } catch (e) {}
+    return (window.STORYPAWS_CONFIG && window.STORYPAWS_CONFIG.checkout && window.STORYPAWS_CONFIG.checkout.defaultRegion) || "GLOBAL";
+  }
 
   function defaultRegion() {
-    return (window.STORYPAWS_CONFIG && window.STORYPAWS_CONFIG.checkout && window.STORYPAWS_CONFIG.checkout.defaultRegion) || "IN";
+    return detectRegion();
   }
 
   function makeChild(name, avatarKey, id) {
@@ -48,7 +62,10 @@
       parentConsentAt: null,
       plan: "free",
       region: defaultRegion(),
+      regionManual: false,
       uiLang: "en",
+      referralCode: "PAWS-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      referredBy: null,
       streakFreezes: 1,
       lastFreezeWeek: null,
       activeChildId: first.id,
@@ -455,10 +472,10 @@
       saveState(fresh);
     },
     setRegion: function (regionCode) {
-      var valid = ["IN", "AU", "NZ", "GLOBAL"];
-      var code = valid.indexOf(regionCode) >= 0 ? regionCode : defaultRegion();
+      var code = VALID_REGIONS.indexOf(regionCode) >= 0 ? regionCode : defaultRegion();
       var state = loadState();
       state.region = code;
+      state.regionManual = true;
       saveState(state);
       if (window.STORYPAWS_MONITOR && typeof window.STORYPAWS_MONITOR.setRegionTag === "function") {
         window.STORYPAWS_MONITOR.setRegionTag(code);
@@ -466,9 +483,12 @@
       scheduleCloudSync();
     },
     getRegion: function () {
-      var r = loadState().region;
-      return ["IN", "AU", "NZ", "GLOBAL"].indexOf(r) >= 0 ? r : defaultRegion();
+      var s = loadState();
+      if (s.regionManual && VALID_REGIONS.indexOf(s.region) >= 0) return s.region;
+      if (VALID_REGIONS.indexOf(s.region) >= 0 && s.region !== "GLOBAL") return s.region;
+      return detectRegion();
     },
+    detectRegion: detectRegion,
     setUiLang: function (langCode) {
       var state = loadState();
       state.uiLang = langCode || "en";
@@ -582,6 +602,10 @@
       child.lastLessonId = Math.min(100, Math.max(child.lastLessonId || 1, id + 1));
       saveState(state);
       scheduleCloudSync();
+      this.trackEvent("lesson_completed", { lessonId: id, stars: stars });
+      if (id === 1) this.trackEvent("lesson_1_complete", { lessonId: 1 });
+      if (id === 5) this.trackEvent("lesson_5_complete", { lessonId: 5 });
+      if (id === 10) this.trackEvent("lesson_10_complete", { lessonId: 10 });
       return { state: state, child: child, newMilestone: newMilestone, stars: stars };
     },
     getProgress: function () {
@@ -690,6 +714,127 @@
     },
     syncToCloud: syncToCloud,
     openParentGate: openParentGate,
+    trackEvent: function (eventName, meta) {
+      var sb = getSupabase();
+      var state = loadState();
+      if (!sb) return Promise.resolve(false);
+      var m = meta || {};
+      return sb.from("funnel_events").insert({
+        event_name: String(eventName || "event"),
+        page: String(window.location.pathname || "/"),
+        region: this.getRegion(),
+        ui_lang: state.uiLang || "en",
+        lesson_id: typeof m.lessonId === "number" ? m.lessonId : null,
+        referral_code: state.referredBy || null,
+        meta: m
+      }).then(function () { return true; }).catch(function () { return false; });
+    },
+    submitFeedback: function (triggerPoint, rating, comment, lessonId) {
+      var sb = getSupabase();
+      var state = loadState();
+      var payload = {
+        trigger_point: String(triggerPoint || "general"),
+        rating: rating ? Math.max(1, Math.min(5, Number(rating))) : null,
+        comment: comment ? String(comment).slice(0, 500) : null,
+        region: this.getRegion(),
+        lesson_id: typeof lessonId === "number" ? lessonId : null,
+        email: (state.user && state.user.email) || null
+      };
+      if (!sb) return Promise.resolve({ ok: true, mode: "local" });
+      return sb.from("micro_feedback").insert(payload)
+        .then(function (res) { return { ok: !res.error, mode: res.error ? "local" : "cloud" }; })
+        .catch(function () { return { ok: true, mode: "local" }; });
+    },
+    submitSupportMessage: function (name, email, topic, message) {
+      var sb = getSupabase();
+      var payload = {
+        name: String(name || "").slice(0, 120),
+        email: String(email || "").trim().toLowerCase().slice(0, 180),
+        topic: String(topic || "General Support").slice(0, 120),
+        message: String(message || "").trim().slice(0, 2000),
+        region: this.getRegion(),
+        source: "web"
+      };
+      if (!payload.email || !payload.message) return Promise.resolve({ ok: false, message: "Please include your email and message." });
+      if (!sb) return Promise.resolve({ ok: true, mode: "local" });
+      return sb.from("support_messages").insert(payload)
+        .then(function (res) {
+          if (res.error) return { ok: false, message: res.error.message };
+          return { ok: true, mode: "cloud" };
+        })
+        .catch(function () { return { ok: false, message: "Could not reach support right now. Email rleasa@gmail.com directly." }; });
+    },
+    getOrCreateReferralCode: function () {
+      var state = loadState();
+      if (!state.referralCode) {
+        state.referralCode = "PAWS-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        saveState(state);
+      }
+      return state.referralCode;
+    },
+    captureIncomingRef: function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var ref = (params.get("ref") || "").trim().toUpperCase();
+        if (ref && /^[A-Z0-9_-]{3,24}$/.test(ref)) {
+          var state = loadState();
+          if (state.referredBy !== ref) {
+            state.referredBy = ref;
+            saveState(state);
+            this.trackEvent("referral_visit", { refCode: ref });
+            var sb = getSupabase();
+            if (sb) {
+              sb.from("referrals").insert({ ref_code: ref, channel: "link_visit", status: "clicked" }).then(function () {}).catch(function () {});
+            }
+          }
+        }
+      } catch (e) {}
+    },
+    buildWhatsAppShareUrl: function (milestoneText) {
+      var code = this.getOrCreateReferralCode();
+      var state = loadState();
+      var child = getActiveChildFrom(state);
+      var shareUrl = "https://urchin-app-z7wev.ondigitalocean.app/?ref=" + encodeURIComponent(code);
+      var text = (milestoneText || "My child is loving StoryPaws Structured Literacy!") +
+        " Try Lessons 1–10 free + get 14 bonus Pro days with my link: " + shareUrl;
+      var sb = getSupabase();
+      if (sb) {
+        sb.from("referrals").insert({
+          ref_code: code,
+          referrer_email: (state.user && state.user.email) || null,
+          referrer_name: (child && child.name) || null,
+          channel: "whatsapp",
+          status: "shared"
+        }).then(function () {}).catch(function () {});
+      }
+      this.trackEvent("whatsapp_share", { refCode: code });
+      return "https://wa.me/?text=" + encodeURIComponent(text);
+    },
+    submitPartnerApplication: function (data) {
+      var sb = getSupabase();
+      var code = "PARTNER-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var size = String(data.audienceSize || "");
+      var tier = /100|200|500|1000|\+/.test(size) ? "30%" : "25%";
+      var payload = {
+        name: String(data.name || "").trim().slice(0, 120),
+        email: String(data.email || "").trim().toLowerCase().slice(0, 180),
+        role: String(data.role || "Tutor / Educator").slice(0, 80),
+        country: String(data.country || this.getRegion()).slice(0, 80),
+        audience_size: size.slice(0, 60),
+        channel_url: String(data.channelUrl || "").slice(0, 300),
+        china_track: Boolean(data.chinaTrack),
+        commission_tier: tier,
+        partner_code: code
+      };
+      if (!payload.name || !payload.email) return Promise.resolve({ ok: false, message: "Please provide your name and email." });
+      if (!sb) return Promise.resolve({ ok: true, mode: "local", partnerCode: code, tier: tier });
+      return sb.from("partner_applications").insert(payload)
+        .then(function (res) {
+          if (res.error) return { ok: false, message: res.error.message };
+          return { ok: true, mode: "cloud", partnerCode: code, tier: tier };
+        })
+        .catch(function () { return { ok: true, mode: "local", partnerCode: code, tier: tier }; });
+    },
     checkAccess: function (lessonId) {
       if (!this.canAccessLesson(Number(lessonId))) {
         window.location.href = "index.html#pricing";
@@ -698,6 +843,8 @@
       return true;
     }
   };
+
+  GATEKEEPER.captureIncomingRef();
 
   var sbBoot = getSupabase();
   if (sbBoot) {

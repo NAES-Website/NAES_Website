@@ -234,11 +234,16 @@
         '</div>' +
         '<nav class="footer-links" aria-label="Footer navigation">' +
           '<a href="index.html">Home</a>' +
-          '<a href="dashboard.html">Adventure Map</a>' +
+          '<a href="dashboard.html">Storybook Zoo</a>' +
+          '<a href="partners.html">Partners &amp; Schools</a>' +
+          '<a href="phonics-india.html">India</a>' +
+          '<a href="structured-literacy-australia-nz.html">AU / NZ</a>' +
+          '<a href="belajar-membaca-indonesia.html">Indonesia</a>' +
+          '<a href="ingilizce-okuma-turkiye.html">Türkiye</a>' +
           '<a href="login.html">Parent Login</a>' +
           '<a href="privacy.html">Privacy Policy</a>' +
           '<a href="terms.html">Terms of Service</a>' +
-          '<a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a>' +
+          '<a href="mailto:rleasa@gmail.com">rleasa@gmail.com</a>' +
         '</nav>' +
       '</div>' +
     '</div>';
