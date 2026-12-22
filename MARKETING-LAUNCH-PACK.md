@@ -3,7 +3,7 @@
 **Live Site:** https://storypawsreading.com  
 **Free Entry:** https://storypawsreading.com/login.html *(Lessons 1–10 Free · No Card)*  
 **Partner Portal:** https://storypawsreading.com/partners.html *(25–30% Recurring Commission)*  
-**Support / Outreach Sender:** `hello@storypawsreading.com`
+**Support / Outreach Sender:** `support@storypawsreading.com`
 
 ---
 
@@ -37,7 +37,7 @@ Families pay local pricing (e.g., `₹499/mo` in India, `₦4,900/mo` in Nigeria
 
 Apply in 60 seconds: https://storypawsreading.com/partners.html
 
-— StoryPaws (`hello@storypawsreading.com`)
+— StoryPaws (`support@storypawsreading.com`)
 
 ### Portuguese (Brazil)
 **Subject:** Parceria: 25–30% recorrente em curso de leitura em inglês (Phonics)
@@ -50,7 +50,7 @@ O acesso completo custa apenas `R$29/mês`. Parceiros e escolas ganham **25–30
 
 Cadastro rápido: https://storypawsreading.com/partners.html
 
-— StoryPaws (`hello@storypawsreading.com`)
+— StoryPaws (`support@storypawsreading.com`)
 
 ### Spanish (Mexico)
 **Subject:** Alianza: 25–30% recurrente en lectura en inglés (Phonics)
@@ -63,7 +63,7 @@ El pase completo cuesta `MX$149/mes`. Tutores y escuelas reciben **25–30% de c
 
 Regístrate aquí: https://storypawsreading.com/partners.html
 
-— StoryPaws (`hello@storypawsreading.com`)
+— StoryPaws (`support@storypawsreading.com`)
 
 ### Bahasa Indonesia (Indonesia)
 **Subject:** Kerja sama: komisi berulang 25–30% untuk program Phonics Bahasa Inggris
@@ -76,7 +76,7 @@ Harga lokal hanya `Rp 79.000/bln`. Mitra/tutor mendapatkan **komisi berulang 25�
 
 Daftar mitra: https://storypawsreading.com/partners.html
 
-— StoryPaws (`hello@storypawsreading.com`)
+— StoryPaws (`support@storypawsreading.com`)
 
 ### Simplified Chinese (China — WeChat / Xiaohongshu)
 **Subject:** 合作邀请：StoryPaws 英语自然拼读 25%–30% 持续分佣
@@ -89,7 +89,7 @@ Daftar mitra: https://storypawsreading.com/partners.html
 
 合作申请：https://storypawsreading.com/partners.html#china-kit
 
-— StoryPaws (`hello@storypawsreading.com`)
+— StoryPaws (`support@storypawsreading.com`)
 
 ---
 
@@ -162,7 +162,7 @@ Daftar mitra: https://storypawsreading.com/partners.html
 3. **Lesson 10 Paywall Hit (`StoryPaws Lesson 10 Paywall`):**
    - *"You finished all 10 free lessons! Unlock Lessons 11–100 (Elephant, Monkey, Peacock, Panda & Dragon Worlds) in your local currency: https://storypawsreading.com/#pricing"*
 4. **24h Abandoned Checkout:**
-   - *"Still want Lessons 11–100? Local pricing + 14-day money-back guarantee. Finish here: https://storypawsreading.com/#pricing (Questions? Reply to hello@storypawsreading.com)"*
+   - *"Still want Lessons 11–100? Local pricing + 14-day money-back guarantee. Finish here: https://storypawsreading.com/#pricing (Questions? Reply to support@storypawsreading.com)"*
 
 ---
 

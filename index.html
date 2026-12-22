@@ -227,12 +227,12 @@
     </div>
   </div>
 
-  <!-- Support Modal (linked to Supabase support_messages + hello@storypawsreading.com) -->
+  <!-- Support Modal (linked to Supabase support_messages + support@storypawsreading.com) -->
   <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
     <div class="modal">
       <button class="modal-close" id="closeSupportBtn" type="button" aria-label="Close support">×</button>
       <h2 id="supportModalTitle" style="font-size:1.4rem;margin-bottom:6px;">Support</h2>
-      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">We reply from <strong>hello@storypawsreading.com</strong>.</p>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">We reply from <strong>support@storypawsreading.com</strong>.</p>
       <form id="supportForm">
         <div class="form-group">
           <label for="supName">Your Name</label>
@@ -475,7 +475,7 @@
         e.preventDefault();
         var sMsg = document.getElementById("supportMsg");
         sMsg.style.color = "var(--navy)";
-        sMsg.textContent = "Sending to hello@storypawsreading.com queue…";
+        sMsg.textContent = "Sending to support@storypawsreading.com queue…";
         sMsg.style.display = "block";
         G.submitSupportMessage(
           document.getElementById("supName").value,
@@ -485,11 +485,11 @@
         ).then(function (res) {
           if (res.ok) {
             sMsg.style.color = "var(--on-emerald-soft)";
-            sMsg.textContent = "Received! Our team at hello@storypawsreading.com will reply shortly.";
+            sMsg.textContent = "Received! Our team at support@storypawsreading.com will reply shortly.";
             document.getElementById("supportForm").reset();
           } else {
             sMsg.style.color = "#991B1B";
-            sMsg.textContent = res.message || "Please email hello@storypawsreading.com directly.";
+            sMsg.textContent = res.message || "Please email support@storypawsreading.com directly.";
           }
         });
       });

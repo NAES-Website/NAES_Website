@@ -133,7 +133,7 @@
           '<a href="login.html">Log In</a>' +
           '<a href="privacy.html">Privacy</a>' +
           '<a href="terms.html">Terms</a>' +
-          '<a href="mailto:hello@storypawsreading.com">hello@storypawsreading.com</a>' +
+          '<a href="mailto:support@storypawsreading.com">support@storypawsreading.com</a>' +
         '</nav>' +
       '</div>' +
     '</div>';
