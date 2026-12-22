@@ -1,7 +1,6 @@
 // =========================================================================
-// StoryPaws v4 Complete 100-Lesson Structured Literacy Curriculum
-// Tailored parent coaching for India (CBSE/ICSE/IB sound transfers) &
-// Oceania (InitiaLit & BSLA accent guidance). Zero native OS emojis!
+// StoryPaws v8.6 Complete 100-Lesson Structured Literacy Curriculum
+// Universal Science of Reading & ESL coaching for beginners of any age.
 // =========================================================================
 window.STORYPAWS_WORLDS = [
   { id: 1, mascotKey: "tiger", title: "Tiger Tones", range: "Lessons 1–20", cls: "w1", badgeBg: "coral", milestone: 5, desc: "Short vowels, digraphs & blends." },
@@ -18,33 +17,27 @@ window.NAES_STAGES = window.STORYPAWS_WORLDS;
 var STRATEGY_TIPS = {
   1: {
     base: "Tiger Tones: Tap one finger for each crisp sound, then slide smoothly to blend. Avoid adding 'uh' after consonants (say /t/, not 'tuh').",
-    IN: "India tip: Watch for crisp short vowels (/æ/ in sat vs /e/ in set) and keep /v/ (top teeth on lip) distinct from /w/ (rounded lips).",
-    OCEANIA: "AU/NZ tip: The audio model uses North American English. Chat briefly about gentle short-vowel shifts (e.g., pin/pen in NZ English) while keeping the phoneme sequence the same."
+    esl: "Keep short vowels crisp (/æ/ in sat vs /e/ in set) and separate /v/ (top teeth on bottom lip) from /w/ (rounded lips). Replay each tile until the sound feels easy."
   },
   2: {
     base: "Elephant Echoes: Chant the rhyming ending together like an echo, then swap just the starting sound for faster word decoding.",
-    IN: "India tip: Clap the rhythm of each rhyming word family so children build smooth English cadence instead of memorizing spellings by rote.",
-    OCEANIA: "AU/NZ tip: Pairs seamlessly with InitiaLit and BSLA onset-rime warmups—have your child echo two extra rhyming words from home!"
+    esl: "Clap the rhythm of each rhyming word family to build smooth English cadence instead of memorizing spellings by rote."
   },
   3: {
-    base: "Monkey Morphs: Ask your child to peel off the prefix or suffix first, read the root word, and snap the pieces back together.",
-    IN: "India tip: Great boost for CBSE/ICSE/IB spelling confidence—knowing prefixes like un-/re- helps kids decode unfamiliar textbook words.",
-    OCEANIA: "AU/NZ tip: Connect affixes to everyday speech (e.g., unpacked, joyful) to strengthen both reading accuracy and writing vocabulary."
+    base: "Monkey Morphs: Peel off the prefix or suffix first, read the root word, and snap the pieces back together.",
+    esl: "Knowing common affixes like un-, re-, -ing, and -ed unlocks hundreds of new English words quickly in reading, school, and everyday speech."
   },
   4: {
-    base: "Peacock Pitches: Spot the vowel team or silent-e BEFORE reading. Ask: 'Is this vowel short, long, or changed by a Pushy R?'",
-    IN: "India tip: Notice how /th/ gently touches the tongue tip between the teeth (as in this/thin), rather than a hard dental /t/ or /d/.",
-    OCEANIA: "AU/NZ tip: North American audio pronounces the 'r' in ar/or/er/ir/ur (rhotic r). Remind AU/NZ kids both accents are valid—the letters stay the same!"
+    base: "Peacock Pitches: Spot the vowel team or silent-e BEFORE reading. Ask: 'Is this vowel short, long, or changed by an R?'",
+    esl: "Place the tongue tip gently between the teeth for /th/ (this/thin). Note that English accents vary on 'r' after vowels (rhotic vs non-rhotic)—the spelling stays the same."
   },
   5: {
-    base: "Panda Puzzles: Play 'I SPY'—cover half of a long word to spy a smaller familiar word hiding inside, then blend both chunks.",
-    IN: "India tip: Splitting longer words into chunks removes overwhelm during Grade 2–3 school reading checks.",
-    OCEANIA: "AU/NZ tip: Matches Structured Literacy syllable division routines taught across Australian and Kiwi early-years classrooms."
+    base: "Panda Puzzles: Cover half of a long word to spy a smaller familiar word hiding inside, then blend both chunks.",
+    esl: "Breaking multi-syllable words into smaller chunks removes overwhelm and improves pronunciation stress naturally."
   },
   6: {
-    base: "Dragon Decisions: Let your child pick WHICH animal strategy unlocks a tricky word, then ask them to explain why it worked!",
-    IN: "India tip: Celebrate fluent, expressive reading—read each passage twice: once for accuracy, once like a storyteller.",
-    OCEANIA: "AU/NZ tip: Praise self-correction and strategy choice—the hallmark of an independent reader."
+    base: "Dragon Decisions: Choose WHICH animal strategy unlocks a tricky word, then say why it worked.",
+    esl: "Read each passage twice: first slowly for accuracy, then smoothly with natural rhythm and expression."
   }
 };
 
@@ -167,17 +160,63 @@ function getDistractors(idx, answerWord, targetSounds) {
   return candidates;
 }
 
+function shuffleDeterministic(arr, seed) {
+  var out = arr.slice();
+  for (var i = out.length - 1; i > 0; i--) {
+    var j = (seed * 13 + i * 7) % (i + 1);
+    var tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+  }
+  return out;
+}
+
 window.STORYPAWS_LESSONS = RAW_LESSONS.map(function (row, idx) {
   var id = row[0], stage = row[1], title = row[2], sounds = row[3], words = row[4], sentence = row[5];
   var answer = words[0];
   var distractors = getDistractors(idx, answer, sounds);
-  var options = [answer].concat(distractors);
-  for (var i = options.length - 1; i > 0; i--) {
-    var j = (id * 13 + i * 7) % (i + 1);
-    var tmp = options[i]; options[i] = options[j]; options[j] = tmp;
+  var options = shuffleDeterministic([answer].concat(distractors), id);
+  var listenAnswer = words[2] || words[0];
+  var listenPool = [listenAnswer];
+  [words[0], words[4], distractors[0], distractors[1]].forEach(function (w) {
+    if (w && listenPool.indexOf(w) < 0 && listenPool.length < 4) listenPool.push(w);
+  });
+  var listenOptions = shuffleDeterministic(listenPool, id + 5);
+  var sentLow = sentence.toLowerCase();
+  var storyMatch = words.filter(function (w) { return sentLow.indexOf(w.toLowerCase()) >= 0; })[0] || words[1] || words[0];
+  var storyPool = [storyMatch];
+  distractors.concat(words).forEach(function (w) {
+    if (w && w.toLowerCase() !== storyMatch.toLowerCase() && sentLow.indexOf(w.toLowerCase()) < 0 && storyPool.indexOf(w) < 0 && storyPool.length < 4) {
+      storyPool.push(w);
+    }
+  });
+  while (storyPool.length < 4) {
+    var fb = distractors[storyPool.length - 1] || words[storyPool.length] || "sun";
+    if (storyPool.indexOf(fb) < 0) storyPool.push(fb);
+    else break;
   }
+  var storyOptions = shuffleDeterministic(storyPool, id + 11);
   var world = window.STORYPAWS_WORLDS.filter(function (s) { return s.id === stage; })[0];
   var tips = STRATEGY_TIPS[stage];
+  var quizQuestions = [
+    {
+      mode: "pattern",
+      question: "Which word uses today's " + world.title + " pattern (" + sounds[0] + ")?",
+      options: options,
+      answer: answer
+    },
+    {
+      mode: "listen",
+      question: "Tap Listen, then pick the word you hear.",
+      audioWord: listenAnswer,
+      options: listenOptions,
+      answer: listenAnswer
+    },
+    {
+      mode: "story",
+      question: "Which word appears in today's story?",
+      options: storyOptions,
+      answer: storyMatch
+    }
+  ];
   return {
     id: id,
     stage: stage,
@@ -189,14 +228,12 @@ window.STORYPAWS_LESSONS = RAW_LESSONS.map(function (row, idx) {
     sentence: sentence,
     wordChain: words.slice(0, 3),
     parentTip: tips.base,
-    tipIndia: tips.IN,
-    tipOceania: tips.OCEANIA,
-    challenge: 'Read "' + words.slice(0, 3).join(", ") + '" together, then ask your child to spot which word in the sentence uses today\'s ' + world.title + ' pattern ("' + sounds[0] + '").',
-    quiz: {
-      question: "Which word uses today's " + world.title + " pattern (" + sounds[0] + ")?",
-      options: options,
-      answer: answer
-    }
+    tipESL: tips.esl,
+    tipIndia: tips.esl,
+    tipOceania: tips.esl,
+    challenge: 'Read "' + words.slice(0, 3).join(", ") + '" aloud, then spot which word in the story uses today\'s ' + world.title + ' pattern ("' + sounds[0] + '").',
+    quizQuestions: quizQuestions,
+    quiz: quizQuestions[0]
   };
 });
 

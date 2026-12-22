@@ -46,6 +46,7 @@
       completedLessons: [],
       lessonStars: {},
       trickyWords: [],
+      wordMastery: {},
       masteredSounds: [],
       earnedBadges: [],
       earnedMilestones: [],
@@ -85,6 +86,7 @@
     base.completedLessons = Array.isArray(c.completedLessons) ? c.completedLessons.slice() : [];
     base.lessonStars = c.lessonStars && typeof c.lessonStars === "object" ? Object.assign({}, c.lessonStars) : {};
     base.trickyWords = Array.isArray(c.trickyWords) ? c.trickyWords.slice() : [];
+    base.wordMastery = c.wordMastery && typeof c.wordMastery === "object" ? Object.assign({}, c.wordMastery) : {};
     base.masteredSounds = Array.isArray(c.masteredSounds) ? c.masteredSounds.slice() : [];
     base.earnedBadges = Array.isArray(c.earnedBadges) ? c.earnedBadges.slice() : [];
     base.earnedMilestones = Array.isArray(c.earnedMilestones) ? c.earnedMilestones.slice() : [];
@@ -523,12 +525,15 @@
       if (!clean) return;
       var state = loadState();
       var child = getActiveChildFrom(state);
+      var today = new Date().toISOString().slice(0, 10);
+      if (!child.wordMastery || typeof child.wordMastery !== "object") child.wordMastery = {};
+      child.wordMastery[clean] = { box: 1, nextDue: today, lessonId: child.lastLessonId || 1 };
       if (child.trickyWords.indexOf(clean) < 0) {
         child.trickyWords.unshift(clean);
         if (child.trickyWords.length > 24) child.trickyWords.length = 24;
-        saveState(state);
-        scheduleCloudSync();
       }
+      saveState(state);
+      scheduleCloudSync();
     },
     clearTrickyWord: function (word) {
       var clean = String(word || "").trim().toLowerCase();
@@ -540,6 +545,84 @@
         saveState(state);
         scheduleCloudSync();
       }
+    },
+    getSpacedReviewQueue: function (limit) {
+      var maxItems = Math.max(1, Number(limit || 6));
+      var child = getActiveChildFrom(loadState());
+      var today = new Date().toISOString().slice(0, 10);
+      var wm = child.wordMastery && typeof child.wordMastery === "object" ? child.wordMastery : {};
+      var queue = [];
+      var seen = {};
+
+      (child.trickyWords || []).forEach(function (w) {
+        var clean = String(w || "").trim().toLowerCase();
+        if (!clean || seen[clean]) return;
+        seen[clean] = true;
+        var entry = wm[clean] || { box: 1, nextDue: today };
+        queue.push({ word: clean, box: Number(entry.box || 1), isTricky: true, due: entry.nextDue || today });
+      });
+
+      Object.keys(wm).forEach(function (w) {
+        var clean = String(w || "").trim().toLowerCase();
+        if (!clean || seen[clean]) return;
+        var entry = wm[clean];
+        if (entry && (!entry.nextDue || entry.nextDue <= today)) {
+          seen[clean] = true;
+          queue.push({ word: clean, box: Number(entry.box || 1), isTricky: false, due: entry.nextDue || today });
+        }
+      });
+
+      if (queue.length === 0 && window.STORYPAWS_LESSONS) {
+        var latestId = child.completedLessons.length ? child.completedLessons[child.completedLessons.length - 1] : 1;
+        var rev = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === latestId; })[0] || window.STORYPAWS_LESSONS[0];
+        (rev.words || []).slice(0, 4).forEach(function (w) {
+          var clean = String(w || "").trim().toLowerCase();
+          if (!clean || seen[clean]) return;
+          seen[clean] = true;
+          queue.push({ word: clean, box: 1, isTricky: false, due: today });
+        });
+      }
+      return queue.slice(0, maxItems);
+    },
+    markWordReviewed: function (word, remembered) {
+      var clean = String(word || "").trim().toLowerCase();
+      if (!clean) return;
+      var state = loadState();
+      var child = getActiveChildFrom(state);
+      if (!child.wordMastery || typeof child.wordMastery !== "object") child.wordMastery = {};
+      var today = new Date().toISOString().slice(0, 10);
+      var prev = child.wordMastery[clean] || { box: 1, nextDue: today, lessonId: child.lastLessonId || 1 };
+      var d = new Date(today + "T00:00:00Z");
+      if (remembered) {
+        var nextBox = Math.min(3, Number(prev.box || 1) + 1);
+        var daysAhead = nextBox === 2 ? 3 : (nextBox === 3 ? 7 : 14);
+        d.setUTCDate(d.getUTCDate() + daysAhead);
+        child.wordMastery[clean] = { box: nextBox, nextDue: d.toISOString().slice(0, 10), lessonId: prev.lessonId || 1 };
+        var idx = child.trickyWords.indexOf(clean);
+        if (idx >= 0) child.trickyWords.splice(idx, 1);
+      } else {
+        child.wordMastery[clean] = { box: 1, nextDue: today, lessonId: prev.lessonId || 1 };
+        if (child.trickyWords.indexOf(clean) < 0) {
+          child.trickyWords.unshift(clean);
+          if (child.trickyWords.length > 24) child.trickyWords.length = 24;
+        }
+      }
+      saveState(state);
+      scheduleCloudSync();
+    },
+    saveGuestEmail: function (email, lessonId) {
+      var clean = String(email || "").trim().toLowerCase();
+      if (!clean || clean.indexOf("@") < 1) return Promise.resolve({ ok: false, message: "Please enter a valid email." });
+      var state = loadState();
+      state.parentEmail = clean;
+      saveState(state);
+      this.trackEvent("retention_email_due", {
+        email: clean,
+        template: "storypaws_l1_welcome",
+        lessonId: Number(lessonId || 1),
+        region: state.region
+      });
+      return this.saveWaitlist(clean, state.region);
     },
     markComplete: function (lessonId, starsEarned, minutesSpent) {
       var id = Number(lessonId);
@@ -564,12 +647,24 @@
       child.weeklyMinutes = (child.weeklyMinutes || 0) + mins;
       child.weeklyLessons = (child.weeklyLessons || 0) + 1;
 
-      // Auto-record mastered sounds from curriculum data
+      // Auto-record mastered sounds and seed spaced-review words from curriculum data
       if (window.STORYPAWS_LESSONS) {
         var les = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === id; })[0];
         if (les && Array.isArray(les.sounds)) {
           les.sounds.forEach(function (s) {
             if (child.masteredSounds.indexOf(s) < 0) child.masteredSounds.push(s);
+          });
+        }
+        if (les && Array.isArray(les.words)) {
+          if (!child.wordMastery || typeof child.wordMastery !== "object") child.wordMastery = {};
+          var tomorrowDate = new Date();
+          tomorrowDate.setUTCDate(tomorrowDate.getUTCDate() + 1);
+          var tomorrowStr = tomorrowDate.toISOString().slice(0, 10);
+          les.words.slice(0, 4).forEach(function (w) {
+            var cleanW = String(w || "").trim().toLowerCase();
+            if (cleanW && !child.wordMastery[cleanW]) {
+              child.wordMastery[cleanW] = { box: 1, nextDue: tomorrowStr, lessonId: id };
+            }
           });
         }
       }
@@ -619,6 +714,16 @@
       if (id === 1) this.trackEvent("lesson_1_complete", { lessonId: 1 });
       if (id === 5) this.trackEvent("lesson_5_complete", { lessonId: 5 });
       if (id === 10) this.trackEvent("lesson_10_complete", { lessonId: 10 });
+      var savedEmail = state.parentEmail || (state.user && state.user.email);
+      if (savedEmail && (id === 1 || id === 5 || id === 10)) {
+        this.trackEvent("retention_email_due", {
+          email: savedEmail,
+          template: id === 1 ? "storypaws_l1_welcome" : (id === 5 ? "storypaws_l5_referral" : "storypaws_l10_paywall"),
+          lessonId: id,
+          region: state.region,
+          streakDays: child.streakDays || 0
+        });
+      }
       return { state: state, child: child, newMilestone: newMilestone, stars: stars };
     },
     getProgress: function () {

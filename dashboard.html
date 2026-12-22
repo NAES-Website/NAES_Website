@@ -311,6 +311,11 @@
         document.getElementById("stageBackBtn").setAttribute("aria-label", "Back to home page");
         document.getElementById("topbarTitle").textContent = "StoryPaws Zoo";
         document.getElementById("topbarStreakPill").textContent = "🔥 " + p.streakDays + "d";
+        var dueCount = (typeof G.getSpacedReviewQueue === "function") ? G.getSpacedReviewQueue(6).filter(function (x) { return x.isTricky || (x.due && x.due <= new Date().toISOString().slice(0, 10)); }).length : 0;
+        var dockWarm = document.getElementById("dockWarmupBtn");
+        if (dockWarm) {
+          dockWarm.innerHTML = '⚡ <span class="hide-xs">Review</span>' + (dueCount > 0 ? ' <span class="pill pill-coral" style="padding:1px 6px;font-size:0.7rem;min-height:0;">' + dueCount + '</span>' : '');
+        }
 
         document.getElementById("zooActiveAvatar").innerHTML = A.mascots[nextWorld.mascotKey];
         document.getElementById("learnerGreeting").textContent = "Hi, " + displayName;
@@ -496,33 +501,45 @@
 
       function renderWarmup() {
         var p = G.getProgress();
-        var child = G.getActiveChild();
         var state = G.getState();
-        var words = p.trickyWords.slice(0, 4);
-        if (words.length > 0) {
-          document.getElementById("warmupSub").innerHTML = "Practice these tricky words! Tap to hear, say aloud, then tap <strong>I Said It!</strong>";
+        var queue = (typeof G.getSpacedReviewQueue === "function") ? G.getSpacedReviewQueue(6) : [];
+        var trickyCount = queue.filter(function (x) { return x.isTricky; }).length;
+        if (trickyCount > 0) {
+          document.getElementById("warmupSub").innerHTML = "<strong>Daily Spaced Review:</strong> Hear each due word, read it aloud, then tap <strong>Got It</strong> to promote it or <strong>Again</strong> to keep practicing.";
         } else {
-          var latestId = child.completedLessons.length ? child.completedLessons[child.completedLessons.length - 1] : 1;
-          var rev = window.STORYPAWS_LESSONS.filter(function (l) { return l.id === latestId; })[0] || window.STORYPAWS_LESSONS[0];
-          words = rev.words.slice(0, 4);
-          document.getElementById("warmupSub").textContent = "Quick sound warmup from Lesson " + rev.id + "! Tap to hear and say each word.";
+          document.getElementById("warmupSub").innerHTML = "<strong>Daily 3-Minute Review:</strong> Keep your memory sharp — tap to hear, read aloud, and mark <strong>Got It</strong> to space it out (3d → 7d → 14d).";
         }
         document.getElementById("freezeNote").textContent = "❄️ " + (state.streakFreezes || 0) + " weekly Streak Freeze ready • " + p.streakDays + "-day streak";
         var el = document.getElementById("warmupChips");
-        el.innerHTML = words.map(function (w) {
-          var isTricky = p.trickyWords.indexOf(w) >= 0;
-          return '<div style="display:inline-flex;gap:6px;align-items:center;">' +
-            '<button type="button" class="warmup-word-btn" data-say-word="' + esc(w) + '">' + A.icons.sound + ' ' + esc(w) + '</button>' +
-            (isTricky ? '<button type="button" class="btn btn-emerald btn-sm" data-clear-word="' + esc(w) + '">I Said It!</button>' : '') +
+        el.innerHTML = queue.map(function (item) {
+          var badgeCls = item.isTricky ? "pill-coral" : "pill-sky";
+          var badgeTxt = item.isTricky ? "Tricky" : ("Box " + item.box);
+          return '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border:1.5px solid var(--outline);border-radius:12px;background:#FFF;">' +
+            '<div style="display:inline-flex;gap:8px;align-items:center;">' +
+              '<button type="button" class="warmup-word-btn" data-say-word="' + esc(item.word) + '">' + A.icons.sound + ' ' + esc(item.word) + '</button>' +
+              '<span class="pill ' + badgeCls + '" style="font-size:0.72rem;min-height:0;padding:2px 8px;">' + badgeTxt + '</span>' +
+            '</div>' +
+            '<div style="display:inline-flex;gap:6px;">' +
+              '<button type="button" class="btn btn-emerald btn-sm" data-got-word="' + esc(item.word) + '">✓ Got It</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-again-word="' + esc(item.word) + '">↺ Again</button>' +
+            '</div>' +
           '</div>';
         }).join("");
         el.querySelectorAll("[data-say-word]").forEach(function (b) {
           b.onclick = function () { AU.speakWord(b.getAttribute("data-say-word"), 0.8); };
         });
-        el.querySelectorAll("[data-clear-word]").forEach(function (b) {
+        el.querySelectorAll("[data-got-word]").forEach(function (b) {
           b.onclick = function () {
-            G.clearTrickyWord(b.getAttribute("data-clear-word"));
+            G.markWordReviewed(b.getAttribute("data-got-word"), true);
             AU.speakPrompt(I.t("greatJob"));
+            renderWarmup();
+          };
+        });
+        el.querySelectorAll("[data-again-word]").forEach(function (b) {
+          b.onclick = function () {
+            var w = b.getAttribute("data-again-word");
+            G.markWordReviewed(w, false);
+            AU.speakWord(w, 0.78);
             renderWarmup();
           };
         });
